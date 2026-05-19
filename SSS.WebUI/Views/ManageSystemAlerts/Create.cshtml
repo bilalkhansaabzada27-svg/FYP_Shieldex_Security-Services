@@ -1,0 +1,266 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model SSS.Repo.Model.GetSystemAlerts
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int GuardsTypeID = CookieHandler.GuardsTypeID;
+    int ClietID = CookieHandler.ClientId;
+    int loginuserTypeid = CookieHandler.LoginUserTypeID;
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Send Message</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left"> Messages</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border primary">
+        <div class="box-title title">
+            <h4><i class="fa fa-bars"></i>Send Message</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Create", "ManageSystemAlerts", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.AlertID)
+                @Html.HiddenFor(a => a.CreatedByUserId)
+
+
+            <div class="form-group">
+                @if (GuardsTypeID == (int)EnumguardType.SecurityGuards)
+                {
+                    <div class="col-sm-6">
+                        <label class="control-label">Person Type</label>
+                        @Html.DropDownListFor(a => a.GuardsType_ID, (IEnumerable<SelectListItem>)ViewBag.GuardTypebyID, "Select", new { @class = "form-control", id = "GuardsType_ID" })
+                        @Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })
+                    </div>
+                }
+                else if (loginuserTypeid == (int)EnumUserTypes.Client)
+                {
+                    <div class="col-sm-6">
+                        <label class="control-label">Person Type</label>
+                        @Html.DropDownListFor(a => a.GuardsType_ID, (IEnumerable<SelectListItem>)ViewBag.GuardsTypeTitles, "Select", new { @class = "form-control", id = "gdTypeID" })
+                        @Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })
+                    </div>
+                }
+                else
+                {
+
+                    @*<div class="col-sm-6">
+                <label class="control-label">Person Type</label>
+                @Html.DropDownListFor(a => a.GuardsType_ID, (IEnumerable<SelectListItem>)ViewBag.GuardType, "Select", new { @class = "form-control", id = "GuardsType_ID" })
+                @Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })
+            </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">Person Type</label>
+                        @{
+                            var guardTypeList = (IEnumerable<SelectListItem>)ViewBag.GuardType;
+                            var newGuardTypeList = new List<SelectListItem>
+                                                            {
+                    new SelectListItem { Value = "-1", Text = "Send to all" }
+                };
+                            newGuardTypeList.AddRange(guardTypeList);
+                        }
+                        @Html.DropDownListFor(a => a.GuardsType_ID, newGuardTypeList, new { @class = "form-control", id = "GuardsType_ID" })
+                        @Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })
+                    </div>
+                }
+
+                @if (loginuserTypeid == (int)EnumUserTypes.Client)
+                {
+                    <div class="col-sm-6">
+                        <label class="control-label">Guards</label>
+                        @Html.DropDownListFor(a => a.GuardID, Enumerable.Empty<SelectListItem>(), "Select", new { @class = "form-control", id = "gdID" })
+                    </div>
+                }
+                else
+                {
+                    <div class="col-sm-6">
+                        <label class="control-label">Person</label>
+                        @Html.DropDownListFor(a => a.GuardID, Enumerable.Empty<SelectListItem>(), "Select", new { @class = "form-control", data_live_search = "true", id = "GuardID" })
+                    </div>
+                }
+
+            </div>
+                @*<div class="form-group">
+                        <div class="col-sm-6">
+                            <label class="control-label">GuardID</label>
+                            @Html.TextBoxFor(a => a.GuardID, new { @class = "form-control", @type = "number", @placeholder = "GuardID ", @maxlength = "40", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.GuardID, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>*@
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Message</label>
+                        @Html.TextAreaFor(a => a.AlertMessage, new { @class = "form-control editor1", @id = "editor1", @name = "editor1", @type = "text", @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group pull-right" style="margin-right: 3px;">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageSystemAlerts/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+    .box-title {
+        background-color: Black !important;
+        border-bottom: 1px solid black;
+    }
+</style>
+
+
+<script>
+    @*$(document).ready(function () {
+        // Function to update the Guards dropdown based on the selected GuardsType
+        $('#GuardsType_ID').change(function () {
+            debugger;
+            var guardsType = $(this).val(); // Get the selected GuardsType
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetGuardsByType", "ManageSystemAlerts")', // Replace with your action method's URL
+
+                data: { guardsType: guardsType }, // Pass selected GuardsType as parameter
+
+                success: function (data) {
+                    // Clear existing options
+                    $('#GuardID').empty();
+                    // Populate dropdown with new options
+                    $.each(data, function (index, guard) {
+                        $('#GuardID').append($('<option>', {
+                            value: guard.Guards_ID,
+                            text: guard.GuardName
+                        }));
+                    });
+                }
+            });
+        });
+    });*@
+   $(document).ready(function () {
+    $('#GuardID').prop('disabled', true);
+
+    $('#GuardsType_ID').change(function () {
+        var guardsType = $(this).val(); 
+
+        // Check if "Send to all" is selected
+        if (guardsType === "-1") {
+            $('#GuardID').prop('disabled', true);
+            $('#GuardID').empty(); 
+        } else {
+            $('#GuardID').prop('disabled', false); 
+            
+            $.ajax({
+                type: "GET",
+                url: '@Url.Action("GetGuardsByType", "ManageSystemAlerts")',
+                data: { guardsType: guardsType },
+                success: function (data) {
+                    $('#GuardID').empty(); 
+                    
+                    if (data.length === 0) {                        
+                        $('#GuardID').append($('<option>', {
+                            value: '',
+                            text: 'No person found'
+                        }));
+                    } else {                        
+                        $.each(data, function (index, guard) {
+                            $('#GuardID').append($('<option>', {
+                                value: guard.Guards_ID,
+                                text: guard.GuardName
+                            }));
+                        });
+                    }
+                }
+            });
+        }
+    });
+});
+
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#gdTypeID').change(function () {
+            var guardsTypeId = $(this).val(); // Get selected value
+
+            if (guardsTypeId) {
+                $.ajax({
+                    url: '@Url.Action("GetGuardsByTypeV2", "ManageSystemAlerts")', // Replace with your controller and action
+                    type: 'GET',
+                    data: { GuardsType_ID: guardsTypeId },
+                    success: function (response) {
+                        // Clear and populate the second dropdown
+                        var guardsDropdown = $('#gdID');
+                        guardsDropdown.empty();
+                        guardsDropdown.append('<option value="">Select</option>'); // Default option
+                        $.each(response, function (index, item) {
+                            guardsDropdown.append('<option value="' + item.Value + '">' + item.Text + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert('An error occurred while fetching guards.');
+                    }
+                });
+            } else {
+                // Clear the second dropdown if no selection is made
+                $('#gdID').empty().append('<option value="">Select</option>');
+            }
+        });
+    });
+</script>

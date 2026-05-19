@@ -1,0 +1,138 @@
+﻿@using SSS.Common
+@using System.Configuration;
+@model IEnumerable<SSS.EF.SalaryMasterDetailHeadID_Result>
+@{
+    ViewBag.Title = "BillingDetail";
+    Layout = null;
+}
+
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Salary Detail</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Guard Code</th>
+                        <th>Guard Name</th>
+                        <th>Payable</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="SalaryPrint(@item.SalaryDetail_ID)" class="btn btn-success"><i class="fa fa-print"></i></button>
+                            </td>
+                            <td>@item.GuardCode</td>
+                            <td>@item.GuardName</td>
+                            <td>@ConfigurationManager.AppSettings["Currency"]@item.NetTotal</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="gradeX">
+                        <td colspan="3"> Total</td>
+                        <td>@ConfigurationManager.AppSettings["Currency"]@Model.Sum(a => a.NetTotal) </td>
+                    </tr>
+                </tfoot>
+            </table>
+            @*<table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover display">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Action</th>
+                            <th colspan="2">Guard</th>
+                            <th colspan="3">Rate</th>
+                            <th colspan="2">Unpaid Replacement</th>
+                            <th colspan="2">Cash Replacement</th>
+                            <th colspan="2">Unpaid Over Time</th>
+                            <th colspan="2">Cash Over Time</th>
+                            <th rowspan="2">Payable</th>
+                        </tr>
+                        <tr>
+                            <th>ID Number</th>
+                            <th>Guard Name</th>
+                            <th>Salary</th>
+                            <th>Per Shift</th>
+                            <th>Per Hour</th>
+                            <th>Shifts</th>
+                            <th>Amount</th>
+                            <th>Shifts</th>
+                            <th>Cash</th>
+                            <th>Hrs</th>
+                            <th>Amount</th>
+                            <th>Hrs</th>
+                            <th>Cash</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="gradeX">
+                                <td><button onclick="SalaryPrint(@item.SalaryDetail_ID)" class="btn btn-success"><i class="fa fa-print"></i></button></td>
+                                <td>@item.GuardCode</td>
+                                <td>@item.GuardName</td>
+                                <td>@item.GuardPay</td>
+                                <td>@item.RatePerShift</td>
+                                <td>@item.RatePerHour</td>
+                                <td>@item.ReplacementShift</td>
+                                <td>@item.ReplacementCash</td>
+                                <td>@item.CashReplacementShift</td>
+                                <td>@item.CashReplacementCash</td>
+                                <td>@item.CashOTHours</td>
+                                <td>@item.CashOT</td>
+                                <td>@item.OverTimeHrs</td>
+                                <td>@item.OverTimeCash</td>
+                                <td>@item.NetTotal</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr class="gradeX">
+                            <td colspan="3"> Total</td>
+                            <td>@Model.Sum(a => a.GuardPay)</td>
+                            <td>@Model.Sum(a => a.RatePerShift) </td>
+                            <td>@Model.Sum(a => a.RatePerHour) </td>
+                            <td>@Model.Sum(a => a.ReplacementShift) </td>
+                            <td>@Model.Sum(a => a.ReplacementCash) </td>
+                            <td>@Model.Sum(a => a.CashReplacementShift) </td>
+                            <td>@Model.Sum(a => a.CashReplacementCash) </td>
+                            <td>@Model.Sum(a => a.CashOT) </td>
+                            <td>@Model.Sum(a => a.CashOTHours) </td>
+                            <td>@Model.Sum(a => a.OverTimeHrs) </td>
+                            <td>@Model.Sum(a => a.OverTimeCash) </td>
+                            <td>@Model.Sum(a => a.NetTotal) </td>
+                        </tr>
+                    </tfoot>
+                </table>*@
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

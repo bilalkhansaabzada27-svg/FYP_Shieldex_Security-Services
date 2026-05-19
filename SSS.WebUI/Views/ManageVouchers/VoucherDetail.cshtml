@@ -1,0 +1,65 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.GeneralEntryDetail_Result>
+@{
+    ViewBag.Title = "VoucherDetail";
+    Layout = null;
+}
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    th, td {
+        min-width: 120px;
+    }
+    table, td {
+        width: 100%;
+    }
+</style>
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Voucher Detail</h4>
+            <div class="tools hidden-xs">
+                @*<a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>*@
+                <a href="javascript:;" class="reload" onclick="window.location.reload()">
+                    <i class="fa fa-backward"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Voucher_Date</th>
+                        <th>Voucher_No</th>
+                        <th>Voucher_Type_Name</th>
+                        <th>Account_Name</th>
+                        <th>Credit_Amount</th>
+                        <th>Debit_Amount</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>@item.Voucher_Date.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.Voucher_No</td>
+                            <td>@item.Voucher_Type_Name</td>
+                            <td>@item.Account_Name</td>
+                            <td>@item.Credit_Amount</td>
+                            <td>@item.Debit_Amount</td>
+                            <td>@item.Remarks</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

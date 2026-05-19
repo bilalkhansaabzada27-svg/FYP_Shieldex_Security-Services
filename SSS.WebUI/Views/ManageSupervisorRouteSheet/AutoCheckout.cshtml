@@ -1,0 +1,55 @@
+﻿@{
+    ViewBag.Title = "Auto Checkout";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Auto Checkout</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Auto Checkout</h3>
+            </div>
+            <div class="description">List, Create, Edit and Delete</div>
+        </div>
+    </div>
+</div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border green">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Auto Checkout</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("AutoCheckout", "ManageAttendance", FormMethod.Post, new { @name = "AutoCheckout", @id = "AutoCheckout", @class = "form-horizontal" }))
+            {
+                <div class="form-group">
+                    <div class="col-sm-4">
+                        <button type="submit" name="action" value="autoCheckout" id="autoCheckout" class="btn btn-success">Do Checkout</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>

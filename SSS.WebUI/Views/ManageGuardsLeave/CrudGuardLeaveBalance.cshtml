@@ -1,0 +1,129 @@
+﻿@using SSS.Common
+@model SSS.Repo.AdminDTO.GuardLeaveBalanceDTO
+@{
+    ViewBag.Title = "Crud Leave Balance";
+    Layout = null;
+}
+
+<script>
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<style>
+    .big {
+        padding: 10px 25px !important;
+    }
+</style>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Leave Balance</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @*@using (Html.BeginForm("CrudGuardLeaveBalance", "ManageGuardsLeave", FormMethod.Post, new { @name = "CrudGuardLeaveBalance", @id = "CrudGuardLeaveBalance", @class = "form-horizontal", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.LeaveBalance_ID)
+            @Html.HiddenFor(a => a.CreatedBy_UserID)
+            @Html.HiddenFor(a => a.CreatedDateTime)
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.Guard_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Guard_ID, "", new { @class = "text text-danger" })
+                </div>
+
+                <label class="col-sm-2 control-label">Annual Leave Balance<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.TextBoxFor(a => a.AnnualLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Sick Leave Balance<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.TextBoxFor(a => a.SickLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                </div>
+
+                <label class="col-sm-2 control-label">Funeral Leave Balance<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.TextBoxFor(a => a.FuneralLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                </div>
+            </div>
+
+            <div class="form-group pull-right">
+                <div class="col-sm-12">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" onclick="BindGuardLeaveBalance()" class="btn btn-danger">Cancel</button>
+                </div>
+            </div>
+        }*@
+            <div class="alert alert-block alert-info fade in">
+                <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                This page allows you to assign or update the leave balances for guards, including annual leave, sick leave (in hours), and funeral leave. Users can select the guard and enter the respective balances before saving the changes.
+            </div>
+
+            @using (Html.BeginForm("CrudGuardLeaveBalance", "ManageGuardsLeave", FormMethod.Post, new { @name = "CrudGuardLeaveBalance", @id = "CrudGuardLeaveBalance", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.LeaveBalance_ID)
+                @Html.HiddenFor(a => a.CreatedBy_UserID)
+                @Html.HiddenFor(a => a.CreatedDateTime)
+
+                <div class="form-group row">
+                    <div class="col-md-2">
+                        <label class="col-form-label">Guard<span class="text-danger ml-1">*</span></label>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.DropDownListFor(a => a.Guard_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Guard_ID, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-2">
+                        <label class="col-form-label">Annual Leave Balance<span class="text-danger ml-1">*</span></label>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.TextBoxFor(a => a.AnnualLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-2">
+                        <label class="col-form-label">Sick Leave Balance<span class="text-danger ml-1">*</span></label>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.TextBoxFor(a => a.SickLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                    </div>
+                    <div class="col-md-2">
+                        <label class="col-form-label">Funeral Leave Balance<span class="text-danger ml-1">*</span></label>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.TextBoxFor(a => a.FuneralLeaveBalance, new { @class = "form-control", @type = "number", @required = "required", min = "0" })
+                    </div>
+                </div>
+
+
+                <div class="form-group row justify-content-end">
+                    <div class="col-md-12 text-right">
+                        <button type="submit" class="btn btn-success mr-2">Save</button>
+                        <button type="button" onclick="BindGuardLeaveBalance()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>

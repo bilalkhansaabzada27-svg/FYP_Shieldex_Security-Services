@@ -1,0 +1,80 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.Billing.BillingHead>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<script src="~/Scripts/CommonScripts/Billing.js"></script>
+<!-- EXPORT TABLES -->
+<div class="billingCrud">
+
+
+
+</div>
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Billing</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Billing From</th>
+                        <th>Billing To</th>
+                        @*<th>Total Amount</th>
+                        <th>Total Amount with Tax</th>*@
+                        <th>Date Generated</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="BillingDetail(@item.BillingHead_ID)" class="btn btn-info"><i class="fa fa-info"></i></button>
+                            </td>
+                            <td>@item.BillFromDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.BillToDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            @*<td>@item.TotalAmount</td>*@
+                            @*<td>@item.TotalAmountWithTax</td>*@
+                            <td>@item.CreatedDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.DueDate.ToString(BusinessManager.GenralDateForamt())</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+    <script>
+        $(document).ready(function () {
+            $.get('../../ManageBilling/Crud', { id: 0 }, function (data) {
+
+                $(".billingCrud").html(data);
+            });
+        })
+    </script>
+    <script>
+        $(document).ready(function () {
+            $('#datatable2').DataTable({
+                "pageLength": 100,
+        "scrollX": true,
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+
+            });
+        });
+    </script>

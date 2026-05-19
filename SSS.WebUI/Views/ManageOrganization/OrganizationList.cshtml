@@ -1,0 +1,76 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.EF.UsersProfileOrganizationDropDown_Result>
+@{
+    ViewBag.Title = "OrganizationList";
+    Layout = null;
+    int UserType = 0;
+    int OrganizationId = 0;
+    string active = string.Empty;
+    string OrganizationName = "Security Companies";
+    string LocationName = "Select Office";
+    if (CookieHandler.OrganizationId > 0)
+    {
+        OrganizationId = CookieHandler.OrganizationId;
+        if (CookieHandler.SelectedOrganization != null)
+        {
+            OrganizationName = Convert.ToString(CookieHandler.SelectedOrganization);
+        }
+    }
+    if (CookieHandler.BranchId >0 && CookieHandler.SelectedBranch != null)
+    {
+        LocationName = Convert.ToString(CookieHandler.SelectedBranch);
+    }
+    if (CookieHandler.LoginUserTypeID > 0)
+    {
+        UserType = CookieHandler.LoginUserTypeID;
+    }
+}
+<style>
+    .activeSession {
+        background-color: #9dda67 !important;
+        color: white;
+    }
+</style>
+
+@if (UserType == (int)EnumUserTypes.SuperAdmin)
+{
+    <li class="dropdown">
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown" title="Select Security Company">
+            <i class="fa fa-cog"></i>
+            <span class="name">@OrganizationName</span>
+            <i class="fa fa-angle-down"></i>
+        </a>
+        <ul class="dropdown-menu">
+            @foreach (var item in Model)
+            {
+                if (item.UsersProfile_ID == OrganizationId)
+                {
+                    active = "activeSession";
+                }
+                else
+                {
+                    active = "";
+                }
+                <li class="org active" id="@item.UsersProfile_ID"><a href="#">@item.UserName</a></li>
+            }
+        </ul>
+    </li>
+}
+<li class="dropdown">
+    <a href="#" class="team-status-toggle dropdown-toggle" data-toggle="tooltip" title="Select Security Company Office">
+        <i class="fa fa-users"></i>
+        <span class="name">@LocationName</span>
+        <i class="fa fa-angle-down"></i>
+    </a>
+</li>
+
+<script>
+    $(".org").unbind("click").bind('click', function () {
+        debugger;
+        var id = $(this).attr('id');
+        $.get('../../ManageLocations/LocationsList', { id: id }, function () {
+            location.reload(true);
+        })
+    })
+</script>

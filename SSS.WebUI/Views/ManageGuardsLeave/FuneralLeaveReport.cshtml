@@ -1,0 +1,312 @@
+﻿@model SSS.Repo.Model.SP_funeral_leave
+@using System.Configuration
+@{
+    ViewBag.Title = "FuneralLeaveReport";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Funeral Leave Report</title>
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+
+
+        .print-view {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 60px;
+            border: 1px solid #000;
+            box-sizing: border-box;
+            font-size: 20px;
+            font-weight: 500;
+            background: white;
+            font-family: "Times New Roman", sans-serif;
+        }
+
+        .red-heading {
+            text-align: center;
+            color: red;
+            font-size: 17px;
+            font-weight: 600;
+            margin: 10px 0;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+
+        }
+
+        .logo img {
+            width: 150px;
+        }
+
+        .company-details {
+            text-align: right;
+            font-size: 17px;
+        }
+
+        
+
+        .report-info-content {
+            text-align: center;
+            /* color: gray; */
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+            .input-group input, .sig-cont input,
+            .input-group textarea {
+                border: none;
+                border-bottom: 1px solid #000;
+                width: 100%;
+                padding: 2px;
+                outline: none;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+                .sig-cont label{
+                    font-size:15px;
+                }
+                .input-group label {
+                    width: 48%;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    white-space: nowrap;
+                    /* Prevent text wrapping */
+                    box-sizing: border-box;
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+
+        textarea {
+            width: 100%;
+            /* resize: none; */
+            margin-bottom: 10px;
+        }
+
+        .leave-options {
+            margin: 20px 0;
+        }
+
+        .proof {
+            margin-bottom: 16px;
+        }
+
+        .approval {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @@media print {
+
+            .report-info-content{
+                font-size:18px;
+            }
+            .print-view {
+                border: none;
+                margin: 0;
+                padding: 0px 40px;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+                font-size:16px;
+            }
+
+            .header-section {
+                margin-bottom: 0px;
+                padding-bottom:0;
+            }
+
+            .logo img {
+                max-width: 100px;
+            }
+
+            .input-group {
+                justify-content: space-between;
+                margin-bottom: 8px;
+            }
+
+            .input-group input,
+            .input-group textarea {
+                border-bottom: 1px solid #000;
+                padding: 1px;
+            }
+
+            .red-heading {
+                font-size: 15px;
+                margin: 25px 0 10px;
+            }
+
+            textarea {
+                height: 50px;
+                margin: 5px 0;
+            }
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-view">
+        <!-- Red Heading -->
+        <h2 class="red-heading">
+            THIS FORM IS NOT INTENDED FOR REQUESTING PAID SICK LEAVE OR PTO. IT IS SOLELY FOR
+            OPERATIONAL PURPOSES.
+        </h2>
+
+        <!-- Header with logo and company details -->
+        <div class="header-section">
+            <div class="logo">
+                <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Company Logo">
+            </div>
+            <div class="company-details">
+                <p>@ConfigurationManager.AppSettings["CompnayName"]</p>
+                <p>Email: @ConfigurationManager.AppSettings["CompanyEmail"]</p>
+                <p>Phone: @ConfigurationManager.AppSettings["CompanyPhone"]</p>
+            </div>
+        </div>
+
+        <!-- Form content -->
+        <form class="form-content">
+            <p class="report-info-content">
+                This form is to be completed and submitted to be approved by the
+                contract/operations manager of A&H Security Inc (main office). Call the main office after 24 hours to
+                verify if the request has been approved/disapproved.
+            </p>
+
+            <div class="input-group">
+                <label>Officer Name: <input type="text" placeholder="" value="@Model.GuardName" readonly></label>
+                <label>Employee#: <input type="text" placeholder="" value="@Model.GuardCode" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>Home Phone#: <input type="text" placeholder="" value="@Model.Phone" readonly></label>
+                <label>Cell#: <input type="text" placeholder="" value="@Model.Phone" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>Site Name: <input type="text" placeholder="" value="@Model.Client" readonly></label>
+                <label>Post: <input type="text" placeholder="" value="@Model.Client" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>Location Address:</label>
+                <input type="text" placeholder="" value="@Model.Address" readonly></input>
+            </div>
+
+            <i>CIRCLE ALL THAT APPLY</i>
+            <div class="leave-options">
+                <div>FUNERAL LEAVE </div>
+                <div class="proof"> <i> MUST PROVIDE PROOF</i></div>
+                <div>BUSINESS/PERSONAL/MEDICAL LEAVE:</div>
+                <i class="">
+                    3 BUSINESS DAYS ADVANCE NOTICE REQUIRED. HOLIDAYS AND WEEKENDS ARE NOT CONSIDERED BUSINESS
+                    DAYS. STATE REASON FOR LEAVE. ATTACH PROOF TO Swiftex SECURITY
+                </i>
+            </div>
+            <div class="">
+                <label>Main Office</label>
+                <textarea rows="5" placeholder=""></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Last Normal Working Day: <input type="text" placeholder="" value="@Model.CreatedDate.AddDays(-1).ToString("dd/MM/yyyy")" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>Leave Date: <input type="text" placeholder="" value="@Model.CreatedDate.ToString("dd/MM/yyyy")" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>Returned Date: <input type="text" placeholder="" value="@Model.ToDate.ToString("dd/MM/yyyy")" readonly></label>
+            </div>
+            <div class="input-group">
+                <label>First Date to Report on Duty: <input type="text" placeholder="" value="@Model.FromDate.ToString("dd/MM/yyyy")" readonly></label>
+            </div>
+            <div class="sig-cont" style="display: flex; justify-content: space-around; margin-bottom:10px;">
+                <div class="" style="display: grid;">
+                    @if (Model.GuardSignature != null)
+                    {
+                        <img src="~/Uploads/GuardPhoto/@Model.GuardSignature" style="width: 100%; max-width: 200px; background-color: rgb(74 74 74); filter: contrast(1.5) brightness(1.2);" />
+                    }
+                    <label for="">SECURITY OFFICER SIGNATURE</label>
+                </div>
+                <div class="" style="display: grid; text-align: center;">
+                    <input value="@Model.CreatedDate.ToString("d")" placeholder="">
+                    <label for="">Date</label>
+                </div>
+            </div>
+
+            <div class="sig-cont" style="display: flex; justify-content: space-around; margin-bottom: 10px; ">
+                <div class="" style="display: grid;">
+                    <input  placeholder="">
+                    <label for="">OPERATIONS/CONTRACT MANAGER</label>
+                </div>
+                <div class="" style="display: grid; text-align: center;">
+                    <input placeholder="" value="@Model.CreatedDate.ToString("d")">
+                    <label for="">Date</label>
+                </div>
+            </div>
+
+            <div class="sig-cont" style="display: flex; justify-content: space-around;">
+                <div class="" style="display: grid; text-align: center;">
+                    <span> _________________________</span>
+                    <label for="">Approved</label>
+                </div>
+                <div class="" style="display: grid; text-align: center;">
+                    <span> _________________________</span>
+                    <label for="">Disapproved</label>
+                </div>
+            </div>
+
+            <!-- <div class="">
+                <div class="sig-input-group">
+                    <label> <input type="file" placeholder="">Security Officer Signature</label>
+                    <label>Date: <input type="text" placeholder="Enter Date"></label>
+                </div>
+                <div class="input-group">
+                    <label>Operations/Contract Manager: <input type="text" placeholder=""></label>
+                    <label>Date: <input type="text" placeholder="Enter Date"></label>
+                </div>
+            </div> -->
+            <!-- <div class="approval">
+                <label>Approved: <input type="text" placeholder="Yes/No"></label>
+                <label>Disapproved: <input type="text" placeholder="Yes/No"></label>
+            </div> -->
+        </form>
+
+        <!-- Footer -->
+        <h2 class="red-heading">
+            THIS FORM IS NOT INTENDED FOR REQUESTING PAID SICK LEAVE OR PTO. IT IS SOLELY FOR
+            OPERATIONAL PURPOSES.
+        </h2>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function printDiv() {
+            window.print();
+        }
+
+        $(document).ready(function () {
+            printDiv();
+        });
+    </script>
+</body>
+
+</html>

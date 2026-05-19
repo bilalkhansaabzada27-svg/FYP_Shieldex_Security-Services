@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5B8D439D-7371-499D-B5CF-459EE2FD9278}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SSS.Repo</RootNamespace>
+    <AssemblyName>SSS.Repo</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.1.35\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminDTO\AttendanceDTO.cs" />
+    <Compile Include="AdminDTO\DepartmentDesignationDTO.cs" />
+    <Compile Include="AdminDTO\GuardAttendanceForClientDTO.cs" />
+    <Compile Include="AdminDTO\GuardLeaveV1DTO.cs" />
+    <Compile Include="AdminDTO\PaymentReceiptDTO.cs" />
+    <Compile Include="AdminDTO\ProfitLossDTO.cs" />
+    <Compile Include="AdminDTO\ReceiptDTO.cs" />
+    <Compile Include="AdminDTO\ScheduleDetailGuardAndClient.cs" />
+    <Compile Include="AdminDTO\StockAssignmentDTO.cs" />
+    <Compile Include="AdminDTO\SystemNotificationDTO.cs" />
+    <Compile Include="AdminDTO\usp_AttendanceMastersAndDetails.cs" />
+    <Compile Include="Model\AllTasks.cs" />
+    <Compile Include="Model\AttendanceMasterAndDetailList.cs" />
+    <Compile Include="Model\AttendanceReport.cs" />
+    <Compile Include="Model\ApplyLeaveApi.cs" />
+    <Compile Include="Model\ClientContract.cs" />
+    <Compile Include="Model\ClientLocationDropDow.cs" />
+    <Compile Include="Model\ClientLocationsForClient.cs" />
+    <Compile Include="Model\ClientsContractDTO.cs" />
+    <Compile Include="AdminDTO\ClientsV1DTO.cs" />
+    <Compile Include="AdminDTO\GuardDocumentsDTO.cs" />
+    <Compile Include="AdminDTO\GuardDTO.cs" />
+    <Compile Include="AdminDTO\GuardSalaryDTO.cs" />
+    <Compile Include="AdminDTO\GuardsLeaveBalanceDTO.cs" />
+    <Compile Include="AdminDTO\ScheduleMaster.cs" />
+    <Compile Include="AdminDTO\ValidateGuardAttendanceLocationDTO.cs" />
+    <Compile Include="AdminRepository.cs" />
+    <Compile Include="AttendanceMasterDetailRepository.cs" />
+    <Compile Include="Class1.cs" />
+    <Compile Include="ClientsContractDetail.cs" />
+    <Compile Include="GlobalSettings.cs" />
+    <Compile Include="HRPayrollRepository.cs" />
+    <Compile Include="Model\Billing\BillingDetail.cs" />
+    <Compile Include="Model\Billing\BillingDetailViewModel.cs" />
+    <Compile Include="Model\Billing\BillingHead.cs" />
+    <Compile Include="Model\ClientContractDropdownDTO.cs" />
+    <Compile Include="Model\ClientLeaveList.cs" />
+    <Compile Include="Model\ClientScheduledDetail.cs" />
+    <Compile Include="Model\ClientScheduledMasterAndDetailList.cs" />
+    <Compile Include="Model\ClientsContract.cs" />
+    <Compile Include="Model\ClientShiftLocation_Dropdown.cs" />
+    <Compile Include="Model\ClientsLocation.cs" />
+    <Compile Include="Model\ClientsLocations.cs" />
+    <Compile Include="Model\ClientsLocationShiftDTO.cs" />
+    <Compile Include="Model\ClientsLocationShiftType.cs" />
+    <Compile Include="Model\DepartmentDesignation.cs" />
+    <Compile Include="Model\DepartmentDTO.cs" />
+    <Compile Include="Model\Departments.cs" />
+    <Compile Include="Model\EmailCheckResult.cs" />
+    <Compile Include="Model\FieldSupervisorAttendance.cs" />
+    <Compile Include="Model\FieldSuperVisorReportFilter.cs" />
+    <Compile Include="Model\FieldSupervisorRoutReport.cs" />
+    <Compile Include="Model\FindAvailableGuards.cs" />
+    <Compile Include="Model\FUNERAL_LEAVE.cs" />
+    <Compile Include="Model\Blog.cs" />
+    <Compile Include="Model\BlogCategory.cs" />
+    <Compile Include="Model\BlogComments.cs" />
+    <Compile Include="Model\Categories.cs" />
+    <Compile Include="Model\Clients.cs" />
+    <Compile Include="Model\ClientShiftWithLocation.cs" />
+    <Compile Include="Model\ClientsV1.cs" />
+    <Compile Include="Model\DashboardContractedViewModelNEW.cs" />
+    <Compile Include="Model\Demo_Inquiry.cs" />
+    <Compile Include="Model\FieldSupervisorReport.cs" />
+    <Compile Include="Model\EmployeeViolations.cs" />
+    <Compile Include="Model\EmployeeViolationDTO.cs" />
+    <Compile Include="Model\GetAllLocationsForDropDown.cs" />
+    <Compile Include="Model\GetAllOrganizationList.cs" />
+    <Compile Include="Model\GetGuardGeoTrackingHistory.cs" />
+    <Compile Include="Model\GuardMovementTracking.cs" />
+    <Compile Include="Model\GuardScheduleDetailGuardLeave.cs" />
+    <Compile Include="Model\GetClientforguardsLeaves.cs" />
+    <Compile Include="Model\GuardShiftProof.cs" />
+    <Compile Include="Model\GuardsScheduleWithCLients.cs" />
+    <Compile Include="Model\ServiceImage.cs" />
+    <Compile Include="Model\ShiftProof.cs" />
+    <Compile Include="Model\sp_ScheduledClient.cs" />
+    <Compile Include="Model\GetContractedClients.cs" />
+    <Compile Include="Model\GetGuardsByScheduleClient.cs" />
+    <Compile Include="Model\GetGuardTypesForDropdown.cs" />
+    <Compile Include="Model\GetScheduleGuards.cs" />
+    <Compile Include="Model\GetSysAlerts.cs" />
+    <Compile Include="Model\GetTaskWithAssigments.cs" />
+    <Compile Include="Model\GuardForClient.cs" />
+    <Compile Include="Model\GuardLeaveBalance.cs" />
+    <Compile Include="Model\GuardNameById.cs" />
+    <Compile Include="Model\GuardsAttachment.cs" />
+    <Compile Include="Model\GuardsByClientDropDownList.cs" />
+    <Compile Include="Model\GuardsLeave.cs" />
+    <Compile Include="Model\GuardsLeaveWithDetails.cs" />
+    <Compile Include="Model\LeavePolicy.cs" />
+    <Compile Include="Model\LeaveStatusDropDown.cs" />
+    <Compile Include="Model\MobileNumberCheckResult.cs" />
+    <Compile Include="Model\PatrolListByClientID.cs" />
+    <Compile Include="Model\PhoneCheckResult.cs" />
+    <Compile Include="Model\PaymentReceipt.cs" />
+    <Compile Include="Model\PoliceStation.cs" />
+    <Compile Include="Model\ScheduleDetailList.cs" />
+    <Compile Include="Model\ScheduleViewModel.cs" />
+    <Compile Include="Model\ShiftTypeModel.cs" />
+    <Compile Include="Model\GuardsOnDutyDto.cs" />
+    <Compile Include="Model\IncidentReport.cs" />
+    <Compile Include="Model\MySystemAlerts.cs" />
+    <Compile Include="Model\PatorlStatus.cs" />
+    <Compile Include="Model\Patrol.cs" />
+    <Compile Include="Model\PatrolMovement.cs" />
+    <Compile Include="Model\PatrolWithGuardInfo.cs" />
+    <Compile Include="Model\ShiftContractDto.cs" />
+    <Compile Include="Model\ShiftTypesDTO.cs" />
+    <Compile Include="Model\SP_funeral_leave.cs" />
+    <Compile Include="Model\Sp_GetGuardDropdownforPatrol.cs" />
+    <Compile Include="Model\SP_GetScheduleDatesByClientId.cs" />
+    <Compile Include="Model\sp_getSupervisorsByOrgandBranch.cs" />
+    <Compile Include="Model\SP_GuardDetailbyId.cs" />
+    <Compile Include="Model\SP_GuardViolations.cs" />
+    <Compile Include="Model\SP_PatrolWithMovement.cs" />
+    <Compile Include="Model\SP_ScheduleDropdown.cs" />
+    <Compile Include="Model\SP_vehicleInspectionList.cs" />
+    <Compile Include="Model\SP_EmployeeViolations.cs" />
+    <Compile Include="Model\StaffList.cs" />
+    <Compile Include="Model\StockAssignment.cs" />
+    <Compile Include="Model\StockAssignmentList.cs" />
+    <Compile Include="Model\StockAssignmentListWithGuardID.cs" />
+    <Compile Include="Model\SupervisorRouteSheet.cs" />
+    <Compile Include="Model\SupervisorRouteSheetReport.cs" />
+    <Compile Include="Model\SystemAlert.cs" />
+    <Compile Include="Model\GetSystemAlerts.cs" />
+    <Compile Include="Model\GuardsType.cs" />
+    <Compile Include="Model\JobApplication.cs" />
+    <Compile Include="Model\MainSlider.cs" />
+    <Compile Include="Model\OurServices.cs" />
+    <Compile Include="Model\ProductReview.cs" />
+    <Compile Include="Model\Products.cs" />
+    <Compile Include="Model\ProductStatus.cs" />
+    <Compile Include="Model\Quotations.cs" />
+    <Compile Include="Model\ServicesCategory.cs" />
+    <Compile Include="Model\ShiftType.cs" />
+    <Compile Include="Model\SP_GetQuotations.cs" />
+    <Compile Include="Model\Subscribers.cs" />
+    <Compile Include="Model\SystemMessagesWithName.cs" />
+    <Compile Include="Model\SystemNotifications.cs" />
+    <Compile Include="Model\SystemNotificationWithName.cs" />
+    <Compile Include="Model\TaskAssignment.cs" />
+    <Compile Include="Model\TaskDTO.cs" />
+    <Compile Include="Model\TaskPriority.cs" />
+    <Compile Include="Model\TaskStatus.cs" />
+    <Compile Include="Model\TaskType.cs" />
+    <Compile Include="Model\Testimonial.cs" />
+    <Compile Include="Model\UnScheduleGuardReport.cs" />
+    <Compile Include="Model\UserCredential.cs" />
+    <Compile Include="Model\UserDetails.cs" />
+    <Compile Include="Model\UserProfile.cs" />
+    <Compile Include="Model\UserProfileStaffList.cs" />
+    <Compile Include="Model\UsersProfileV1.cs" />
+    <Compile Include="Model\usp_get_guards_shift_location_lookup.cs" />
+    <Compile Include="Model\VehicleInspectionDTO.cs" />
+    <Compile Include="Model\VehicleInspectionItem.cs" />
+    <Compile Include="Model\VehicleInspectionReport.cs" />
+    <Compile Include="Model\VoucherDetails.cs" />
+    <Compile Include="Model\Web_Inquiry.cs" />
+    <Compile Include="Model\Web_StaticPage.cs" />
+    <Compile Include="Model\WhatsAppMessages.cs" />
+    <Compile Include="MyRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SalaryRepository.cs" />
+    <Compile Include="ServiceImageRepository.cs" />
+    <Compile Include="ShiftProofRepository.cs" />
+    <Compile Include="UserProfileRepository.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SSS.Common\SSS.Common.csproj">
+      <Project>{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}</Project>
+      <Name>SSS.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper">
+      <Version>2.1.35</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

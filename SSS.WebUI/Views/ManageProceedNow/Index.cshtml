@@ -1,0 +1,224 @@
+﻿@using SSS.WebUI.Security
+    @using SSS.Common
+    @using System.Configuration
+    @{
+        ViewBag.Title = "Index";
+        Layout = null;
+
+        // Session values for OrgId and BranchId
+        var orgId = CookieHandler.OrganizationId;
+        var branchId = CookieHandler.BranchId;
+        var userTypeID = CookieHandler.LoginUserTypeID;
+
+        // Super Admin check: OrgId == 1 and BranchId == 0 means it's a Super Admin
+        var isSuperAdmin = userTypeID == 1;
+
+        // Popup visibility: Show popup only for Super Admins (when OrgId == 1 and BranchId == 0)
+        var showPopup = isSuperAdmin;
+    }
+
+    <style>
+        
+
+        .modal-footer {
+            text-align: center !important;
+            margin-top:0 !important;
+        }
+        .bootstrap-select {
+            width: 100% !important;
+        }
+        .location-error-message {
+            color: red;
+            display: none;
+            width: 250px !important;
+        }
+        .proceed-btn-div{
+            margin-top:0px !important;
+            display:flex !important;
+            align-items:end !important;
+        }
+        @@media screen and (min-width: 768px) {
+            .modal-dialog {
+            width: 700px;
+            margin: 30px auto;
+        }
+            
+    }
+    </style>
+
+    <div class="modal Model_Overlay" id="myModal" tabindex="-1" role="dialog" @(showPopup ? "" : "style='display:none;'")>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Please Select Security Companies/Offices</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-block alert-info fade in">
+                        <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                        Please select the security company and its corresponding office from the options below. Once you click Proceed, the system will display the relevant data for the selected company and office.
+                    </div>
+                    <div class="form-group proceed-btn-div">
+                        <div class="col-lg-5">
+                            <label>Select Security Companies</label>
+                            @Html.DropDownList("orgDropdown", (IEnumerable<SelectListItem>)ViewBag.OrganizationsList, "Select Security Company", new { @class = "selectpicker", data_live_search = "true", id = "orgDropdown" })
+                            <div id="orgDropdownError" style="color:red; display:none">Please select Company</div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div id="locationDropdownContainer">
+                                <label>Select Security Company Office</label>
+                                @Html.DropDownList("locationDropdown", new List<SelectListItem>(), "Select Security Company Office", new { @class = "selectpicker", data_live_search = "true", id = "locationDropdown" })
+                            </div>
+                            <div id="locDropdownError" class="location-error-message">Please select Security Company Office</div>
+                        </div>
+                        <div class="col-lg-2 " >
+                            <label></label>
+                            <button type="button" class="btn btn-primary" id="saveChangesBtn">Proceed</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <span>@ConfigurationManager.AppSettings["CompnayName"]</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+        var orgIdInSession = '@(orgId)'; // Get OrgId from session
+        var branchIdInSession = '@(branchId)'; // Get BranchId from session
+        var isSuperAdmin = '@(isSuperAdmin)'; // Check if the user is a Super Admin
+
+            if (orgIdInSession == 1 && branchIdInSession == 0)
+            {
+                if (isSuperAdmin === 'True') {
+                    $('#myModal').modal({
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                }
+            }
+        
+
+        // Check if there are no companies in the company dropdown
+        if ($('#orgDropdown option').length <= 1) { // <= 1 because of the default "Select Security Company" option
+            // Hide the original modal body and footer content
+            $('.modal-body').hide();
+            $('.modal-footer').hide();
+
+            // Show custom message in modal body
+            $('#myModal .modal-content').append('<div id="noCompaniesMessage" style="margin-top:20px;" class="alert alert-danger">There are no companies available. You can close this window to proceed.</div>');
+
+            // Show Close button in modal footer
+            $('#myModal .modal-content').append('<div class="modal-footer text-center"><button type="button" class="btn btn-default" id="closeModalBtn">Close</button></div>');
+
+            // Close button functionality
+            $('#closeModalBtn').click(function () {
+                $('#myModal').modal('hide');
+                // Add any further navigation or action logic if needed
+            });
+
+            return; // Exit the function early, no need to continue further
+        }
+
+        $('#saveChangesBtn').click(function () {
+            var orgId = $('#orgDropdown').val();
+            var selectedLocationId = $('#locationDropdown').val();
+            var locationDropdown = $('#locationDropdown option').length; // Get the count of options in the location dropdown
+
+            // Check if a company is selected
+            if (!orgId) {
+                $('#orgDropdownError').show();
+                return;
+            }
+
+            $('#orgDropdownError').hide(); // Hide error when a company is selected
+            $('#locDropdownError').hide(); // Hide location error if shown previously
+
+            // Validation: If the locationDropdown contains options, a location must be selected
+            if (locationDropdown > 1 && !selectedLocationId) { // >1 because of default "Select Office" option
+                $('#locDropdownError').show(); // Show error if no office is selected when required
+                return;
+            }
+
+            proceedWithSelection(selectedLocationId);
+        });
+
+        // When a company is selected, load the locations
+        $('#orgDropdown').change(function () {
+            var orgId = $(this).val();
+            if (orgId) {
+                // Hide the company error if a valid selection is made
+                $('#orgDropdownError').hide();
+
+                // Fetch the locations based on the selected company (orgId)
+                $.ajax({
+                    url: '@Url.Action("GetLocationsByOrg", "ManageProceedNow")',
+                    type: 'GET',
+                    data: { orgId: orgId },
+                    success: function (data) {
+                        var locationDropdown = $('#locationDropdown');
+                        locationDropdown.empty(); // Clear the dropdown before loading new data
+
+                        if (data.length > 0) {
+                            // Show the location dropdown if offices exist
+                            $('#locationDropdownContainer').show();
+                            $('#locDropdownError').hide(); // Hide any previous error message
+                            $.each(data, function (i, location) {
+                                locationDropdown.append($('<option>', {
+                                    value: location.Value,
+                                    text: location.Text
+                                }));
+                            });
+                            locationDropdown.selectpicker('refresh'); // Refresh the bootstrap-select dropdown after updating
+                        } else {
+                            // Hide the location dropdown if no offices exist
+                            $('#locationDropdownContainer').hide();
+                            $('#locationDropdown').empty().selectpicker('refresh');
+                            $('#locDropdownError').html('No offices available for the selected company. You can proceed without selecting an office.').show();
+                        }
+                    }
+                });
+            } else {
+                // Clear the location dropdown if no company is selected
+                $('#locationDropdown').empty().selectpicker('refresh');
+            }
+        });
+
+        // Hide error when user selects an office
+        $('#locationDropdown').change(function () {
+            if ($(this).val()) {
+                $('#locDropdownError').hide(); // Hide error when a valid office is selected
+            }
+        });
+
+        function proceedWithSelection(selectedLocationId) {
+            // Proceed with the selected company and office
+            $.ajax({
+                url: '@Url.Action("LocationsSession", "ManageProceedNow")',
+                type: 'POST',
+                data: { id: selectedLocationId },
+                success: function () {
+                    $.ajax({
+                        url: '@Url.Action("SetPopupShown", "ManageProceedNow")',
+                        type: 'POST',
+                        success: function () {
+                            window.location.reload();
+                        },
+                        error: function () {
+                            console.log("Failed to save changes. Please try again.");
+                        }
+                    });
+                },
+                error: function () {
+                    console.log("Failed to save changes. Please try again.");
+                }
+            });
+        }
+    });
+
+
+    </script>
+
+
+

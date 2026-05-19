@@ -1,0 +1,285 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.AbsentGuardsForReplacement_Result>
+@{
+    ViewBag.Title = "BindReplacement";
+    Layout = null;
+    var obj = Model.FirstOrDefault();
+}
+<script>
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <button class="btn btn-danger" type="button" onclick="Bind()" style="float:right">Cancel </button>
+
+    <button class="btn btn-success" type="button" id="markAll" style="float:right">Save </button>
+
+    <div class="box border purple">
+        <div class="box-title">
+            @if (Model.Count() > 0)
+            {
+                <input type="hidden" id="dateOfAtt" value="@obj.AttendanceDate" />
+                <h4><i class="fa fa-table"></i>Date: @obj.AttendanceDate.ToString(BusinessManager.GenralDateForamt()) Shift: @obj.ShiftTitle  Replacement List</h4>
+            }
+            else
+            {
+                <h4><i class="fa fa-table"></i>Replacement List</h4>
+
+            }<div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Guard Rates" style="display:none;">
+            <label>Rate Per Shift</label>
+            <input class="form-control" type="text" readonly name="RatePerShift" id="RatePerShift">
+            <label>Rate Per Hour</label>
+            <input class="form-control" type="text" readonly name="RatePerHour" id="RatePerHour">
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Absent G Code</th>
+                        <th>Absent G Name</th>
+                        <th>Client Code</th>
+                        <th>Client Name</th>
+                        <th>Replaced_Guard_Select</th>
+                        <th>Walking Guard</th>
+                        <th>Cash_Paid_Amount</th>
+                        <th>Cash Agree to Pay</th>
+                        <th>Write_Replacement_Remarks</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                @if (item.Photo != null)
+                                {
+                                    string image = item.Photo;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            </td>
+                            <td>
+                                <input type="text" class="attDetailID" hidden attDetailID="@item.AttendanceDetail_ID" />
+                                @item.GuardCode
+                            </td>
+                            <td>@item.GuardName</td>
+                            <td>@item.ClientCode</td>
+                            <td>@item.Title</td>
+                            @if (item.WalkingGuard != null)
+                            {
+                                <td>
+                                    <select disabled name="ReplacedGuard_ID" class="form-control ReplacedGuard_ID jodSel">
+                                        <option value="0">select</option>
+                                        @foreach (SelectListItem ddlrep in (IEnumerable<SelectListItem>)ViewBag.Guards)
+                                        {
+                                            if (ddlrep.Value == Convert.ToString(item.ReplacedGuard_ID))
+                                            {
+                                                <option value="@ddlrep.Value" selected="selected">@ddlrep.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@ddlrep.Value">@ddlrep.Text</option>
+                                            }
+
+
+                                        }
+                                    </select>
+                                </td>
+                            }
+                            else
+                            {
+                                <td>
+                                    <select name="ReplacedGuard_ID" class="form-control ReplacedGuard_ID jodSel">
+                                        <option value="0">select</option>
+                                        @foreach (SelectListItem ddlrep in (IEnumerable<SelectListItem>)ViewBag.Guards)
+                                        {
+                                            if (ddlrep.Value == Convert.ToString(item.ReplacedGuard_ID))
+                                            {
+                                                <option value="@ddlrep.Value" selected="selected">@ddlrep.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@ddlrep.Value">@ddlrep.Text</option>
+                                            }
+
+
+                                        }
+                                    </select>
+                                    @*@Html.DropDownList("ReplacedGuard_ID", (IEnumerable<SelectListItem>)ViewBag.Guards, "Select", new { @class = "form-control ReplacedGuard_ID" })*@
+                                </td>
+                            }
+
+                            <td>
+                                @if (item.WalkingGuard != null)
+                                {
+                                    /**/<input type="text" class="form-control WalkingGuard jodSel1" value="@item.WalkingGuard" name="WalkingGuard" />
+                                }
+                                else if (item.ReplacedGuard_ID > 0)
+                                {
+                                    <input type="text" disabled class="form-control WalkingGuard jodSel1" name="WalkingGuard" />
+                                }
+                                else
+                                {
+                                    <input type="text" class="form-control WalkingGuard jodSel1" name="WalkingGuard" />
+                                }
+                            </td>
+                            <td>
+                                @if (item.ReplacedCashPaid != null)
+                                {
+                                    /**/<input type="number" class="form-control CashPaid" value="@item.ReplacedCashPaid" name="CashPaid" />
+                                }
+                                else
+                                {
+                                    <input type="number" class="form-control CashPaid" value="0" name="CashPaid" />
+
+                                }
+                            </td>
+                            <td>
+                                @if (item.ReplacedCashPaidAgree != null)
+                                {
+                                    /**/<input type="number" class="form-control CashPaidAgree" value="@item.ReplacedCashPaidAgree" name="CashPaidAgree" />
+                                }
+                                else
+                                {
+                                    <input type="number" class="form-control CashPaidAgree" value="0" name="CashPaidAgree" />
+                                }
+                            </td>
+                            <td>
+                                @if (item.ReplacementRemarks != null)
+                                {
+                                    /**/<input type="text" class="form-control ReMaraks" value="@item.ReplacementRemarks" name="ReMaraks" />
+                                }
+                                else
+                                {
+                                    <input type="text" class="form-control ReMaraks" name="ReMaraks" />
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-warning ViewRate"><i class="fa fa-dollar"></i></button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true
+        });
+    });
+</script>
+<script>
+$('#datatable2 tr').each(function() {
+    $(this).find('select').change(function(){//alert($(this).val())
+        if( $('#datatable2').find('select option[value='+$(this).val()+']:selected').length>1){
+            alert('option is already selected');
+            $(this).val($(this).find("option:first").val());
+        }
+    });
+});
+
+
+
+    $(".jodSel").on('change', function () {
+        var getValue = $(this).val();
+        if (getValue > 0) {
+            $(this).closest('tr').find('.WalkingGuard').prop('disabled', true);
+        } else {
+            $(this).closest('tr').find('.WalkingGuard').prop('disabled', false);
+        }
+    });
+    $(".jodSel1").on('change', function () {
+        var walkValue = $(this).val();
+        if (walkValue != '') {
+            $(this).closest('tr').find('select').prop('disabled', true);
+        } else {
+            $(this).closest('tr').find('select').prop('disabled', false);
+        }
+    });
+    $("#markAll").unbind('click').bind('click', function () {
+        var attDetailID = Array();
+        $(".attDetailID").each(function (i, v) {
+
+            attDetailID.push($(this).attr('attDetailID'));
+        });
+        var ReplacedGuard_ID = Array();
+        $(".ReplacedGuard_ID").each(function (i, v) {
+            ReplacedGuard_ID.push($(this).val());
+
+        });
+        var WalkingGuard = Array();
+        $(".WalkingGuard").each(function (i, v) {
+            WalkingGuard.push($(this).val());
+
+        });
+        var CashPaid = Array();
+        $(".CashPaid").each(function (i, v) {
+            CashPaid.push($(this).val());
+
+        });
+        var CashPaidAgree = Array();
+        $(".CashPaidAgree").each(function (i, v) {
+            CashPaidAgree.push($(this).val());
+
+        });
+        var ReMaraks = Array();
+        $(".ReMaraks").each(function (i, v) {
+            ReMaraks.push($(this).val());
+
+        });
+        if (attDetailID.length > 0) {
+            $.post("../../ManageAttendance/SaveReplacement", { attDetailID: attDetailID, ReplacedGuard_ID: ReplacedGuard_ID, WalkingGuard: WalkingGuard, CashPaid: CashPaid, CashPaidAgree: CashPaidAgree, ReMaraks: ReMaraks }, function (data) {
+                Bind();
+
+            });
+        }
+    });
+    $(".ViewRate").unbind('click').bind('click', function () {
+        debugger;
+        var id = $(this).closest('tr').find('select').val();
+        var date = $("#dateOfAtt").val();
+        $("#dialog").dialog();
+        $.get("/ManageAttendance/FindRate", { id: id, date: date }, function (data) {
+            $("#RatePerShift").val(data.RatePerShift);
+            $("#RatePerHour").val(data.RatePerHour);
+        });
+    });
+    //function ViewRate() {
+    //    var id = $(this).closest('tr').find('select').prop('disabled', true);
+    //    var date = $("#dateOfAtt").val();
+    //    $("#dialog").dialog();
+    //    $.get("/ManageAttendance/FindRate", { id: id, date: date }, function (data) {
+    //        $("#RatePerShift").val(data.RatePerShift);
+    //        $("#RatePerHour").val(data.RatePerHour);
+    //    });
+    //}
+</script>

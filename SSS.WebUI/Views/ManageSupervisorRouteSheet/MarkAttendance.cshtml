@@ -1,0 +1,75 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.MarkAttendanceDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border green">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Mark Attendance</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("BindGuards", "ManageAttendance", FormMethod.Post, new { @name = "BindGuards", @id = "BindGuards", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.AttendanceMasterID)
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        <input class="form-control datepicker" type="text" value="@DateTime.Now.Date.ToString(BusinessManager.GenralDateForamt())" name="AttendanceDate" id="AttendanceDate" size="10">
+                        @Html.ValidationMessageFor(a => a.AttendanceDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ShiftTypeId, (IEnumerable<SelectListItem>)ViewBag.ShiftTypesAll, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.ShiftTypeId, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Mark</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+
+<div id="attGuard">
+
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>

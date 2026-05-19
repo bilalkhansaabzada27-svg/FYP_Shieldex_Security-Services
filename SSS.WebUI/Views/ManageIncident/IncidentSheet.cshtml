@@ -1,0 +1,821 @@
+﻿@using System.Configuration;
+@{
+    ViewBag.Title = "IncidentSheet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $("#printButton").click(function () {
+            var divContent = $("#divToPrint").html();
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+            printWindow.document.write(divContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+    });
+</script>
+
+<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+<div id="divToPrint">
+
+    <style>
+
+        body {
+            font-weight: bolder;
+        }
+
+        /* Hide the default radio button */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Style the custom radio button container */
+        .radio-container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            padding-left: 25px; /* Adjust this value to change the space between the radio button and the text */
+        }
+
+        /* Style the custom radio button */
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px; /* Set the height of the custom radio button */
+            width: 20px; /* Set the width of the custom radio button */
+            background-color: #ccc; /* Default background color */
+        }
+
+        /* When the radio button is checked, change the background color */
+        input[type="radio"]:checked + .checkmark {
+            background-color: #2196F3; /* Customize the checked color as needed */
+        }
+
+        /* Style the dot inside the custom radio button */
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            top: 0;
+            left: 0;
+            width: 20px; /* Set the width of the dot */
+            height: 20px; /* Set the height of the dot */
+            border: 2px solid #fff; /* Border for the square shape */
+        }
+
+        /* Show the dot when the radio button is checked */
+        input[type="radio"]:checked + .checkmark:after {
+            display: block;
+        }
+
+
+
+        .cont {
+            background: white;
+            padding-top: 25px;
+        }
+
+        .vehicleFormLogo {
+            width: 14rem;
+            height: 13rem;
+        }
+
+        .logo-div {
+            display: flex;
+            justify-content: center;
+        }
+
+        .head {
+            font-weight: bold;
+        }
+
+        .head-sec {
+            display: flex;
+            /*justify-content:center;*/
+            align-items: center;
+        }
+
+        .head-p {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .bottom-sec {
+            margin: 3rem 5rem 5.5rem 5.5rem;
+        }
+        /* .inp-sec {
+            display: flex;
+        }*/
+        .input-row {
+            display: flex;
+        }
+
+
+
+            .input-row input {
+                width: 65%;
+                box-sizing: border-box;
+            }
+
+        .inp {
+            border-bottom: 1px solid !important;
+            border: none;
+        }
+
+        .sec3 {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 1.5rem;
+        }
+
+        .text-danger {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /*.input-row {*/
+        /*display: flex;*/
+        /*justify-content: space-between;*/
+        /*}*/
+
+        .input-container {
+            flex: 1;
+            display: flex;
+            /*margin-right: 10px;*/ /* Adjust margin as needed */
+        }
+
+        .car {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .note-text {
+            color: red;
+            font-weight: bold;
+            font-size: 18px
+        }
+
+        .car-condition-text {
+            color: red;
+            font-weight: bolder;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        @@media print {
+            #logo {
+                margin-left: 0px;
+                margin-top: -10%;
+            }
+            .head{
+                text-align: center;
+                margin-top: -2%;
+            }
+            .head-p{
+                text-align:center;
+            }
+            #employee{
+                margin-top: -2%;
+            }
+            #priority{
+                width: 750px;
+            }
+            #Priority_section{
+                margin-left: -10%;
+                width: 5px;
+            }
+            #facility_section {
+                margin-left: 25%;
+                width: 200px;
+                margin-top:-6%;
+            }
+           #visitor{
+               margin-left: 25%;
+               margin-top: -2%;
+           }
+            #staff {
+                margin-left: 36%;
+                margin-top: -2.5%;
+            }
+            #client {
+                margin-left: 47%;
+                margin-top: -2.5%;
+            }
+           
+            #victim {
+                margin-left: 57%;
+                margin-top: -2.5%;
+            }
+            #witness {
+                margin-left: 68%;
+                margin-top: -3%;
+            }
+            #other {
+                margin-left: 80%;
+                margin-top: -2.5%;
+            }
+            
+          
+        }
+
+    </style>
+
+    <div class="container cont">
+        <div class="row head-sec">
+            <div class="col-lg-3 logo-div" id="logo"><img class="vehicleFormLogo img-rounded" src="@ConfigurationManager.AppSettings["LogoBlack"]" alt=""></div>
+            <div class="col text-center">
+                <h1 class="head">  @ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <p class="head-p"> Building Easiest, Best-est, Safest Communities</p>
+            </div>
+        </div>
+        <h1 class="text-center head">
+            INCIDENT REPORT
+        </h1>
+        <div class="bottom-sec">
+            <div id="employee" style="text-align:end;">
+                <label for="date" style="font-weight:bold; font-size:20px;">Employee ID: </label>
+                <input type="text" class="inp" id="employeeId" name="date">
+            </div>
+            <br />
+
+            <div class="row" id="priority">
+                <div class="col-md-4" id="Priority_section">
+                    <div class="row" style="display:flex;margin-left:1px;">
+                        <div class="">Priority Code:</div>
+                        <div class="" style="margin-left: 4px;">
+                            <label class="radio-container">
+                                1
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                2
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                3
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-8" id="facility_section">
+                    <div class="" style="display:flex;">
+                        <div class="">Facility Type:</div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                Corporate
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                Clinic
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                Shelter
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                Residential
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                Construction
+                                <input type="radio" name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-row" style="margin-top:2rem;">
+                <div class="input-container">
+                    <label for="date">Date:</label>
+                    <input style="width:80%;" type="date" class="inp" id="date" name="date">
+                </div>
+                <div class="input-container">
+                    <label for="tour">Day of the weak:</label>
+                    <input style="width:60%;" type="text" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container">
+                    <label for="name">Time:</label>
+                    <input style="width:70%;" type="text" class="inp" id="name" name="name">
+                    <div class="">
+                        <label class="radio-container">
+                            AM
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            PM
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="" style="display:flex;">
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="plate">Facility:</label>
+                    <input style="width:100%;" type="text" class="inp" id="plate" name="plate">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="tour">Post:</label>
+                    <input type="text" style="width:90%;" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="name">Type of incident:</label>
+                    <input style="width:60%;" type="text" class="inp" id="name" name="name">
+                </div>
+            </div>
+
+            <div class="input-row" style="margin-top:3rem;">
+                <div class="input-container">
+                    <label for="report">Report prepaired by:</label>
+                    <input style="width:60%;" type="text" class="inp" id="report" name="report">
+                </div>
+                <div class="input-container" style="text-align:end;">
+                    <label for="tour">Title:</label>
+                    <input style="width:95%;" type="text" class="inp" id="tour" name="tour">
+                </div>
+
+            </div>
+
+            <div class="" style="display:flex;">
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="plate">Signature:</label>
+                    <input style="width:100%;" type="text" class="inp" id="plate" name="plate">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="tour">Pages in report:</label>
+                    <input type="text" style="width:60%;" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="name">Page #:</label>
+                    <input style="width:80%;" type="text" class="inp" id="name" name="name">
+                </div>
+            </div>
+
+
+            <div class="row"  style="margin-top:2rem;">
+                <div class="col-md-3">PERSONS INVOLVED: </div>
+                <div class="col-md-9">
+                    <div class="col-md-2" id="visitor">V=visitor</div>
+                    <div class="col-md-2" id="staff">S=Staff</div>
+                    <div class="col-md-2" id="client">C=Client</div>
+                    <div class="col-md-2" id="victim">V=Victim</div>
+                    <div class="col-md-2" id="witness">W=Witness</div>
+                    <div class="col-md-2" id="other">O=Other</div>
+                </div>
+            </div>
+            <br />
+            <table style="width:100%">
+                <tr>
+                    <th>V-S-C</th>
+                    <th>V-W-O</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Sex</th>
+                    <th>HA#/HDC#/CN#</th>
+                    <th>Room and Bed</th>
+                    <th>Age</th>
+                    <th>DOB</th>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </table>
+
+            <div class="" style="margin-top:2rem;">
+                <div class="" style="display:flex;">
+                    BRIEF DESCRIPTION OF INCIDENT:(Who, When, Why, Where and How) information on additional page
+                    <div class="" style="margin-left:2rem;">
+                        <label class="radio-container">
+                            YES
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            NO
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <table style="width:100%; ">
+
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+            </table>
+
+
+
+            <div class="" style="margin-top:2rem;">
+                <div class="" style="display:flex;">
+                    EMERGENCY RESPONDERS:(NYPD - DHSP - EMS - FDNY) <i>List all that apply</i> - information on additional page
+                    <div class="" style="margin-left:2rem;">
+                        <label class="radio-container">
+                            YES
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            NO
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <table style="width:100%">
+                <tr>
+                    <th>Responder</th>
+                    <th>Time Called </th>
+                    <th>Time Arrived</th>
+                    <th>Name</th>
+                    <th>Badge</th>
+                    <th>Unit</th>
+                    <th>Comments</th>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+            </table>
+
+
+            <div class="" style="margin-top:2rem;">
+                <div class="" style="display:flex;">
+                    EMERGENCY RESPONDERS:(NYPD - DHSP - EMS - FDNY) <i>List all that apply</i> - information on additional page
+                    <div class="" style="margin-left:2rem;">
+                        <label class="radio-container">
+                            YES
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            NO
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <table style="width:100%">
+                <tr>
+                    <th>Responder</th>
+                    <th>Time Called </th>
+                    <th>Time Arrived</th>
+                    <th>Name</th>
+                    <th>Badge</th>
+                    <th>Unit</th>
+                    <th>Comments</th>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+
+                </tr>
+            </table>
+
+            <div class="" style="margin-top:2rem;">
+                <div class="" style="display:flex;">
+                    Injuries: information on additional page
+                    <div class="" style="margin-left:2rem;">
+                        <label class="radio-container">
+                            YES
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            NO
+                            <input type="radio" name="headlights" />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <table style="width:100%">
+                <tr>
+                    <th>Name</th>
+                    <th>Type of Injury </th>
+                    <th>Removed to Hospital</th>
+                    <th>Hospital</th>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td style="display:flex; outline:none;">
+                        <div class="" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+                    <td></td>
+                    <td style="display:flex; outline:none;">
+                        <div class="" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </td>
+                    <td></td>
+                </tr>
+
+
+            </table>
+
+
+            <div>
+                <i>For Office/Staff/Corporate Officer use only.</i>
+            </div>
+            <div class="" style="display:flex;">
+                <div class="input-container" style="margin-top:2rem;">
+                    <label for="plate">Report Reviewed by/print:</label>
+                    <input style="width:40%;" type="text" class="inp" id="plate" name="plate">
+                </div>
+                <div class="input-container" style="margin-top:2rem;">
+                    <label for="tour">Title:</label>
+                    <input type="text" style="width:80%;" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container" style="margin-top:2rem;">
+                    <label for="name">Date:</label>
+                    <input style="width:80%;" type="date" class="inp" id="name" name="name">
+                </div>
+            </div>
+
+            <div class="">
+                <label class="">
+                    <input type="checkbox" name="headlights" />
+                    <span class="checkmark"></span>
+                    Security Director/peace Officer Corporate OfficerReport Attached
+                </label>
+            </div>
+
+            <div class="" style="margin-top:1rem;">
+                <div class="" style="display:flex;">
+                    DISPOSITION/ACTION TAKEN:To be completed by program Analyst/Corporate Officer Only
+
+                </div>
+
+            </div>
+            <table style="width:100%; ">
+
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+                <tr style="height:25px;">
+                    <td></td>
+
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+
+

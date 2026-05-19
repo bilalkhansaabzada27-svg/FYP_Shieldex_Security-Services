@@ -1,0 +1,978 @@
+﻿@using System.Configuration;
+@{
+    ViewBag.Title = "InspectionSheet";
+}
+
+
+
+<script>
+    $(document).ready(function () {
+        $("#printButton").click(function () {
+            var divContent = $("#divToPrint").html();
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+            printWindow.document.write(divContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+    });
+</script>
+
+<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+<div id="divToPrint">
+
+    <style>
+
+        @@media print {
+
+            Hide the default radio button
+            input[type="radio"] {
+                display: none !important;
+            }
+
+            Style the custom radio button container
+            .radio-container {
+                position: relative !important;
+                display: inline-block !important;
+                cursor: pointer !important;
+                padding-left: 25px !important;
+                Adjust this value to change the space between the radio button and the text
+            }
+
+            Style the custom radio button
+            .checkmark {
+                position: absolute !important;
+                top: 0 !important;
+                left: 0 !important;
+                height: 20px !important;
+                Set the height of the custom radio button width: 20px !important;
+                Set the width of the custom radio button background-color: #ccc !important;
+                Default background color
+            }
+
+            When the radio button is checked, change the background color
+            input[type="radio"]:checked + .checkmark {
+                background-color: #2196F3 !important;
+                Customize the checked color as needed
+            }
+
+            Style the dot inside the custom radio button
+            .checkmark:after {
+                content: "" !important;
+                position: absolute !important;
+                display: none !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 20px !important;
+                Set the width of the dot height: 20px !important;
+                Set the height of the dot border: 2px solid #fff !important;
+                Border for the square shape
+            }
+
+            Show the dot when the radio button is checked
+            input[type="radio"]:checked + .checkmark:after {
+                display: block !important;
+            }
+
+
+
+            .cont {
+                background: white !important;
+                padding-top: 25px !important;
+            }
+
+            .vehicleFormLogo {
+                width: 11rem !important;
+                height: 11rem !important;
+            }
+
+            .logo-div {
+                display: flex !important;
+                justify-content: center !important;
+            }
+
+            .head {
+                font-weight: bold !important;
+            }
+
+            .head-sec {
+                display: flex !important;
+                /*justify-content:center;*/
+                align-items: center !important;
+            }
+
+            .head-p {
+                font-size: 2.5rem !important;
+                font-weight: bold !important;
+            }
+
+            .bottom-sec {
+                margin: 5.5rem 5rem 5.5rem 5.5rem !important;
+            }
+            /* .inp-sec {
+                display: flex;
+            }*/
+            .input-row {
+                display: flex !important;
+            }
+                /*.input-row p {
+                flex: 1;
+                margin: 0 5px;*/ /* Adjust margin as needed */
+                /*}*/
+
+                .input-row input {
+                    width: 65% !important;
+                    box-sizing: border-box !important;
+                }
+
+            .inp {
+                border-bottom: 1px solid !important;
+                border: none !important;
+            }
+
+            .sec3 {
+                font-size: 18px !important;
+                font-weight: bold !important;
+                text-decoration: underline !important;
+                margin-top: 1.5rem !important;
+            }
+
+            .text-danger {
+                font-size: 15px !important;
+                font-weight: bold !important;
+            }
+
+            .input-row {
+                /*display: flex;*/
+                justify-content: space-between !important;
+            }
+
+            .input-container {
+                flex: 1 !important;
+                display: flex !important;
+                margin-right: 10px !important; /* Adjust margin as needed */
+            }
+
+            .car {
+                display: flex !important;
+                justify-content: center !important;
+                margin: 1rem 0 !important;
+            }
+
+            .note-text {
+                color: red !important;
+                font-weight: bold !important;
+                font-size: 18px !important;
+            }
+
+            .car-condition-text {
+                color: red !important;
+                font-weight: bolder !important;
+            }
+
+            hr {
+                height: 2px !important;
+                background-color: black !important;
+            }
+
+
+            table {
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+
+            td {
+                border-bottom: 1px solid black !important;
+                padding: 5px !important;
+            }
+                /* Remove border for last cell in each row */
+                td:last-child {
+                    /*border-bottom: none;*/
+                }
+        }
+
+
+        body {
+            font-weight: bolder !important;
+        }
+
+        Hide the default radio button
+        input[type="radio"] {
+            display: none !important;
+        }
+
+        Style the custom radio button container
+        .radio-container {
+            position: relative !important;
+            display: inline-block !important;
+            cursor: pointer !important;
+            padding-left: 25px !important;
+            Adjust this value to change the space between the radio button and the text
+        }
+
+        Style the custom radio button
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            Set the height of the custom radio button width: 20px;
+            Set the width of the custom radio button background-color: #ccc;
+            Default background color
+        }
+
+        When the radio button is checked, change the background color
+        input[type="radio"]:checked + .checkmark {
+            background-color: #2196F3;
+            Customize the checked color as needed
+        }
+
+        Style the dot inside the custom radio button
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            top: 0;
+            left: 0;
+            width: 20px;
+            Set the width of the dot height: 20px;
+            Set the height of the dot border: 2px solid #fff;
+            Border for the square shape
+        }
+
+        Show the dot when the radio button is checked
+        input[type="radio"]:checked + .checkmark:after {
+            display: block;
+        }
+
+
+
+        .cont {
+            background: white;
+            padding-top: 25px;
+        }
+
+        .vehicleFormLogo {
+            width: 14rem;
+            height: 13rem;
+        }
+
+        .logo-div {
+            display: flex;
+            justify-content: center;
+        }
+
+        .head {
+            font-weight: bold;
+        }
+
+        .head-sec {
+            display: flex;
+            /*justify-content:center;*/
+            align-items: center;
+        }
+
+        .head-p {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .bottom-sec {
+            margin: 5.5rem 5rem 5.5rem 5.5rem;
+        }
+        /* .inp-sec {
+                display: flex;
+            }*/
+        .input-row {
+            display: flex;
+        }
+
+            /*.input-row p {
+                flex: 1;
+                margin: 0 5px;*/ /* Adjust margin as needed */
+            /*}*/
+
+            .input-row input {
+                width: 65%;
+                box-sizing: border-box;
+            }
+
+        .inp {
+            border-bottom: 1px solid !important;
+            border: none;
+        }
+
+        .sec3 {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 1.5rem;
+        }
+
+        .text-danger {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .input-row {
+            /*display: flex;*/
+            justify-content: space-between;
+        }
+
+        .input-container {
+            flex: 1;
+            display: flex;
+            margin-right: 10px; /* Adjust margin as needed */
+        }
+
+        .car {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .note-text {
+            color: red;
+            font-weight: bold;
+            font-size: 18px
+        }
+
+        .car-condition-text {
+            color: red;
+            font-weight: bolder;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+
+        table {
+            border-collapse: collapse;
+            width: 100% !important;
+        }
+
+        td {
+            border-bottom: 1px solid black;
+            padding: 5px;
+        }
+
+            /* Remove border for last cell in each row */
+            td:last-child {
+                /*border-bottom: none;*/
+            }
+    </style>
+
+    <style>
+
+        @@media print {
+            .logo-div {
+                margin-top: -10%;
+            }
+
+            .col {
+                text-align: center;
+                margin-top: -5%;
+            }
+
+            .head {
+                margin-left: 20%;
+            }
+
+            .head-p {
+                margin-top: -5%;
+            }
+
+            .radio-container {
+                margin-left: 30%;
+                margin-top: -2.5%;
+            }
+
+            .no {
+                margin-left: 45%;
+            }
+
+            .empty {
+                margin-left: 17%;
+            }
+
+            .one_four {
+                margin-left: 30%;
+            }
+
+            .one_two {
+                margin-left: 35%;
+                margin-top: -3.5%;
+            }
+
+            .full {
+                margin-left: 45%;
+                margin-top: -3.5%;
+            }
+
+            .Exterior {
+                margin-left: 70%;
+                margin-top: -60%;
+            }
+
+            .yes_exterior {
+                margin-left: 60%;
+                margin-top: -13%;
+            }
+
+            .no_exterior {
+                margin-left: 95%;
+                margin-top: -13%;
+            }
+
+            .Interior {
+                margin-left: 70%;
+            }
+
+            .yes_interior {
+                margin-left: 60%;
+                margin-top: -10%;
+            }
+
+            .no_interior {
+                margin-left: 95%;
+                margin-top: -10%;
+            }
+
+
+            table {
+                width: 50% !important;
+                margin-left: 60%;
+            }
+
+            .car img {
+                width: 50% !important;
+                margin-left: 60%;
+            }
+
+            .vehicle {
+                margin-left: 20%;
+            }
+
+            .inp {
+                width: 30% !important;
+            }
+
+            .current_one_four {
+                margin-left: 30%;
+                margin-top: -2.5%;
+            }
+
+            .current_one_two {
+                margin-left: 50%;
+                margin-top: -2.5%;
+            }
+
+            .current_full {
+                margin-left: 75%;
+                margin-top: -3%;
+            }
+
+            .fuel_yes {
+                margin-left: 25%;
+            }
+
+            .fuel_no {
+                margin-left: 38%;
+                margin-top: -3%;
+            }
+
+            .input_text {
+                margin-left: 47%;
+                margin-top: -3%;
+            }
+        }
+    </style>
+
+    <div class="container cont">
+        <div class="row head-sec">
+            <div class="col-lg-3 logo-div"><img class="vehicleFormLogo img-rounded" src="@ConfigurationManager.AppSettings["LogoBlack"]" alt=""></div>
+            <div class="col text-center">
+                <h1 class="head">@ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <p class="head-p"> Building Easiest, Best-est, Safest Communities</p>
+            </div>
+        </div>
+        <h1 class="text-center head">
+            VEHICLE INSPECTION REPORT
+        </h1>
+        <div class="bottom-sec">
+            <div class="input-row">
+                <div class="input-container">
+                    <label for="date">Date:</label>
+                    <input style="width:100%;" type="date" class="inp" id="date" name="date">
+                </div>
+                <div class="input-container">
+                    <label for="tour">Tour:</label>
+                    <input style="width:100%;" type="text" readonly class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container">
+                    <label for="name">Name:</label>
+                    <input style="width:100%;" type="text" readonly class="inp" id="name" name="name">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="plate">Plate#:</label>
+                    <input style="width:80%;" type="text" readonly class="inp" id="plate" name="plate">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="tour">Begining Mileage:</label>
+                    <input style="width:60%;" type="text" readonly class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="name">Ending Mileage:</label>
+                    <input style="width:60%;" type="text" readonly class="inp" id="name" name="name">
+                </div>
+            </div>
+
+            <div class="sec3">
+                <div> Vehicle Status At Start Of Tour</div>
+            </div>
+            <i class="text-danger"> (Please indicate items that are defective or need replacement)</i>
+            <div class="row">
+                <div class="col-md-6">
+
+                    <div class="row">
+                        <div class="col-md-6">Headlights:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="headlights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">Directional Signals:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="directionalSignals" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="directionalSignals" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Tail Lights:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="tailLights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="tailLights" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Tiers:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="tiers" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="tiers" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Battery:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="battery" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="battery" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Wind Shields:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="windShields" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="windShields" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Wipes:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="wipes" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="wipes" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Air Conditioners:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="airConditioners" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="airConditioners" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Horn:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="horn" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="horn" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Over Heating:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="overHeating" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="overHeating" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Oil:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="oil" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="oil" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">Vehicle Leakage:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container">
+                                Yes
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no">
+                                No
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">Fuel Level:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container empty">
+                                Empty
+                                <input type="radio" disabled name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="radio-container one_four">
+                                1/4
+                                <input type="radio" disabled name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="radio-container one_two">
+                                1/2
+                                <input type="radio" disabled name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="radio-container full">
+                                Full
+                                <input type="radio" disabled name="fuelLevel" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    <div class="row Exterior">
+                        <div class="col-md-6">Exterior Condition (Good-?)</div>
+                        <div class="col-md-3">
+                            <label class="radio-container yes_exterior">
+                                Yes
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no_exterior">
+                                No
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row Interior">
+                        <div class="col-md-6">Interior Condition (Good-?)</div>
+                        <div class="col-md-3">
+                            <label class="radio-container yes_interior">
+                                Yes
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container no_interior">
+                                No
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row" style="margin-top:rem;">
+                        <div class="col-md-12">
+                            @*<textarea class="width-100" id="comment" name="comment" rows="4" placeholder="Write your comment here..."></textarea>*@
+
+
+                            <table>
+                                <tbody>
+                                    <tr style="height:20px;">
+                                        <td colspan="3">Comments...</td>
+                                    </tr>
+                                    <tr class="textarea" style="height:20px;">
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <tr style="height:20px;">
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <tr style="height:20px;">
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <tr style="height:20px;">
+                                        <td colspan="3"></td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                    <div class="car">
+                        <img src="~/Images/car.png" />
+                    </div>
+
+                </div>
+
+            </div>
+
+            <fieldset>
+                <legend class="vehicle">Vehicle Body Condition:</legend>
+                <textarea class="width-100" id="comment" name="comment" rows="4" placeholder="Which includes dents, scratches if any please indicate where on vehicle (ex: front, back, left or right)..."></textarea>
+            </fieldset>
+
+            <div class="row" style="margin-top:2rem;">
+                <div class="col-md-4" style="text-decoration:underline; font-size:20px;">Status at the end of tour.</div>
+                <div class="col-md-8" style="text-align:end;">
+                    <label for="tour">Location of vehicle:</label>
+                    <input style="width:75%;" type="text" class="inp" id="tour" name="tour">
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:1rem;">
+                <div class="col-md-4">Current Fuel Level:</div>
+                <div class="col-md-2">
+                    <label class="radio-container">
+                        Empty
+                        <input type="radio" disabled name="fuelLevel" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-md-2 current_one_four">
+                    <label class="radio-container">
+                        1/4
+                        <input type="radio" disabled name="fuelLevel" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-md-2 current_one_two">
+                    <label class="radio-container">
+                        1/2
+                        <input type="radio" disabled name="fuelLevel" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+                <div class="col-md-2">
+                    <label class="radio-container current_full">
+                        Full
+                        <input type="radio" disabled name="fuelLevel" />
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="row" style="margin-top:1rem;">
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">Fuel Added:</div>
+                        <div class="col-md-3">
+                            <label class="radio-container fuel_yes">
+                                Yes
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="radio-container fuel_no">
+                                No
+                                <input type="radio" disabled name="vehicleLeakage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input_text" style="text-align:end;">
+                        <label for="tour">If no please indicate reason:</label>
+                        <input style="width:60%;" type="text" class="inp" id="tour" name="tour">
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div>
+                <p class="note-text"> *NOTE: VEHICLE MUST HAVE NO LESS THAN 1/2 TANK OF FUEL AT THE BEGENING OF EACH TOUR.*</p>
+                <p class="car-condition-text">**Vehicle Body Conditon: If any please indicate any changes at the begining of tour.</p>
+            </div>
+            <hr />
+            <h4 class="" style="font-weight:bold;">*CERTIFICATION*</h4>
+            <p>
+                I certify that the information is correct and i understand that any intentional    misrepresentation of fact may result in diciplinary action.
+            </p>
+
+            <div class="input-row " style="margin-top:2rem;">
+                <div class="input-container">
+                    <label for="date">Driver's Signature:</label>
+                    <input type="text" class="inp" id="date" name="date">
+                </div>
+                <div class="input-container">
+                    <label for="tour">Employe#:</label>
+                    <input type="text" class="inp" id="tour" name="tour">
+                </div>
+
+            </div>
+            <div class="input-row" style="margin-top:4rem;">
+                <div class="input-container">
+                    <label for="date">Supervisor's Signature:</label>
+                    <input type="text" class="inp" id="date" name="date">
+                </div>
+                <div class="input-container">
+                    <label for="tour">Employe#:</label>
+                    <input type="text" class="inp" id="tour" name="tour">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton1" onclick="printContent('divToPrint')" style="float: right;">Print</button>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+
+
+

@@ -1,0 +1,146 @@
+﻿@model IEnumerable<SSS.Repo.Model.PatrolWithGuardInfo>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<style>
+    .dropdown-container {
+        display: flex;
+    }
+
+    .d_flex {
+        display: flex;
+        align-items: center;
+        /*width: 345px;*/
+        margin-bottom:10px;
+    }
+
+    .tools {
+        display: flex !important;
+        align-items: center;
+    }
+
+    .box-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Patrol</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Patrol</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>View patrols</h4>
+
+            <div class="tools hidden-xs dropdown-container">
+              
+
+                <a href="javascript:;" class="reload" style="margin-left:8px;">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <div class="d_flex">
+                <select class="form-control selectpicker" data-live-search="true">
+                    <option>Select Client</option>
+                    @foreach (var item in ViewBag.ClientScheduleListwithShift)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+
+                    }
+                </select>
+            </div>
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Guard Name</th>
+                        <th>Start Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Remarks</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <a href="/Manageviewpatrols/PatrolMovementView?PatrolID=@item.PatrolID" class="btn btn-primary"><i class="fa fa-eye"></i></a>
+                            </td>
+                            <td>@item.GuardName</td>
+                            <td>@item.CreatedAt.ToString("d")</td>
+                            <td>@(new DateTime().Add(item.PatrolStartTime).ToString("hh:mm tt"))</td>
+                            <td>@(new DateTime().Add(item.PatrolEndTime).ToString("hh:mm tt"))</td>
+                            <td>@item.Remarks</td>
+                            <td>@item.UpdatedAt</td>
+                            <td>@item.PatrolStatus</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        // Capture the dropdown change event
+        $('.selectpicker').change(function () {
+            var selectedDisplayId = $(this).val(); // Get the selected Display ID
+
+            // Send AJAX request to the controller
+            $.ajax({
+                url: '@Url.Action("FilteredPatrols", "Manageviewpatrols")', 
+                type: 'GET', 
+                data: { displayId: selectedDisplayId },
+                success: function (response) {
+                    $('#datatable2 tbody').empty(); // Clear current table rows
+
+                    // Add the filtered patrol data to the table
+                    $('#datatable2 tbody').append(response);
+                },
+                error: function () {
+                    console.log("An error occurred while filtering patrols.");
+                }
+            });
+        });
+    });
+</script>

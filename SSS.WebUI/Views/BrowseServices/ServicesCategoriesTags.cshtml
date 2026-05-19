@@ -1,0 +1,22 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@{
+    ViewBag.Title = "ServicesCategoriesTags";
+    Layout = null;
+}
+
+
+
+@if (Model != null && Model.Count() > 0)
+{
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li>
+                <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id =item.Title.ToSeoUrl() + "-" + item.Id })">@item.Title</a>
+            </li>
+        }
+    </ul>
+
+}

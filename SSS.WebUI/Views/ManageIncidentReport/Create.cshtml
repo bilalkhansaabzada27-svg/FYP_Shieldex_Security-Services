@@ -1,0 +1,440 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.IncidentReport
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Incident Report</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Incident Report</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title title">
+            <h4><i class="fa fa-bars"></i>Create Incident Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                <a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Create", "ManageIncidentReport", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.IncidentReportID)
+                @Html.HiddenFor(a => a.CreatedDateTime)
+                @Html.HiddenFor(a => a.Date)
+
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class="control-label">Priority Code<sup class="text-danger">*</sup></label>
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="control-label">1</label>
+                        @Html.RadioButtonFor(model => model.PriorityCode, "1", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.PriorityCode, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="control-label">2</label>
+                        @Html.RadioButtonFor(model => model.PriorityCode, "2", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.PriorityCode, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-1">
+                        <label class="control-label">3</label>
+                        @Html.RadioButtonFor(model => model.PriorityCode, "3", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.PriorityCode, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Employee Name<sup class="text-danger">*</sup></label>
+                        @Html.DropDownListFor(model => model.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.ViolationCategory, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                        @Html.ValidationMessageFor(model => model.Guards_ID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-2">
+                        <label class="control-label">Facility Type<sup class="text-danger">*</sup></label>
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="control-label">Corporate</label>
+                        @Html.RadioButtonFor(model => model.FacilityType, "Corporate", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.FacilityType, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="control-label">Clinic</label>
+                        @Html.RadioButtonFor(model => model.FacilityType, "Clinic", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.FacilityType, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="control-label">Shelter</label>
+                        @Html.RadioButtonFor(model => model.FacilityType, "Shelter", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.FacilityType, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="control-label">Residential</label>
+                        @Html.RadioButtonFor(model => model.FacilityType, "Residential", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.FacilityType, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2">
+                        <label class="control-label">Construction</label>
+                        @Html.RadioButtonFor(model => model.FacilityType, "Construction", new { @class = "text", @required = "required" })
+                        @Html.ValidationMessageFor(model => model.FacilityType, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-4">
+                        <label class="control-label">Date<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Date, new { @class = "form-control", @type = "date", @placeholder = "Date", @maxlength = "20", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Date, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Day of the Week<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.DayOfTheWeek, new { @class = "form-control", @type = "text", @placeholder = "Day of the week", @maxlength = "10" })
+                        @Html.ValidationMessageFor(a => a.DayOfTheWeek, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label"> Time<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Time, new { @class = "form-control", @type = "time", @placeholder = "Supervisor Name", @maxlength = "40" })
+                        @Html.ValidationMessageFor(a => a.Time, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-4">
+                        <label class="control-label">Facility<sup class="text-danger">*</sup> </label>
+                        @Html.TextBoxFor(a => a.Facility, new { @class = "form-control", @type = "text", @placeholder = "Facility", @maxlength = "40" })
+                        @Html.ValidationMessageFor(a => a.Facility, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-8">
+                        <label class="control-label">Post<sup class="text-danger">*</sup></label>
+                        @*@Html.TextBoxFor(a => a.Post, new { @class = "form-control", @type = "text", @placeholder = "Post ", @maxlength = "100", @required = "required" })*@
+                        @Html.DropDownListFor(a => a.Post, (IEnumerable<SelectListItem>)ViewBag.ClientScheduleListwithShiftlist, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Post, "", new { @class = "text text-danger" })
+
+                        @*ViewBag.ClientScheduleListwithShiftlist*@
+                    </div>
+                 
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-4">
+                        <label class="control-label">Report Prepared By(Print)<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.ReportPreparedBy, new { @class = "form-control", @type = "text", @placeholder = "Report Prepared By ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.ReportPreparedBy, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Type Of Incident<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.TypeOfIncident, new { @class = "form-control", @type = "text", @placeholder = "Type Of Incident ", @maxlength = "140", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.TypeOfIncident, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Title<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Title, new { @class = "form-control", @type = "text", @placeholder = "Title ", @maxlength = "140", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Title, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @*<div class="col-sm-5">
+                            <label class="control-label">Signature<sup class="text-danger">*</sup> &nbsp; &nbsp;<a style="text-decoration:underline; color:red" target="_blank" href="/ManageDigitalSignature/Index">(Click For Digital Signatures)</a></label>
+                            <input class="form-control" name="Images" type="file" placeholder="Enter Signature File" />
+                        </div>*@
+                    @*<div class="col-sm-5">
+                            <label class="control-label">
+                                Guard Signature &nbsp; &nbsp;
+                                <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup()">
+                                    (Click For Digital Signatures)
+                                </a>
+                            </label>
+                            <input class="form-control" id="guardSignatureInput" name="G_Image" type="file" />
+                            <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px; background-color: rgb(74 74 74); filter: contrast(1.5) brightness(1.2);" />
+                        </div>*@
+                    <div class="col-sm-5">
+                        <label class="control-label">
+                            Guard Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('guard')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="guardSignatureInput" name="G_Image" type="file" accept="image/*" />
+                        <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Pages In Report<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.PagesInReport, new { @class = "form-control", @type = "number", @placeholder = "Pages In Report", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.PagesInReport, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="control-label">Page Number<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.PageNumber, new { @class = "form-control", @type = "number", @placeholder = "Page Number", @maxlength = "140", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.PageNumber, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+
+
+
+                <div class="box-body big">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label"><b>Persons Involved<sup class="text-danger">*</sup></b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <b>V=Visitor</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>S=Staff</b> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;<b>C=Client </b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>V=Victim </b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>W=Wittness</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>O=Other</b></label>
+                            @Html.TextAreaFor(a => a.PersonsInvolved, new { @class = "form-control editor1", @id = "editor1", @name = "editor1", @type = "text", @required = "required" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label">
+                                <b>Brief Description of Incident<sup class="text-danger">*</sup></b>&nbsp;&nbsp;&nbsp;<b>
+                                    (WHo,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  What,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Where,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  When,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Why,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; And How)&nbsp;&nbsp;
+                                    <label class="control-label">
+                                        <b>information on additional page</b>
+                                    </label>
+                                    &nbsp;&nbsp;
+                                    <label class="radio-container">
+                                        Yes
+                                        <input type="radio" value="Yes" name="BriefDescriptionInformationOnAdditionalPage" checked />
+                                        <span class="checkmark"></span>
+                                    </label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <label class="radio-container">
+                                        No
+                                        <input type="radio" value="No" name="BriefDescriptionInformationOnAdditionalPage" />
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </b>
+                            </label>
+                            @Html.TextAreaFor(a => a.BriefDescription, new { @class = "form-control editor1", @id = "editor2", @name = "editor1", @type = "text", @required = "required" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label">
+                                <b>Emergency Responders<sup class="text-danger">*</sup></b>&nbsp;&nbsp;<b>(NYPD,&nbsp;&nbsp; DHSPD,&nbsp;&nbsp; EMS,&nbsp;&nbsp;FDNY)&nbsp;&nbsp;</b><label class="control-label">
+                                    <b>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;List all that apply
+                                        - information on additional page
+                                    </b>
+                                </label>
+                                &nbsp;&nbsp;
+                                <label class="radio-container">
+                                    Yes
+                                    <input type="radio" value="Yes" name="EmergencyInformationOnAdditionalPage" checked />
+                                    <span class="checkmark"></span>
+                                </label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <label class="radio-container">
+                                    No
+                                    <input type="radio" value="No" name="EmergencyInformationOnAdditionalPage" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </label>
+                            @Html.TextAreaFor(a => a.EmergencyResponders, new { @class = "form-control editor1", @id = "editor3", @name = "editor1", @type = "text", @required = "required" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label">
+                                <b>Injuries<sup class="text-danger">*</sup></b><label class="control-label">
+                                    <b>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;information on additional page
+                                    </b>
+                                </label>
+                                &nbsp;&nbsp;
+                                <label class="radio-container">
+                                    Yes
+                                    <input type="radio" value="Yes" name="InjuriesInformationOnAdditionalPage" checked />
+                                    <span class="checkmark"></span>
+                                </label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <label class="radio-container">
+                                    No
+                                    <input type="radio" value="No" name="InjuriesInformationOnAdditionalPage" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </label>
+                            @Html.TextAreaFor(a => a.InjuriesDescription, new { @class = "form-control editor1", @id = "editor4", @name = "editor1", @type = "text", @required = "required" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-5">
+                            <label class="control-label"><b>Report Reviewed By(Print)<sup class="text-danger">*</sup></b></label>
+                            @Html.TextBoxFor(a => a.ReportReviewedByPrint, new { @class = "form-control", @type = "text", @placeholder = " Report Reviewed", @maxlength = "140", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.ReportReviewedByPrint, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label class="control-label">Title<sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(a => a.Title, new { @class = "form-control", @type = "text", @placeholder = "Title", @maxlength = "40", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Title, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-3">
+                            <label class="control-label">Date<sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(a => a.Date_footer, new { @class = "form-control", @type = "date", @placeholder = "Date", @maxlength = "140", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Date, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <input type="checkbox" id="inactive" name="SecurityDirectorPeaceOfficerCorporateOfficer" true="1">
+                    <label for="inactive"> Security Director/peace Officer Corporate OfficerReport Attached</label>
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label"><b>Disposition/Action Token : To be Completed by Program Analyst/Corporate<sup class="text-danger">*</sup></b></label>
+                            @Html.TextAreaFor(a => a.Discription_CorporateOfficerOnly, new { @class = "form-control editor5", @id = "editor5", @name = "editor1", @type = "text", @required = "required" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success" onclick="prepareFormForSubmission()">Save</button>
+                    <a href="/ManageIncidentReport/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+    .title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+</style>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor2');
+</script>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor3');
+</script>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor4');
+</script>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor5');
+</script>
+
+<script>
+    function openSignaturePopup(type) {
+        const popup = window.open(`/ManageDigitalSignature/Index?type=${type}`, 'signaturePopup', 'width=600,height=400');
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === type) {
+                const base64Signature = event.data.signature;
+                bindSignatureToForm(type, base64Signature);
+            }
+        }, false);
+    }
+
+    function bindSignatureToForm(type, base64Signature) {       
+            const uploadedGuardSignature = document.getElementById('uploadedGuardSignature');
+            uploadedGuardSignature.src = base64Signature;
+            uploadedGuardSignature.style.display = 'block';
+            document.getElementById('guardSignatureInput').dataset.base64Signature = base64Signature;
+    }
+
+    function convertBase64ToFile(base64Data, fileName) {
+        if (!base64Data.includes('data:image')) {
+            console.error('Invalid base64 data. Ensure the base64 string is an image.');
+            return null;
+        }
+
+        const byteString = atob(base64Data.split(',')[1]); // Get the base64-encoded part
+        const mimeType = base64Data.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)[1]; // Extract MIME type
+
+        const byteArray = new Uint8Array(byteString.length);
+        for (let i = 0; i < byteString.length; i++) {
+            byteArray[i] = byteString.charCodeAt(i);
+        }
+
+        return new File([byteArray], fileName, { type: mimeType });
+    }
+
+
+    function prepareFormForSubmission() {
+        const form = document.getElementById('Create'); // Replace with your form ID
+
+        // Check if the form is valid (this checks all 'required' fields)
+        if (!form.reportValidity()) {
+            // If the form is not valid, stop submission
+            return;
+        }
+        const guardSignatureInput = document.getElementById('guardSignatureInput');      
+        // If a base64 signature exists for guard, convert and append it as a file
+        if (guardSignatureInput.dataset.base64Signature) {
+            const base64GuardSignature = guardSignatureInput.dataset.base64Signature;
+            const guardFile = convertBase64ToFile(base64GuardSignature, 'guardsignatureIncident.png');
+            const guardDataTransfer = new DataTransfer();
+            guardDataTransfer.items.add(guardFile);
+            guardSignatureInput.files = guardDataTransfer.files;
+        }
+
+       // document.getElementById('Create').submit();
+        form.submit();
+    }
+</script>

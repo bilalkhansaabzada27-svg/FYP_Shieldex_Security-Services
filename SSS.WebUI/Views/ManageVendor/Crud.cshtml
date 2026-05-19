@@ -1,0 +1,102 @@
+﻿@model SSS.Common.DTO.VendorDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Vendor</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageVendor", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.IsActive)
+                @Html.HiddenFor(a => a.AccountID)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.VendorCode)
+                @Html.HiddenFor(a => a.Organization_ID)
+                @Html.HiddenFor(a => a.Vendor_ID)
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Vendor Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.VendorName, new { @class = "form-control", @type = "text", @placeholder = "Name " })
+                        @Html.ValidationMessageFor(a => a.VendorName, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Account</label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.HeadAccountID, (IEnumerable<SelectListItem>)ViewBag.HeadAccounts, new { @class = "form-control" })
+                    </div>
+                </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Email</label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "text", @placeholder = "Email" })
+                        </div>
+
+                        <label class="col-sm-2 control-label">Phone <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.Phone, new { @class = "form-control", @type = "text", @placeholder = "Phone" })
+                            @Html.ValidationMessageFor(a => a.Phone, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Contact Person <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.ContactPerson, new { @class = "form-control", @type = "text", @placeholder = "Person Name" })
+                            @Html.ValidationMessageFor(a => a.ContactPerson, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <label class="col-sm-2 control-label">CNIC <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.CNIC, new { @class = "form-control", @type = "text", @placeholder = "CNIC Contact Person" })
+                            @Html.ValidationMessageFor(a => a.CNIC, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Mobile <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.Mobile, new { @class = "form-control", @type = "text", @placeholder = "Mobile Contact Person",@reqiured="required" })
+                        </div>
+
+                        <label class="col-sm-2 control-label">City </label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.City, new { @class = "form-control", @type = "text", @placeholder = "City" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Address</label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Address, new { @class = "form-control", @type = "text" })
+                        </div>
+                    </div>
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                    </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<!-- CKEDITOR -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Vendor.js"></script>

@@ -1,0 +1,284 @@
+﻿@using SSS.Common
+@using System.Configuration
+@using SSS.WebUI.Security
+@*@model SSS.Common.DTO.GuardLeaveDTO*@
+@model SSS.Repo.AdminDTO.GuardLeaveV1DTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+
+    int GuardsTypeID = CookieHandler.GuardsTypeID;
+
+    int GuardsID = CookieHandler.Guards_ID;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<style>
+    .big {
+        padding: 35px 35px 55px !important;
+    }
+</style>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i> Leave</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Crud", "ManageGuardsLeave", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.GuardsLeave_ID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.Organization_ID)
+                @*@Html.HiddenFor(a => a.CreatedDate)*@
+                @*@Html.TextBoxFor(a => a.ClinetID, new { @hidden = "hidden" })*@
+                @Html.TextBoxFor(a => a.ClientLocation_ShfitId, new { @hidden = "hidden" })
+
+                <input type="hidden" value="1" name="leave_type_id" />
+                <div class="form-group">
+
+
+                    <label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, new { @class = "form-control selectpicker", data_live_search = "true", id = "GuardsDropdown" })
+                        @Html.ValidationMessageFor(a => a.Guards_ID, "", new { @class = "text text-danger" })
+                    </div>
+
+
+
+                    <label class="col-sm-2 control-label">Leave Type<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+
+                        @*@Html.DropDownListFor(a => a.leave_type_id, (IEnumerable<SelectListItem>)ViewBag.LeaveTypes, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                            @Html.ValidationMessageFor(a => a.leave_type_id, "", new { @class = "text text-danger" })*@
+                        <input value="Annual Leave" class="form-control" disabled />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @*<label class="col-sm-2 control-label">Created Date<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.CreatedDate, new { @class = "form-control", @id = "CurrentDate" })
+                            @Html.ValidationMessageFor(a => a.CreatedDate, "", new { @class = "text text-danger" })
+                        </div>*@
+                    <label class="col-sm-2 control-label">From Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.FromDate, new { @class = "form-control datepicker", @type = "text" })
+                        @*<input class="form-control datepicker" type="text" name="FromDate" id="FromDate" size="10">*@
+                        @Html.ValidationMessageFor(a => a.FromDate, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Date To<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ToDate, new { @class = "form-control datepicker", @type = "text" })
+                        @*<input class="form-control datepicker" type="text" name="ToDate" id="ToDate" size="10">*@
+                        @Html.ValidationMessageFor(a => a.ToDate, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Client<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-10">
+
+                        @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.GuardShiftLocationLookupList, new { @class = "form-control selectpicker", id = "DisplayDropdown" })
+                        @Html.ValidationMessageFor(a => a.DisplayId, "", new { @class = "text text-danger" })
+                    </div>
+
+
+                </div>
+
+
+                @*<div class="form-group">
+                        <label class="col-sm-2 control-label">Client<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+
+                            @Html.DropDownListFor(a => a.ClinetID, (IEnumerable<SelectListItem>)ViewBag.ClientList, new { @class = "form-control selectpicker" })
+                            @Html.ValidationMessageFor(a => a.ClinetID, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <label class="col-sm-2 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.ShiftType_ID, new { @hidden = "hidden" })
+                            @Html.TextBoxFor(a => a.Shift, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                        </div>
+                    </div>*@
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Reason</label>
+                    <div class="col-sm-10">
+                        @Html.TextAreaFor(a => a.ReasonOfLeave, new { @class = "form-control", @rows = "3", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ReasonOfLeave, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+@*<script>
+        $(function () {
+            $("#Guards_ID,#FromDate,#ToDate").change(function () {
+
+                loaddataforAP();
+
+            });
+        });
+
+
+        function loaddataforAP() {
+
+
+            var dropdownId = $('#Guards_ID').val();
+            //   alert(dropdownId);
+            var dateFrom = $('#FromDate').val();
+            var dateTo = $('#ToDate').val();
+            $.get('/ManageGuardsLeave/GetClientSift', { dropdownId: dropdownId, dateFrom: dateFrom, dateTo: dateTo }, function (data) {
+                debugger;
+                $('#Client').val(data.Client);
+                $('#Shift').val(data.Shifts);
+                $('#ShiftType_ID').val(data.ShiftTypeId);
+                $('#ClinetID').val(data.ClientId);
+            });
+        }
+
+        loaddataforAP();
+
+
+    </script>*@
+<script>
+    $(document).ready(function () {
+        var currentDateInput = $('#CurrentDate');
+        var now = new Date();
+
+        var month = now.getMonth() + 1; // Month is zero-indexed, so add 1
+        var day = now.getDate();
+        var year = now.getFullYear();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var period = hours >= 12 ? 'PM' : 'AM';
+
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        var formattedDateTime = month + '/' + day + '/' + year + ' ' + hours + ':' + ('0' + minutes).slice(-2) + ' ' + period;
+
+        currentDateInput.val(formattedDateTime);
+    });
+
+    $(document).ready(function () {
+        var gdID = $("#GuardsDropdown").val();
+        updateDisplayDropdown(gdID);
+    $('#GuardsDropdown').change(function () {
+        var guardsId = $(this).val();
+        updateDisplayDropdown(guardsId);
+    });
+});
+
+
+function updateDisplayDropdown(guardsId) {
+    $.ajax({
+        url: '@Url.Action("GetClientsWithShiftDetails", "ManageGuardsLeave")',  // Server-side action
+        type: 'GET',
+        data: { guardsId: guardsId },
+        success: function (response) {
+            var displayDropdown = $('#DisplayDropdown');
+            displayDropdown.empty();
+
+            $.each(response, function (index, option) {
+                displayDropdown.append('<option value="' + option.DisplayId + '">' + option.DisplayTitle + '</option>');
+            });
+
+            displayDropdown.selectpicker("refresh");
+        },
+        error: function () {
+            console.log("Error retrieving data.");
+        }
+    });
+}
+
+</script>
+
+@*<script>
+        $(function () {
+            $("#Guards_ID,#FromDate,#ToDate").change(function () {
+                var dropdownId = $('#Guards_ID').val();
+                var dateFrom = $('#FromDate').val();
+                var dateTo = $('#ToDate').val();
+                $.get('/ManageGuardsLeave/GetClientSift', { dropdownId: dropdownId, dateFrom: dateFrom, dateTo: dateTo }, function (data) {
+                    debugger;
+                    $('#Client').val(data.Client);
+                    $('#Shift').val(data.Shifts);
+                    $('#ShiftType_ID').val(data.ShiftTypeId);
+                    $('#ClinetID').val(data.ClientId);
+                });
+            });
+
+
+
+        });
+
+
+
+        function loaddata()
+        {
+            debugger;
+
+            var dropdownId = $('#Guards_ID').val();
+            if (dropdownId==0)
+            {
+                alert("Aa");
+                $('#Guards_ID option:first').prop('selected', true);
+            });
+            }
+            alert(dropdownId);
+            var dateFrom = $('#FromDate').val();
+            var dateTo = $('#ToDate').val();
+            $.get('/ManageGuardsLeave/GetClientSift', { dropdownId: dropdownId, dateFrom: dateFrom, dateTo: dateTo }, function (data) {
+                debugger;
+                $('#Client').val(data.Client);
+                $('#Shift').val(data.Shifts);
+                $('#ShiftType_ID').val(data.ShiftTypeId);
+                $('#ClinetID').val(data.ClientId);
+            });
+        }
+
+        loaddata();
+    </script>*@

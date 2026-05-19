@@ -1,0 +1,83 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.ClientLocationsForClient>
+
+@{
+    ViewBag.Title = "ClientLocationsForClient";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>My Locations</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">My Locations</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>My Locations</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Location Name</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var obj in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <a href="/ManageClientsLocation/Create?ClientsLocationId=@obj.ClientsLocationId&Source=client" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                            </td>
+                            <td>@obj.LocationName</td>
+                            <td>@obj.Latitude</td>
+                            <td>@obj.Longitude</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true
+        });
+    });
+</script>
+

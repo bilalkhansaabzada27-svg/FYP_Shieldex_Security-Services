@@ -1,0 +1,106 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.GuardsLeaveWithDetails
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Leave Status</a>
+            </li>
+            <li>Leave Status</li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Manage Leave Status</h3>
+        </div>
+        <!-- /BREADCRUMBS -->
+    </div>
+</div>
+<div class="row">
+    <div class="box border primary">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Leave Status</h4>
+            <div class="tools hidden-xs">
+               
+               
+             
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("LeaveStatus", "ManageLeave", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.GuardsLeave_ID)
+                @Html.HiddenFor(a => a.FromDate)
+                @Html.HiddenFor(a => a.ToDate)
+                @Html.HiddenFor(a => a.ShiftType_ID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.Guards_ID)
+                @Html.HiddenFor(a => a.leave_type_id)
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Status <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                        @Html.DropDownListFor(a => a.LeaveStatusId, (IEnumerable<SelectListItem>)ViewBag.StatusLeave, "--Select Status--", new { @class = "form-control selectpicker", @reuired = "required", data_live_search = "true" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Remarks<i class="fa fa-asterisk"></i></label>
+                        @Html.TextAreaFor(w => w.Remarks, new { @class = "form-control editor-1", @rows = "8", @id = "pageDescriptionInput", @Required = "Required" })
+                    </div>
+                </div>
+
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageLeave/GuardsLeave" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+
+    .box.border.primary > .box-title {
+        color: #FFFFFF !important;
+        background-color: black !important;
+        border-bottom: 1px solid black !important;
+    }
+</style>

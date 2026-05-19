@@ -1,0 +1,77 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@{
+    ViewBag.Title = "Search";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Content/ssg_img/SSGSearch.jpg);">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Services</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="#">home</a> / services
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Services Area -->
+<section class="cleaning-content-block services">
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                    <div class="single-service-item-block single-service">
+                        <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important "></a>
+                        <h3>@item.Title</h3>
+
+                        @*@Html.Raw(item.Description)*@
+                        @{
+                            var Dec = BusinessManager.Truncate(item.Description, 150);
+                            string plainText = Regex.Replace(Dec, "<.*?>", String.Empty);
+                        }
+                        <p>@plainText</p>
+                        <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="read-more-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            }
+
+            @if (Model.Any()==false)
+            {
+                <h2>
+                    No service matches your search criteria.
+                </h2>
+            }
+        </div>
+    </div>
+</section>
+<!-- End Services Area -->
+<!-- Start Testimonials Area -->
+@{
+    Html.RenderAction("Index", "BrowseTestimonial");
+}
+<!-- End Testimonials Area -->
+<!-- Start Why Choose Us Area -->
+<!-- End Why Choose Us Area -->
+<!-- Subscribe Section -->
+<br />
+@{
+    Html.RenderAction("Subscribers", "Home");
+
+}
+<!-- End Subscribe Section -->
+<!-- Start scroll to top feature -->
+<a href="#" id="back-to-top" title="Back to Top">
+    <i class="fa fa-long-arrow-up"></i>
+</a>
+<!-- End scroll to top feature -->

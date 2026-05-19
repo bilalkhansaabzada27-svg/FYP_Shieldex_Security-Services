@@ -1,0 +1,178 @@
+﻿@model IEnumerable<SSS.Repo.Model.Blog>
+@using SSS.Common
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+
+<style>
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+</style>
+
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Blog</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / blog
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Main Content Area -->
+<section class="cleaning-content-block blog-area gray-bg">
+    <div class="container">
+        <div class="row">
+            <!-- Blog Main-content area -->
+            <div class="col-lg-8 col-md-7">
+                <div class="row">
+                    @if(Model != null && Model.Count()>0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <!-- Single Blog Item-->
+                            <div class="col-lg-12">
+                                <!-- Blog Item -->
+                                <div class="blog-item wow animate__animated animate__fadeInUp">
+                                    <a href="@Url.RouteUrl("blog-detail", new { controller = "Blogs", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="single-boxed-item mb-20">
+                                        <img src="/Uploads/GuardPhoto/@item.ImageURL" alt="Blog Image">
+                                        @*@{
+                                            item.CreatedDateTime = DateTime.Now;
+                                        }*@
+                                        <div class="date">@item.CreatedDateTime.Value.ToString("dd, MMM")</div>
+                                    </a>
+                                    <div class="blog-text">
+                                        <ul class="list-inline">
+                                            <li><a><i class="fa fa-comments"></i> @item.CommentCount Comments  @*5 Comments*@</a></li>
+                                            <li><a><i class="fa fa-user"></i> By @ConfigurationManager.AppSettings["CompnayName"]</a></li>
+                                        </ul>
+                                        <h3><a href="@Url.RouteUrl("blog-detail", new { controller = "Blogs", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })">@item.Title</a></h3>
+                                        @{
+                                            var Dec = BusinessManager.Truncate(item.Description, 150);
+                                            string plainText = Regex.Replace(Dec, "<.*?>", String.Empty);
+                                        }
+                                        @*<p>@plainText</p>*@
+                                    </div>
+                                    <div class="post-share-area">
+                                        <div class="row">
+                                            <div class="col-lg-5">
+                                                <a href="@Url.RouteUrl("blog-detail", new { controller = "Blogs", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="read-more-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                                            </div>
+
+                                            <div class="col-lg-7 text-end">
+                                                <ul class="list-inline">
+                                                    @*<li><i class="ion-android-share-alt"></i> Share:</li>*@
+                                                    <li><a href="@ConfigurationManager.AppSettings["CompanyFacebook"]" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                                    <li><a href="@ConfigurationManager.AppSettings["CompanyTwitter"]" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                                    <li><a href="@ConfigurationManager.AppSettings["CompanyGoogle"]" target="_blank"><i class="fa-brands fa-google"></i></a></li>
+
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- End Blog Item -->
+                            </div> <!-- End Single Blog Item-->
+                            <!-- Single Blog Item-->
+                        }
+                    }
+
+
+                </div>
+
+                <!--<div class="row">-->
+                    <!-- Pagination -->
+                    <!--<div class="col-lg-12 text-center">
+                        <ul class="pagination pagination-box">
+                            <li class="disabled">
+                                <a href="blog.html" aria-label="Previous">
+                                    <i class="fa fa-angle-double-left"></i>
+                                </a>
+                            </li>
+                            <li class="active"><a href="blog.html">1 <span class="sr-only">(current)</span></a></li>
+                            <li><a href="blog.html">2</a></li>
+                            <li><a href="blog.html">3</a></li>
+                            <li><a href="blog.html">4</a></li>
+                            <li>
+                                <a href="blog.html" aria-label="Next">
+                                    <i class="fa fa-angle-double-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>--> <!-- End Pagination -->
+                <!--</div>-->
+            </div>
+            <!-- End Blog Main-content area -->
+            <!-- Blog Right Sidebar -->
+            <div class="col-lg-4 col-md-5">
+
+
+                @using (Html.BeginForm("SearchingBlog", "Blogs", FormMethod.Post))
+                {
+                    <div class="blog-serch-form">
+                        <input type="text" name="Title" required placeholder="Search here.....">
+                        <button type="submit"><i class="fa fa-search"></i></button>
+                    </div>
+                }
+
+
+
+                @{
+                    Html.RenderAction("RecentBlog", "Blogs");
+                }
+
+
+                @{
+                    Html.RenderAction("SideBarBlogCategory", "Blogs");
+                }
+
+                <div class="tag_widget tag_list">
+                    <h3 class="widget-title">Tags</h3>
+                    @{
+                        Html.RenderAction("ServicesCategoriesTags", "BrowseServices");
+                    }
+                </div>
+
+                @*<div class="tag_widget tag_list">
+            <h3 class="widget-title">Tags</h3>
+            <ul>
+                <li>
+                    <a>Availability 24/7</a>
+                </li>
+                <li>
+                    <a>Professional Guard</a>
+                </li>
+                <li>
+                    <a>Well Groom</a>
+                </li>
+                <li>
+                    <a>Fully Licensed</a>
+                </li>
+                <li>
+                    <a>24/7 Managemen</a>
+                </li>
+                <li>
+                    <a>On Time</a>
+                </li>
+
+            </ul>
+        </div>*@
+            </div>
+            <!-- Blog Right Sidebar -->
+        </div>
+    </div>
+</section>
+<!-- End Main Content Area -->

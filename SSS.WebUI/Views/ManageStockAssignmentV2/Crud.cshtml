@@ -1,0 +1,199 @@
+﻿@using SSS.Common
+@*@model SSS.Common.DTO.StockAssignmentDTO*@
+@model SSS.Repo.AdminDTO.StockAssignmentDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+
+<style>
+    .inputbox {
+        margin-left: 10px;
+    }
+</style>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Stock Assignment</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageStockAssignmentV2", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.StockAssign_ID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.Organization_ID)
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.AssignDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.AssignDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Item <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Item_ID, (IEnumerable<SelectListItem>)ViewBag.Items, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.Item_ID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Item No</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ItemNo, new { @class = "form-control", @type = "text" })
+                    </div>
+                    <label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.AssignTo_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                        @Html.ValidationMessageFor(a => a.AssignTo_ID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Stock Type<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.StockType_ID, (IEnumerable<SelectListItem>)ViewBag.StockTypes, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.StockType_ID, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Qty <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Quantity, new { @class = "form-control", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.Quantity, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="text-wrap:nowrap" ; class="col-sm-2 control-label">Assign To Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.AssignToDate, new { @class = "form-control datepicker inputbox", @type = "text" , @id = "assignToDate" })
+                        @Html.ValidationMessageFor(a => a.AssignToDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">From Time<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.FromTime, new { @class = "form-control", @type = "time", @id = "fromTime" })
+                        @*@Html.ValidationMessageFor(a => a.FromTime, "", new { @class = "text text-danger" })*@
+                    </div>
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">To Time<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.ToTime, new { @class = "form-control", @type = "time" , @id = "toTime" })
+                        @*@Html.ValidationMessageFor(a => a.ToTime, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+                @Html.TextBoxFor(a => a.RemainingBalance, new { @class = "form-control", @type = "hidden", @hidden = "hidden" })
+
+                <div class="col-md-9">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Remarks</label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Remarks, new { @class = "form-control", @rows = "3", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.Remarks, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <button id="send" type="submit" class="btn btn-success">Save</button>
+                    <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/StockAssignment.js"></script>
+<script>
+    var TempQuantity = 0;
+    $(function () {
+        $("#Item_ID").change(function () {
+            debugger;
+            var id = $(this).val();
+            $.get('/ManageStockAssignmentV2/GetBalance', { id: id }, function (data) {
+                debugger;
+                $('#Quantity').val(data);
+                $('#RemainingBalance').val(data);
+                TempQuantity= data;
+            });
+        });
+
+    });
+    $(function () {
+        $("#Quantity").blur(function () {
+            debugger;
+        var qty = $("#Quantity").val();
+        if (TempQuantity > 0 & qty > 0) {
+            if (qty > TempQuantity) {
+                alert("Quantity is Greater Then Balance! Current Balance= " + TempQuantity);
+                $('#send').prop('disabled', true);
+            } else {
+                $('#send').prop('disabled', false);
+            }
+        } else {
+            $('#send').prop('disabled', false);
+        }
+        });
+    });
+
+
+
+    $(document).ready(function () {
+        function getCurrentDate() {
+            let today = new Date();
+            let day = String(today.getDate()).padStart(2, '0');
+            let month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+            let year = today.getFullYear();
+
+            return month + '/' + day + '/' + year;
+        }
+        $('#assignToDate').val(getCurrentDate());
+
+        function getCurrentTime24Hour() {
+            let now = new Date();
+            let hours = String(now.getHours()).padStart(2, '0'); // 24-hour format
+            let minutes = String(now.getMinutes()).padStart(2, '0');
+            return hours + ':' + minutes;
+        }
+
+        // Set current time in the 'From Time' field
+        $('#fromTime').val(getCurrentTime24Hour());
+        // Set time one hour later in the 'To Time' field
+        let oneHourLater = new Date();
+        oneHourLater.setHours(oneHourLater.getHours() + 1);
+        let laterHours = String(oneHourLater.getHours()).padStart(2, '0'); // 24-hour format
+        let laterMinutes = String(oneHourLater.getMinutes()).padStart(2, '0');
+        $('#toTime').val(laterHours + ':' + laterMinutes);
+    });
+
+
+
+</script>

@@ -1,0 +1,122 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.VehicleInspectionItem>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Vehicle Inspection Item</a>
+            </li>
+            <li>Vehicle Inspection Item List</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Vehicle Inspection Item</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Vehicle Inspection Item</h4>
+            <div class="tools hidden-xs">
+                <a href="/ManageVehicleInspection/VehicleInspectionItemCreate" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Head lights</th>
+                        <th>Directional Signals</th>
+                        <th>Tail Lights</th>
+                        <th>Tires</th>
+                        <th>Battery</th>
+                        <th>Wind shield</th>
+                        <th>Wipers</th>
+                        <th>Air Conditioner</th>
+                        <th>Horn</th>
+                        <th>Over heating</th>
+                        <th>Oil</th>
+                        <th>Vehicle Leakage</th>
+                        <th>Fuel Level</th>
+                        <th>Exterior Condition</th>
+                        <th>Interior Condition</th>
+                        <th>Vehicle Body Condition</th>
+                        <th>Location Vehicle</th>
+                        <th>Current FuelLevel</th>
+                        <th>Comments</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr class="gradeX">
+                        <td>
+                            <a href="/ManageVehicleInspection/PrintVehicleInspectionItemList/@item.VehicleInspectionItemID" class="btn btn-success"><i class="fa fa-print"></i></a>
+                            @*<a href="/ManageVehicleInspection/VehicleInspectionItemCreate/@item.VehicleInspectionItemID" class="btn btn-success"><i class="fa fa-edit"></i></a>*@
+
+                            @*<a href="/ManageVehicleInspection/VehicleInspectionItemCreate" class="btn btn-success"><i class="fa fa-edit"></i></a>*@
+                            @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            <!--</td>-->
+                        <td>@item.Headlights</td>
+                        <td>@item.DirectionalSignals</td>
+                        <td>@item.TailLights</td>
+                        <td>@item.Tires</td>
+                        <td>@item.Battery</td>
+                        <td>@item.Windshield</td>
+                        <td>@item.Wipers</td>
+                        <td>@item.AirConditioner</td>
+                        <td>@item.Horn</td>
+                        <td>@item.Overheating</td>
+                        <td>@item.Oil</td>
+                        <td>@item.VehicleLeakage</td>
+                        <td>@item.FuelLevel</td>
+                        <td>@item.ExteriorCondition</td>
+                        <td>@item.InteriorCondition</td>
+                        <td>@item.VehicleBodyCondition</td>
+                        <td>@item.LocationVehicle</td>
+                        <td>@item.CurrentFuelLevel</td>
+                        <td>@item.Comments</td>
+
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->

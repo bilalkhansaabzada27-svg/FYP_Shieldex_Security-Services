@@ -1,0 +1,152 @@
+﻿
+@using SSS.Common
+@model SSS.Repo.Model.LeavePolicy
+
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Leave Policy</a>
+            </li>
+            <li>Leave Policy</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Leave Policy</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Create Leave Policy</h4>
+            <div class="tools hidden-xs">
+                @*<a href="#box-config" data-toggle="modal" class="config">
+                        <i class="fa fa-cog"></i>
+                    </a>*@
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                @*<a href="javascript:;" class="collapse">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a href="javascript:;" class="remove">
+                        <i class="fa fa-times"></i>
+                    </a>*@
+            </div>
+        </div>
+        <div class="box-body big" style="height:300px;">
+            <div class="alert alert-block alert-info fade in">
+                <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                The Leave Policy page allows you to create and define leave policies for your companies. Set the Leave Policy Name, allocate Sick Leave (in hours), specify Funeral Leave, and determine if Annual Leave is offered.
+            </div>
+            @using (Html.BeginForm("Create", "ManageLeavePolicy", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.LeavePolicyId)
+                @*@Html.HiddenFor(a => a.PolicyID)*@
+
+
+
+
+
+
+                <div class="form-group">
+
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Leave Policy Name</label>
+                        @Html.TextBoxFor(a => a.Name, new { @class = "form-control", @type = "text", @placeholder = "Leave Policy Name", @maxlength = "90" })
+                        @Html.ValidationMessageFor(a => a.Name, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Sick Leave (In Hours)</label>
+                        @Html.TextBoxFor(a => a.SickLeave, new { @class = "form-control", @type = "number", @placeholder = "" })
+                        @Html.ValidationMessageFor(a => a.SickLeave, "", new { @class = "text text-danger" })
+                    </div>
+
+
+                </div>
+
+                <div class="form-group">
+
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Funeral Leave</label>
+                        @Html.TextBoxFor(a => a.FuneralLeave, new { @class = "form-control", @type = "number", @placeholder = "" })
+                        @Html.ValidationMessageFor(a => a.FuneralLeave, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Annual Leave</label>
+                        @Html.TextBoxFor(a => a.AnnualLeave, new { @class = "form-control", @type = "number", @placeholder = "" })
+                        @Html.ValidationMessageFor(a => a.AnnualLeave, "", new { @class = "text text-danger" })
+                    </div>
+
+
+                </div>
+
+
+
+
+
+                <div class="form-group pull-right" style="margin-right:3px;">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageLeavePolicy/Index" class="btn btn-danger">Cancel</a>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+<script>
+        // Replace the <textarea id="editor1"> with a CKEditor
+        // instance, using default configuration.
+        CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+    .big{
+        height:250px;
+    }
+</style>

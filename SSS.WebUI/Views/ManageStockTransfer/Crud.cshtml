@@ -1,0 +1,170 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.StockTransferDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+        <!-- BASIC -->
+        <div class="box border orange">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Stock Transfer</h4>
+                <div class="tools hidden-xs">
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body big">
+                @using (Html.BeginForm("Crud", "ManageStockTransfer", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+                {
+                    @Html.HiddenFor(a => a.StockTrans_ID)
+                    @Html.HiddenFor(a => a.CreatedBy)
+                    @Html.HiddenFor(a => a.Branch_ID)
+                    @Html.HiddenFor(a => a.Organization_ID)
+                    @Html.HiddenFor(a => a.CreatedDate)
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Date</label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.TransDate, new { @class = "form-control datepicker", @type = "text" })
+                            @*<input class="form-control datepicker" value="@DateTime.Now.Date.ToString(BusinessManager.GenralDateForamt())" type="text" name="TransDate" id="TransDate" size="10">*@
+                            @Html.ValidationMessageFor(a => a.TransDate, "", new { @class = "text text-danger" })
+                        </div>
+                        <label class="col-sm-2 control-label">Item <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.Item_ID, (IEnumerable<SelectListItem>)ViewBag.Items, "Select", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(a => a.Item_ID, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">From Location <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.FromLocation, (IEnumerable<SelectListItem>)ViewBag.Branches, "Select", new { @class = "form-control" , id = "fromLocation" })
+                            @Html.ValidationMessageFor(a => a.FromLocation, "", new { @class = "text text-danger" })
+                        </div>
+                        <label class="col-sm-2 control-label">To Location<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.ToLocation, (IEnumerable<SelectListItem>)ViewBag.Branches, "Select", new { @class = "form-control" , id = "toLocation" })
+                            @Html.ValidationMessageFor(a => a.ToLocation, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Status<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.StockType_ID, (IEnumerable<SelectListItem>)ViewBag.StockTypes, "Select", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(a => a.StockType_ID, "", new { @class = "text text-danger" })
+                        </div>
+                        <label class="col-sm-2 control-label">Qty <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.Quantity, new { @class = "form-control", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.Quantity, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    @Html.TextBoxFor(a => a.RemainingBalance, new { @class = "form-control", @type = "hidden", @hidden="hidden" })
+
+
+                    <div class="col-md-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Remarks</label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(a => a.Remarks, new { @class = "form-control", @rows = "3", @type = "text" })
+                                @Html.ValidationMessageFor(a => a.Remarks, "", new { @class = "text text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                                <button id="send" type="submit" class="btn btn-success">Save</button>
+                                <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                        <div class="form-group">
+
+                        </div>
+                }
+            </div>
+        </div>
+        <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/StockTransfer.js"></script>
+<script>
+    var TempQuantity = 0;
+    $(function () {
+        $("#Item_ID").change(function () {
+            debugger;
+            var id = $(this).val();
+            $.get('/ManageStockTransfer/GetBalance', { id: id }, function (data) {
+                debugger;
+                $('#Quantity').val(data);
+                $('#RemainingBalance').val(data);
+
+                
+                TempQuantity = data;
+            });
+        });
+
+    });
+    $(function () {
+        $("#Quantity").blur(function () {
+            debugger;
+            var qty = $("#Quantity").val();
+            if (TempQuantity > 0 & qty > 0) {
+                if (qty > TempQuantity) {
+                    alert("Quantity is Greater Then Balance! Current Balance= " + TempQuantity);
+                    $('#send').prop('disabled', true);
+                } else {
+                    $('#send').prop('disabled', false);
+                }
+            } else {
+                $('#send').prop('disabled', false);
+            }
+        });
+    });
+</script>
+<script>
+   $(document).ready(function() {
+    $('#fromLocation').change(function() {
+        var selectedLocationId = $(this).val(); // Assuming the value is the ID of the location
+        $.ajax({
+            url: '@Url.Action("GetToLocations", "ManageStockTransfer")',
+            type: 'POST',
+            data: { selectedLocationId: parseInt(selectedLocationId) },
+            success: function(data) {
+                var $toLocationDropdown = $('#toLocation');
+                $toLocationDropdown.empty();
+                $toLocationDropdown.append($('<option>').text('Select').attr('value', ''));
+
+                $.each(data, function(index, item) {
+                    $toLocationDropdown.append($('<option>').text(item.Text).attr('value', item.Value));
+                });
+            },
+            error: function() {
+                alert('Error loading locations.');
+            }
+        });
+    });
+});
+
+
+</script>

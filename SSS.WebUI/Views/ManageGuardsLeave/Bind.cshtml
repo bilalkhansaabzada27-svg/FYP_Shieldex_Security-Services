@@ -1,0 +1,172 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.Common.DTO.GuardLeaveDTO>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<style>
+    .bg-warning {
+        background-color: #d2b71a !important;
+    }
+
+    .bg-success {
+        background-color: #a8bc7b !important;
+    }
+
+    .bg-danger {
+        background-color: #d9534f !important;
+    }
+
+    .big {
+        padding: 35px 35px 55px !important;
+    }
+
+    .leave-btn {
+        display: inline-block;
+        padding: 0px 10px;
+        background-color: white;
+        color: black !important;
+        border: 1px solid lightgray;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .leave-btn:hover {
+            background-color: #f0f0f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+    .text-black {
+        color: black !important;
+    }
+
+    .box.border.purple > .box-title .tools > a :hover {
+        color: black !important;
+        opacity: 1 !important;
+    }
+
+    .box.border.purple > .box-title .tools > a {
+        color: black !important;
+    }
+</style>
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title d-flex">
+            <h4><i class="fa fa-table"></i> Leave</h4>
+            <div class="tools hidden-xs">
+                <a href="#" class="leave-btn" onclick="Crud(0)">
+                    <i class="fa fa-user-plus text-black"> Apply Annual Leave </i>
+                </a>
+                <a href="#" class="leave-btn" onclick="CrudFuneralLeave(0)">
+                    <i class="fa fa-user-plus"> Apply Funeral Leave </i>
+                </a>
+                <a href="#" class="leave-btn" onclick="CrudSickLeave(0)">
+                    <i class="fa fa-user-plus"> Apply Sick Leave </i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh" style="color:white !important"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Name</th>
+                        @*<th>Client</th>
+                            <th>Shift</th>*@
+                        <th>Leave Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                @if (CookieHandler.GuardsTypeID != (int)EnumguardType.SecurityGuards && CookieHandler.GuardsTypeID != (int)EnumguardType.BodyGuard && CookieHandler.GuardsTypeID != (int)EnumguardType.ArmedSecurityGaurd && CookieHandler.GuardsTypeID != (int)EnumguardType.UnarmedSecurityGuard)
+                                {
+                                    @*<button onclick="Crud(@item.GuardsLeave_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>*@
+                                    <button onclick="Delete(@item.GuardsLeave_ID)" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+                                }
+
+                                @if (item.leave_type_id == 3)
+                                {
+                                    <a href="/ManageGuardsLeave/FuneralLeaveReport/@item.GuardsLeave_ID" target="_blank" class="btn btn-success"><i class="fa fa-print"></i></a>
+                                }
+                                else
+                                {
+                                    <a href="/ManageGuardsLeave/PrintEmployeeNotificationLeave/@item.GuardsLeave_ID" target="_blank" class="btn btn-success"><i class="fa fa-print"></i></a>
+                                }
+
+                                @if (item.LeaveType == "2")
+                                {
+                                    <a class="btn btn-success" href="/ManageEmployeeNotificationLeave/EmployeeLeaveForm/@item.GuardsLeave_ID" target="_blank"><i class="fa fa-print"></i></a>
+                                }
+                                else if (item.LeaveType == "3")
+                                {
+                                    <a class="btn btn-success" href="/ManageEmployeeNotificationLeave/EmployeeLeaveForm/@item.GuardsLeave_ID" target="_blank"><i class="fa fa-print"></i></a>
+                                }
+
+
+                            </td>
+                            <td>@item.GuardName</td>
+                            @*<td>@item.Client</td>
+                                <td>@item.ShiftType</td>*@
+                            <td>@item.leave_type_name</td>
+                            <td>@Convert.ToDateTime(item.FromDate).ToString("dd-MMM-yyyy")</td>
+                            <td>@Convert.ToDateTime(item.ToDate).ToString("dd-MMM-yyyy")</td>
+                            <td>
+                                @if (item.LeaveStatusId == 1)
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                                else if (item.LeaveStatusId == 2)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (item.LeaveStatusId == 3)
+                                {
+                                    <span class="badge bg-danger">Declined</span>
+                                }
+                                else if (item.LeaveStatusId == 4)
+                                {
+                                    <span class="badge bg-danger">Deleted</span>
+                                }
+                            </td>
+                            <td>@item.ReasonOfLeave</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+        });
+    });
+</script>

@@ -1,0 +1,101 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.ScheduleDetailGuardAndClientDTO>
+
+@{
+    ViewBag.Title = "Load Guard Client ScheduleDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li> Schedule</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left"> Schedule</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Scheduled Guards</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        @*<th>Client Code</th>
+                        <th>Client Name</th>
+                        <th>Client Address</th>*@
+                        <th>Name</th>
+                        <th>ID Number</th>
+                        <th>Phone</th>
+                        <th>Duration </th>
+                        <th>Shift Details</th>
+                        @*<th>Shift</th>
+                            <th>Shift Start Time</th>
+                            <th>Shift End Time</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var obj in Model)
+                    {
+                        <tr class="gradeX">
+                            @*<td>@obj.ClientCode</td>
+                            <td>@obj.Client</td>
+                            <td>@obj.Address</td>*@
+                            <td>@obj.GuardName</td>
+                            <td>@obj.GuardCode</td>
+                            <td>@obj.Phone</td>
+                            <td>
+
+                                @obj.DateFrom.ToString("dd-MMM-yyyy") <b>to</b> @obj.DateTo.ToString("dd-MMM-yyyy")
+
+
+                            </td>
+                            <td>
+                                @{
+                                    var StartTime = DateTime.Today.Add(obj.ShiftStartTime);
+                                    var EndTime = DateTime.Today.Add(obj.ShiftEndTime);
+                                }
+                                @obj.GuardShift - @StartTime.ToString("hh:mm tt") <b>to</b> @EndTime.ToString("hh:mm tt")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true
+        });
+    });
+</script>

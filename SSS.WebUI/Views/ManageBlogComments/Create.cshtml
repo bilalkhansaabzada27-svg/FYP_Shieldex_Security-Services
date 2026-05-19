@@ -1,0 +1,120 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.BlogComments
+@{
+    ViewBag.Title = "Create";
+}
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Blog</a>
+            </li>
+            <li>Blog Comment</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Blog Comment</h3>
+        </div>
+       
+    </div>
+</div>
+
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add Blog</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+
+</div>
+
+
+    <!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    @*<div class="box-body big form-horizontal">*@
+    <div class="box-body big">
+        @using (Html.BeginForm("Create", "ManageBlogComments", FormMethod.Post, new { @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.Id)
+            @Html.HiddenFor(a => a.BlogId)
+            @Html.HiddenFor(a => a.CreatedDate)
+            @Html.HiddenFor(a => a.UserId)
+
+
+            <div class="form-group">
+
+                @*<div class="col-sm-6">
+                    <label class="control-label"></label>
+                    @Html.DropDownListFor(a => a.Name, (IEnumerable<SelectListItem>)ViewBag.BlogParentCategory, "--Select Perant Service--", new { @class = "form-control", style = "text-transform:capitalize;" })
+                    @Html.ValidationMessageFor(a => a.Name, "", new { @class = "text text-danger" })
+                </div>*@
+
+
+                <div class="col-sm-6">
+                    <label class="control-label"> Name</label>
+                    @Html.TextBoxFor(a => a.Name, new { @class = "form-control", @type = "text", @placeholder = "Name ", @maxlength = "160", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Name, "", new { @class = "text text-danger" })
+                </div>
+                <div class="col-sm-6">
+                    <label class="control-label"> Email</label>
+                    @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "email", @placeholder = "Email ", @maxlength = "160", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Email, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label"> Website</label>
+                    @Html.TextBoxFor(a => a.Website, new { @class = "form-control", @type = "text", @placeholder = "Website ", @maxlength = "160", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Website, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label class="control-label">Comments</label>
+                    @Html.TextAreaFor(a => a.Comments, new { @class = "form-control editor1", @id = "editor1", @name = "editor1", @type = "text", @required = "required" })
+                </div>
+            </div>
+           
+            <div class="form-group pull-right">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="/ManageBlogComments/Index" class="btn btn-danger">Cancel</a>
+            </div>
+
+
+
+        }
+
+    </div>
+</div>
+
+    <script>
+        // Replace the <textarea id="editor1"> with a CKEditor
+        // instance, using default configuration.
+        CKEDITOR.replace('editor1');
+    </script>
+
+    

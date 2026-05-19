@@ -1,0 +1,1448 @@
+﻿@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+@section metataqs{
+    @{
+        string pagetitle = "Shieldex Security Services | NYC Security Guards &Patrol | Smarter, Faster, More Personal";/*@ConfigurationManager.AppSettings["CompnayName"];*/
+        string pageURL = Request.Url.ToString();
+        //string pageKeyword = " Security Guards,Security Services,Professional Guards,Trained Security Personnel,Reliable Security Solutions,Site Security,Guard Services,Security Patrols,Surveillance,Access Control,Alarm Response,24/7 Security,Security Consultation,Customized Security Plans,Emergency Response,Event Security,Residential Security,Commercial Security,Industrial Security";
+        string pageKeyword = "NYC security services,New York City security company,licensed security guards NYC,corporate security Manhattan,event security New York,retail security Brooklyn,residential security patrol Bronx,innovative security company in NYC";
+        string pagedescription = "Shieldex Security Services delivers smarter, faster, more personal security in New York City. Licensed, bonded, and insured NYC security guards and patrol services—beating the big names with innovation";
+        //string pagedescription = "Welcome to Shieldex Security Service, where safeguarding your peace of mind is our top priority. With a steadfast commitment to protection, we specialize in providing comprehensive security solutions tailored to meet the unique needs of our clients. Whether it's safeguarding your premises, assets, or ensuring the safety of your personnel, our team of highly trained professionals stands ready to deliver unmatched expertise and dedication. At Swiftex, we believe in proactive measures, employing cutting-edge technology and strategic methodologies to mitigate risks effectively.";
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+    <meta itemprop="audience" content="Marketers" />
+}
+<style>
+    .who-we-info .single-info {
+        padding-right: 25px;
+    }
+
+    .choose-section2 {
+        background: #f8b604;
+    }
+
+    .choose-section {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+        .choose-section choose-section2 {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+    .why-choose-us {
+        padding-bottom: 70px;
+    }
+
+    .ouservicesdesc {
+        margin: 10px 20px 10px 10px;
+        text-align: center;
+        font-size: 15px;
+        text-box: auto;
+    }
+
+    .service_detail {
+        height: 172px !important;
+        padding: 10px;
+        background: white;
+    }
+
+    .taglines-carousel {
+        width: 100%;
+        overflow: hidden;
+        background: #000; /* optional: background color */
+        padding: 10px 0;
+    }
+
+    .marquee-tags {
+        display: flex;
+        gap: 10px; /* space between lines */
+    }
+
+        .marquee-tags marquee {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #f8b604;
+            line-height: 1.5;
+        }
+</style>
+
+
+@if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(SSS.Common.EnumCountry.Pakistan))
+{
+}
+else
+{
+    <script>
+
+            var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?62326';
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = url;
+            var options = {
+          "enabled":true,
+          "chatButtonSetting":{
+              "backgroundColor":"#4dc247",
+              "ctaText":"",
+              "borderRadius":"25",
+              "marginLeft":"0",
+              "marginBottom":"50",
+              "marginRight":"50",
+              "position":"right"
+          },
+          "brandSetting":{
+              "brandName":"@ConfigurationManager.AppSettings["CompnayName"]",
+              "brandSubTitle":"Team Spirit - Building the safest society client by client.",
+              "brandImg": "@ConfigurationManager.AppSettings["WhatsAppLogo"]",
+              "welcomeText":"Hi there!\nHow can I help you?",
+              "messageText":"Hello, I have a question about {{page_link}}",
+              "backgroundColor":"#0a5f54",
+              "ctaText":"Start Chat",
+              "borderRadius":"25",
+              "autoShow":false,
+              "phoneNumber":"@ConfigurationManager.AppSettings["WhatsappNumber"]"
+                }
+        };
+            s.onload = function() {
+                CreateWhatsappChatWidget(options);
+            };
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+    </script>
+}
+
+
+<style>
+    .service-team img {
+        margin-top: 100px !important;
+    }
+    .subscription::before {
+        opacity: 0.25 !important;
+    }
+    /* General Container */
+
+    .skip-title {
+        font-size: 32px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .text-center {
+        color: #666;
+        margin-bottom: 40px;
+    }
+
+    /* Inner Section Layout */
+    .inner_section .row {
+        margin-bottom: 40px;
+        margin-top:30px;
+    }
+
+    /* Left Side Image */
+    .inner_section img {
+        max-width: 100%;
+        height: 410px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    /* Right Side Content Box */
+    .right_side_content {
+        background-color: #fffbea;
+        border-left: 5px solid #f4c10f;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .right_side_content:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Heading with Icon */
+        .right_side_content h3 {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+            .right_side_content h3 svg {
+                width: 28px;
+                height: 28px;
+                margin-right: 10px;
+                fill: #f4c10f;
+            }
+
+        /* Paragraph */
+        .right_side_content p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #7a5c00;
+            font-style: italic;
+        }
+    .BoostClient{
+        margin-top:-20px !important;
+    }
+    .latest-pjoject {
+        padding: 0px 0 45px !important;
+    }
+    .next-sec {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        color: #fff;
+        padding: 25px 100px;
+        font-family: Arial, sans-serif;
+        text-transform: uppercase;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    .quote-test {
+       display: flex;
+       align-items: center;
+       gap: 10px;
+    }
+    @@media (max-width:786px){
+        .next-sec{
+            flex-wrap:wrap;
+            row-gap:12px;
+            padding:10px;
+        }
+
+    }
+    /* Small phones: 320px–375px */
+@@media only screen and (min-width: 320px) and (max-width: 375px) {
+    .promo-video {
+        width: 103% !important;
+        margin-left: 0px !important;
+    }
+    .quote-test {
+        gap: 6px !important;
+    }
+    .checkout-form-area .submit-btn {
+        width: 52% !important;
+    }
+    .service-team img {
+        margin-top: 0px !important;
+    }
+    .choose-section .col-lg-3 {
+        margin: 5px 0px 10px 0px;
+    }
+}
+
+/* Larger phones: 376px–767px */
+@@media only screen and (min-width: 376px) and (max-width: 767px) {
+    .promo-video {
+        width: 104% !important;
+        margin-left: 0px !important;
+    }
+    .service-team img {
+        margin-top: 0px !important;
+    }
+    .choose-section .single-choose .choose-text p {
+        max-width: 350px !important;
+    }
+    .fs-5 {
+        text-align: center !important;
+    }
+}
+
+    /*@@media only screen and (min-width: 320px) and (max-width: 375px) {
+        .promo-video {
+            width: 103% !important;
+            margin-left: 0px !important;
+        }
+    }
+    @@media only screen and (min-width: 376px) and (max-width: 767px) {
+        .promo-video {
+            width: 104% !important;
+            margin-left: 0px !important;
+        }
+    }
+        @@media only screen and (min-width: 320px) and (max-width: 767px) {
+
+
+
+            .service-team img {
+                margin-top: 0px !important;
+            }
+
+            .choose-section .single-choose .choose-text p {
+                max-width: 350px !important;
+            }
+
+            .fs-5 {
+                text-align: center !important;
+            }
+        }
+
+        @@media only screen and (max-width: 375px) {*/
+            /*.promo-video {
+        margin-left: 30px;
+    }
+*/ /*.quote-test {
+                gap: 6px !important;
+            }
+
+            .checkout-form-area .submit-btn {
+                width: 52% !important;
+            }
+
+            .service-team img {
+                margin-top: 0px !important;
+            }
+
+            .choose-section .col-lg-3 {
+                margin: 5px 0px 10px 0px;
+            }*/
+
+/*            .mobile_media {
+                margin: 5px 0px 10px 0px;
+            }*/
+            /*.choose-section .single-choose .choose-text p {
+max-width:340px !important;
+    }*/
+
+        /*}*/
+</style>
+@{
+    Html.RenderAction("Index", "MainSlider");
+}
+<!--<section class="taglines-carousel">
+    <div class="marquee-tags">
+        <marquee>Beating the Big Names at Their Own Game</marquee>
+        <marquee>Fresh Blood. Fierce Protection.</marquee>-->
+        @*<div class="carousel-item">• Beating the Big Names at Their Own Game</div>
+            <div class="carousel-item">• Why Settle for Old When You Can Have Bold?</div>
+            <div class="carousel-item"></div>
+            <div class="carousel-item"></div>*@
+    <!--</div>
+</section>-->
+
+
+<div class="container">
+    @*<h2 class="skip-title">Boost Productivity Ensure Accountability Keep Clients Happy</h2>*@
+    @*<p class="text-center">Skip Office turns complex skip hire data into clear, actionable insights from depot to delivery and collection.</p>*@
+    <div class="inner_section">
+        <div class="row align-items-center">
+
+            <!-- Left Side Image -->
+            <div class="col-lg-5 col-md-5 col-sm-12 text-center">
+                <img src="~/Uploads/GuardPhoto/storyimg.jpeg" class="img-fluid" alt="Security Guard Management">
+            </div>
+            <!--Third Row-->
+            <div class="col-lg-7 col-md-7 col-sm-12 BoostClient">
+                <div class="delay-01s animated fadeInDown wow animated" style="visibility: visible; animation-name: fadeInDown;">
+                    <div class="right_side_content">
+                        <!--<h3>-->
+                            @*<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="IconChangeColor" +=""><path d="M9,21h9c0.83,0,1.54-0.5,1.84-1.22l3.02-7.05C22.95,12.5,23,12.26,23,12v-2c0-1.1-0.9-2-2-2h-6.31l0.95-4.57l0.03-0.32 c0-0.41-0.17-0.79-0.44-1.06L14.17,1L7.58,7.59C7.22,7.95,7,8.45,7,9v10C7,20.1,7.9,21,9,21z M9,9l4.34-4.34L12,10h9v2l-3,7H9V9z M1,9h4v12H1V9z" id="mainIconPathAttribute"></path></svg>*@
+                            <!--<span>
+                                Boost Client Satisfaction with  Skip Services from Skip Office
+
+                            </span>
+                        </h3>-->
+                        <p>
+                            New York City doesn’t wait—and neither should your security. The “big names” built their reputations decades ago, but the city has undergone significant changes. Threats are faster, risks are more complex, and clients expect more than cookie-cutter solutions.
+                            <br />
+                            That’s where we come in. Shieldex Security Services was born in the heart of NYC to challenge the status quo. We bring fresh thinking, cutting-edge technology, and a client-first mindset that makes even the largest firms look dated, whether it’s protecting a Wall Street high-rise, a Brooklyn retail store, a Queens community event, or a Bronx residential community.
+                            <br />
+                            We deliver protection that feels sharper, faster, and more personal—because it is. In a city that never sleeps, you don’t need tired solutions. You need security that’s sharper, quicker, and more invested in your safety. We blend cutting-edge technology with a personal touch that the big-box firms can’t match. We’re not just filling posts—we’re raising the bar for what NYC security should be.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@*<div class="homepage-slides owl-carousel owl-theme">
+        <div class="single-slider-item slide-bg-1">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <h1>The <span>best</span> cleaning company in the country</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="single-slider-item slide-bg-2">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10 offset-lg-1 text-center">
+                                <h1>Professional <span>Cleaning</span> Services Provider</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="single-slider-item slide-bg-3">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10 offset-lg-1 text-center">
+                                <h1>Quality <span>Presentation</span> Customer Service are our true values</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+<div class="working-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp">
+                    <i class="fa-regular fa-clock"></i>
+                    <h3>Opening Hours</h3>
+                    <p>
+                        @ConfigurationManager.AppSettings["CompanyWorkingDays"] <br />
+                        <span>@ConfigurationManager.AppSettings["CompanyWorkingHours"]</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <i class="fa fa-phone"></i>
+                    <h3>Any Questions?</h3>
+                    <p>
+                        Call Us Now <br />
+                        <span>@ConfigurationManager.AppSettings["CompanyPhone"]</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp" data-wow-delay="0.8s">
+                    <i class="fa fa-home"></i>
+                    <h3>Visit Us</h3>
+                    <p>
+                        shieldex Security is fully <br /><span> Licensed, bonded and insured in New York State</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="cleaning-content-block about-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="section-title text-center">
+                    <h2>Next-Level Security</h2>
+                    <p>
+                        Every great disruptor starts with a simple question: Why not better?
+                    </p>
+                </div>
+                <div class="container my-5">
+
+
+                    <div class="row align-items-center">
+                        
+                        <div class="p-4 bg-light border-start border-4 border-warning rounded shadow-sm mb-4"
+                             style="background-color:#fffbea; border-color:#f4c10f;">
+                            <p>
+                                Shieldex Security Services was founded to offer something different:
+                            </p>
+                            <p class="fs-5 fst-italic mb-0" style="color:#7a5c00;">
+                                “We deliver smarter, faster, more personal protection—proving that fresh innovation can outperform
+                                the industry’s most prominent and oldest names.”
+                            </p>
+                            <!-- Font Awesome CDN -->
+                            @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">*@
+
+                            <div class="next-sec" style="">
+
+                                <div class="quote-test" >
+                                    <i class="fa-solid fa-user-ninja" style="font-size: 28px; color: #f39c12;"></i>
+                                    <span style="color:black">Crime Never Sleeps</span>
+                                </div>
+
+                                <div class="quote-test">
+                                    <i class="fa-solid fa-stopwatch" style="font-size: 28px; color: #f39c12;"></i>
+                                    <span style="color:black">Seconds Can Save Lives</span>
+                                </div>
+
+                                <div class="quote-test">
+                                    <i class="fa-solid fa-shield-alt" style="font-size: 28px; color: #f39c12;"></i>
+                                    <span style="color:black">Your Safety. Our Mission.</span>
+                                </div>
+
+                            </div>
+                            
+                            <p class="fs-5 fst-italic mb-0" style="color:#7a5c00;">
+                                We do not secure your property or asset alone; we care deeply about safeguarding your people, protecting reputations, and peace of mind. Every client gets the attention of our leadership team. Every officer is trained to exceed expectations. And every assignment is executed with precision, because we take pride in our professionalism, quick response times, and commitment to safeguarding what matters most. When you choose Shieldex, you opt for a New York security company that understands the city, its people, and the unique security needs of its residents.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>        <div class="row">
+                <div class="col-lg-6">
+                    <div class="who-we-info">
+                        <div class="single-info">
+                            <i class="fa fa-users"></i>
+                            <h4>Innovation Over Imitation</h4>
+                            <p>Modern technology and agile strategies built for NYC’s fast-moving landscape.</p>
+                        </div>
+                        <div class="single-info">
+                            <i class="fa fa-bath"></i>
+                            <h4>People First</h4>
+                            <p>Respect and dignity for our clients and our guards.</p>
+                        </div>
+                        <div class="single-info">
+                            <i class="fa fa-shield"></i>
+                            <h4>Swift Response</h4>
+                            <p>A management team on call 24/7, ready when it matters most.</p>
+                        </div>
+                        <div class="single-info">
+                            <i class="fa fa-cogs"></i>
+                            <h4>NYC Expertise</h4>
+                            <p>From Manhattan skyscrapers to Brooklyn brownstones, Queens neighborhoods, the Bronx communities, and Staten Island waterfronts – we know New York City inside and out.</p>
+                        </div>
+                        <ul class="list-inline">
+                            <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> Well Groom</li>
+                            <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> Fully Licensed</li>
+                            <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> 24/7 Management</li>
+
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="promo-video" style="height: 95%; width: 113%; margin-left: -35px;">
+                        <div class="promo-video">
+                            <div class="promo-video-block promo-video-bg" style=" background-image: url(/Content/sss_img/thumbnails-sss.jpg);">
+                                <a href="~/Content/SSS-Video.mp4" type="video/mp4" class="promo-play-btn popup-vimeo">
+                                    <i class="fa fa-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="row">
+                    <div class="col-lg-6">
+                        <div class="who-we-info">
+                            <div class="single-info">
+                                <i class="fa fa-users"></i>
+                                <h4>Our Mission</h4>
+                                <p>We believe in proactive protection and reliable service.</p>
+                            </div>
+                            <div class="single-info">
+                                <i class="fa fa-bath"></i>
+                                <h4>Our Services</h4>
+                                <p>We strive to create a safe and secure environment.</p>
+                            </div>
+                            <div class="single-info">
+                                <i class="fa fa-shield"></i>
+                                <h4>Why Choose Shieldex Security?</h4>
+                                <p>The highest standards of professionalism.</p>
+                            </div>
+                            <div class="single-info">
+                                <i class="fa fa-cogs"></i>
+                                <h4>Our Team</h4>
+                                <p>A diverse and dynamic team united by a shared passion for innovation.</p>
+                            </div>
+                            <ul class="list-inline">
+                                <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> Well Groom</li>
+                                <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> Fully Licensed</li>
+                                <li><img src="~/SysTheme/fetheme/assets/img/check.png" alt="check" /> 24/7 Management</li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="promo-video" style="height: 95%; width: 113%; margin-left: -35px;">
+                            <div class="promo-video">
+                                <div class="promo-video-block promo-video-bg" style=" background-image: url(/Content/sss_img/thumbnails-sss.jpg);">
+                                    <a href="~/Content/SSS-Video.mp4" type="video/mp4" class="promo-play-btn popup-vimeo">
+                                        <i class="fa fa-play"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+
+    </div>
+</section>
+<section class="our-services gray-bg" id="our-services">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>
+                        Security That Makes the Old Company Look… Old.
+                    </h2>
+                    <p>
+                        @*Rest assured, our expert security guard services ensure your peace of mind, every step of the way.*@
+                        A security plan is only as strong as its weakest link. Too often, the “big guys” send generic guards with generic training, leaving you with gaps. At Shieldex, we design security around you—your building, your business, your community, your event.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="/services-detail/watch-and-patrol-4" class="single-service-image service-bg-1" style="background-image: url('../../Uploads/GuardPhoto/Watchguard.jpg') !important "> </a>
+                    <div class="service_detail">
+                        <h3><a href="/services-detail/watch-and-patrol-4">Watch & Guard</a></h3>
+                        <p class="ouservicesdesc">24/7 Unarmed Security Guards – Licensed, polished, and trained to de-escalate before they deter.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="/services-detail/foot-bike-and-patrol-11" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/swiftex1.png) !important "> </a>
+                    <div class="service_detail">
+                        <h3><a href="/services-detail/foot-bike-and-patrol-11">Foot , Bike & Car Patrol</a></h3>
+                        <p class="ouservicesdesc">Visible presence that keeps threats guessing and responds in minutes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="/StaticPages/EventSecurity" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/Eventimg.jpeg) !important "> </a>
+                    <div class="service_detail">
+
+                        <h3><a href="/StaticPages/EventSecurity">Event Security</a></h3>
+                        <p class="ouservicesdesc">Festivals, concerts, private gatherings—handled with professionalism and discretion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="~/StaticPages/AccessControl" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/acescontrl.jpg) !important "> </a>
+                    <div class="service_detail">
+
+                        <h3><a href="~/StaticPages/AccessControl">Access Control</a></h3>
+                        <p class="ouservicesdesc">Protecting both profits and people, from Brooklyn boutiques to flagship stores in the Bronx.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="~/services-detail/fire-watch-14" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/FIREWATCHSWIFT.jpg) !important "> </a>
+                    <div class="service_detail">
+                        <h3><a href="~/services-detail/fire-watch-14">Fire Watch</a></h3>
+                        <p class="ouservicesdesc">Specialized teams ensuring safety and regulatory peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 wow animate__animated animate__fadeInUp">
+                <div class="single-service-item-block">
+                    @*<a href="/BrowseServices/Detail/@item.Id" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important ">*@
+                    <a href="~/services-detail/residential-security-19" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/newResidentiall.jpg) !important "> </a>
+                    <div class="service_detail">
+                        <h3><a href="~/services-detail/residential-security-19">Residential & Community Security </a></h3>
+                        <p class="ouservicesdesc">Guarded lobbies,gated communities, and neighborhood patrols across NYC.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+
+@{
+    Html.RenderAction("Index", "Quotation");
+}
+<section class="why-choose-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Why Choose Shieldex Security in NYC?</h2>
+                    <p>
+                        The truth? Bigger doesn’t mean better. The large firms rely on their history. We rely on results.
+                    </p>
+                    <br />
+                    <h4>Here’s why clients across New York City choose Shieldex Security Services:</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row ">
+            <div class="col-lg-6 col-xl-4">
+
+                <div class="choose-reasons">
+                    <i class="fa fa-users"></i>
+                    <h4>Smarter Technology</h4>
+                    <p class="">From surveillance integrations to digital reporting, our tools outpace yesterday’s methods.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-life-ring"></i>
+                    <h4>Proven Professionalism</h4>
+                    <p class="">We make sure our security guards are on time every time. Our  security professionals are licensed to deliver the best security services to our customers.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-users"></i>
+                    <h4>NYC-Born Expertise</h4>
+                    <p class="">We know the city’s rhythms, risks, and regulations because we live and work here.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4 hidden-md">
+                <div class="service-team">
+                    @*<img src="~/Content/sss_img/Why-choose-us.jpg" alt="Service Man" />*@
+                    <img src="~/Uploads/GuardPhoto/whychooseus.jpeg" alt="Service Man"/>
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4">
+                <div class="choose-reasons">
+                    <i class="fa fa-wrench"></i>
+                    <h4>Personal Service</h4>
+                    <p class="">Shieldex is a Trusted security provider in New York. Our licensed, trained guards offer 24/7 protection, access control, patrols, and tailored services. Friendly and experienced, ensuring safety for personnel and properties of any size.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-star"></i>
+                    <h4>Faster Response Times</h4>
+                    <p class="">
+                        Our management team answers calls at 2 PM or 2 AM—no red tape.
+                    </p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-life-ring"></i>
+                    <h4>Licensed New York City security guards </h4>
+                    <p class="">Trained for corporate, residential, and retail protection</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <section class="choose-section choose-section2">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 col-md-6 col-lg-3 mobile_media">
+                    <div class="d-table">
+                        <div class="d-tablecell">
+                            <div class="single-choose single-choose2 media wow animate__ animate__fadeInUp  animated" style="visibility: visible; animation-name: fadeInUp;">
+                                <div class="choose-icon choose-icon2">
+                                    <i class="flaticon-chat"></i>
+                                </div>
+                                <div class="choose-text choose-text2">
+                                    <h3>Rapid Mobile Patrol Response</h3>
+                                    <p>Rapid mobile patrol response units with branded Shieldex vehicles</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mobile_media">
+                    <div class="d-table">
+                        <div class="d-tablecell">
+                            <div class="single-choose single-choose2 media wow animate__ animate__fadeInUp  animated" data-wow-delay="0.4s" style="visibility: visible; animation-delay: 0.4s; animation-name: fadeInUp;">
+                                <div class="choose-icon choose-icon2">
+                                    <i class="flaticon-support"></i>
+                                </div>
+                                <div class="choose-text choose-text2">
+                                    <h3>Event Security</h3>
+                                    <p>Expert event security in NYC for concerts, conferences, and private gatherings</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mobile_media">
+                    <div class="d-table">
+                        <div class="d-tablecell">
+                            <div class="single-choose single-choose2 media wow animate__ animate__fadeInUp  animated" data-wow-delay="0.6s" "=" " style="visibility: visible; animation-delay: 0.6s; animation-name: fadeInUp;">
+                                <div class="choose-icon choose-icon2">
+                                    <i class="flaticon-tools"></i>
+                                </div>
+                                <div class="choose-text choose-text2">
+                                    <h3>Office Building Security</h3>
+                                    <p>Tailored office building security services in Manhattan and other boroughs</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mobile_media wow animate__ animate__fadeInUp  animated" data-wow-delay="0.8s" "=" " style="visibility: visible; animation-delay: 0.8s; animation-name: fadeInUp;">
+                    <div class="d-table">
+                        <div class="d-tablecell">
+                            <div class="single-choose single-choose2 media border-rgt-none">
+                                <div class="choose-icon choose-icon2">
+                                    <i class="flaticon-lock"></i>
+                                </div>
+                                <div class="choose-text choose-text2">
+                                    <h3>Residential Security</h3>
+                                    <p>24/7 residential security solutions for apartments, condos, shelters, and gated communities</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+
+
+@*<section class="why-choose-us">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Why Choose Shieldex Security Services? </h2>
+                        <p>
+                            Choose us for unmatched dedication, proven reliability and a commitment to exceeding expectations with every service.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-lg-6 col-xl-4">
+                    <div class="choose-reasons">
+                        <i class="fa fa-star"></i>
+                        <h4>LICENSED & INSURED</h4>
+                        <p class="">
+                            We are fully bonded, insured and licensed in New York. With extensive experience, insurance, coverage and licensing in New York for added peace of mind, our commitment to excellence extends to every aspect of our service.
+                        </p>
+                    </div>
+                    <div class="choose-reasons">
+                        <i class="fa fa-users"></i>
+                        <h4>STATE-OF-ART TECHNOLOGY</h4>
+                        <p class="">Our commitment to innovation ensures a safer environment for clients. Our in-house software and mobile app enable meticulous monitoring of guard activities, guaranteeing top-notch service delivery.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-xl-4 hidden-md">
+                    <div class="service-team">
+                        <img src="~/Content/sss_img/Why-choose-us.jpg" alt="Service Man" />
+
+                    </div>
+                </div>
+                <div class="col-lg-6 col-xl-4">
+                    <div class="choose-reasons">
+                        <i class="fa fa-wrench"></i>
+                        <h4>CERTIFIED AND WELL-TRAINED SECURITY GUARDS</h4>
+                        <p class="">Swiftex is a Trusted security provider in New York. Our licensed, trained guards offer 24/7 protection, access control, patrols, and tailored services. Experienced and friendly, ensuring safety for personnel and properties of any size.</p>
+                    </div>
+                    <div class="choose-reasons">
+                        <i class="fa fa-life-ring"></i>
+                        <h4>WE ARE ON TIME EACH TIME</h4>
+                        <p class="">We make sure our security guards are on time every time. Our  security professionals are licensed to deliver the best security services to our customers.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>*@
+
+
+@*<section class="cleaning-content-block achivment-section" style="background-image: url('../../Content/sss_img/Our-ClientsNum.jpg'); ">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp">
+                    <div class="counter-box">
+                        <i class="fa fa-calendar"></i>
+                        <h3 class="counter">30</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="counter-box">
+                        <i class="fa fa-user-plus"></i>
+                        <h3 class="counter">1599</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <div class="counter-box">
+                        <i class="fa fa-users"></i>
+                        <h3 class="counter">1299</h3>
+                        <p>Our Employees</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+                    <div class="counter-box">
+                        <i class="fa fa-trophy"></i>
+                        <h3 class="counter">199</h3>
+                        <p>Awards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+<section class="latest-pjoject">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>
+                        No Two Industries Are Alike.
+                        <br />That’s Why Our Security Isn’t Either
+                        @*OUR INDUSTRIES SERVED*@
+                    </h2>
+                    <p>
+                        Every industry has unique vulnerabilities. A concert venue faces risks a corporate tower never will. A construction site needs eyes on equipment at 3 AM, while a luxury retail store demands subtle, customer-friendly deterrence. The giants of the industry deliver the same package to everyone. Shieldex Security customizes every detail, ensuring your security plan fits like a glove.
+                        @*Our expertise spans across various industries, ensuring tailored security solutions for your specific needs.*@
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/newResidentiall.jpg" alt="project one" />
+
+                    @*<img src="~//Uploads/GuardPhoto/7241313253HOA-Security.jpg" alt="project one" />*@
+                    <div class="about-title">
+                        <h4>Residential & Communities</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Residential & Communities</h3>
+                                <p>Apartments, co-ops, condos, Shelters, and private estates.</p>
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="services-detail/residential-security-19" class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/corporate.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Corporate & Office Security</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Corporate & Office Security</h3>
+                                <p>Midtown towers, Wall Street firms, and startups alike.</p>
+
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="~/Corporate-Security" class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/Construction.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Construction Sites</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Construction Sites</h3>
+                                <p>Protecting high-value assets from theft and vandalism.</p>
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="services-detail/construction-sites-20 " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!--<div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+    <div class="single-project-item">
+        <img src="~//Uploads/GuardPhoto/3980475348Hotel-security.jpg" alt="project one" />
+        <div class="about-title">
+            <h4>Events & Venues</h4>
+        </div>
+        <div class="single-project-info">
+            <div class="mask-table">
+                <div class="mask-table-cell">
+                    <h3>Events & Venues</h3>
+                    <p>From intimate gatherings to stadium concerts.</p>-->
+            @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+            <!--<a href="services-detail/event-security-12 " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+        <div class="single-project-item">
+            <img src="~//Uploads/GuardPhoto/8923098176School.jpg" alt="project one" />
+            <div class="about-title">
+                <h4>Healthcare & Education</h4>
+            </div>
+            <div class="single-project-info">
+                <div class="mask-table">
+                    <div class="mask-table-cell">
+                        <h3>Healthcare & Education</h3>
+                        <p>Hospitals, clinics, schools, and campuses.</p>-->
+            @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+            <!--<a href="services-detail/school-22 " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+
+
+        </div>
+        <div class="row">
+            <!--<div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~//Uploads/GuardPhoto/1693114583Warehouse.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Corporate & Office Security</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Corporate & Office Security</h3>
+                                <p>Midtown towers, Wall Street firms, and startups alike.</p>-->
+
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <!--<a href="services-detail/corporate-offices-8 " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+            <!--<div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~//Uploads/GuardPhoto/7745498993Retail-security.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Retail & Shopping Centers</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Retail & Shopping Centers</h3>
+                                <p>Luxury brands, chains, and local storefronts.</p>-->
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <!--<a href="services-detail/retails-6  " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+            <!--<div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~//Uploads/GuardPhoto/8043024038Construction-sites.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Construction Sites</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Construction Sites</h3>
+                                <p>Protecting high-value assets from theft and vandalism.</p>-->
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <!--<a href="services-detail/construction-sites-20 " class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>-->
+
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/reatilimg.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Retail Security</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Retail Security</h3>
+                                @*<p>Midtown towers, Wall Street firms, and startups alike.</p>*@
+
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="~/StaticPages/RetailSecurity" class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/bankSec2.jpg" alt="project one" />
+                    <div class="about-title">
+                        <h4>Bank Security</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Bank Security</h3>
+                                @*<p>Luxury brands, chains, and local storefronts.</p>*@
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="~/StaticPages/BankSecurity" class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                <div class="single-project-item">
+                    <img src="~/Uploads/GuardPhoto/Hotel.png" alt="project one" />
+                    <div class="about-title">
+                        <h4>Hotel Security</h4>
+                    </div>
+                    <div class="single-project-info">
+                        <div class="mask-table">
+                            <div class="mask-table-cell">
+                                <h3>Hotel Security</h3>
+                                @*<p>Protecting high-value assets from theft and vandalism.</p>*@
+                                @*<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia culpa.</p>*@
+                                <a href="~/StaticPages/HotelSecurity" class="read-more-btn project-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+@*@{
+    Html.RenderAction("ServicesForHomePageSection_two", "Home");
+}*@
+
+@*<section class="cleaning-content-block our-team gray-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Meet Our Awesome Team</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="team-slides owl-carousel owl-theme">
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-1.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Kristiana</h3>
+                            <span>- Founder</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-2.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Williamson</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-3.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Miranda joy</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-4.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Lauren Cox</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-5.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Jessie Barnett</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-6.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Team Member</h3>
+                            <span>- Lauren Cox</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+@*<section class="cleaning-content-block price-table">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Flexible Pricing</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp">
+                    <div class="single-price-table">
+                        <h3>Basic Plan</h3>
+                        <div class="amount-text">
+                            <h2>$2000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <div class="single-price-table">
+                        <h3>Standard Plan</h3>
+                        <div class="amount-text">
+                            <h2>$5000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+                    <div class="single-price-table">
+                        <h3>Ultimate Plan</h3>
+                        <div class="amount-text">
+                            <h2>$9000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+@*@{
+        Html.RenderAction("Index", "BrowseTestimonial");
+    }*@
+
+@*<section class="cleaning-content-block testimonial">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Our Valueable Client Says</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slides owl-carousel owl-theme">
+                <div class="testimonial-slide-item wow animate__animated animate__fadeInUp">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="profile-item">
+                                <img src="~/SysTheme/fetheme/assets/img/client-img.jpg" class="img-circle" alt="nick" />
+                                <span class="qout-icon"><img src="~/SysTheme/fetheme/assets/img/qoute.png" alt="qoute" /></span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3>John Doe</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide-item wow animate__animated animate__fadeInUp">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="profile-item">
+                                <img src="~/SysTheme/fetheme/assets/img/client-img.jpg" class="img-circle" alt="nick" />
+                                <span class="qout-icon"><img src="~/SysTheme/fetheme/assets/img/qoute.png" alt="qoute" /></span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3>John Doe</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+@*@{
+        Html.RenderAction("Shoplist", "Home");
+
+    }*@
+
+
+@*<section class="cleaning-content-block our-shop">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Our Shop</h2>
+                        <p>
+                            Discover a world of wonders at our shop! From unique trinkets to must-have treasures,<br /> we have something special waiting just for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="shop-slides owl-carousel owl-theme">
+                        <div class="single-item">
+                            <div class="shop-item-block">
+                                <div class="shop-single-item shop-item-bg-1" style="background-image: url(../../Content/sss_img/shop_img1.png);">
+                                    <div class="shop-hover">
+                                        <a title="Quick View" class="shop-btn" href="#"><i class="fa fa-eye"></i></a>
+                                        <a title="View Details" class="shop-btn" href="#"><i class="fa fa-paper-plane"></i></a>
+                                        <a title="Add to Wishlist" class="shop-btn" href="#"><i class="fa fa-heart"></i></a>
+                                    </div>
+                                </div>
+                                <h3> 4G/Wifi Battery Camera</h3>
+                                <span> $4,347.00</span>
+                                <a class="cart-btn" href="#"><i class="fa fa-shopping-cart"></i> Add to Cart</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+
+@*@{
+        Html.RenderAction("Subscribers", "Home");
+
+    }*@
+
+
+@*<section class="cleaning-content-block subscription" style=" background: url(../../SysTheme/fetheme/assets/img/Subscribe-now.jpg) !important;" >
+        <div class="container">
+            <div class="row wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <p>Get latest news in your inbox</p>
+                    <h2>Subscribe now</h2>
+                    <div class="subscribe-form">
+                        @using (Html.BeginForm("Create", "ManageSubscribers", FormMethod.Post))
+                        {
+                            @Html.TextBox("EmailAddress", null, new { @id = "contact_EmailAddress", @class = "form-control", placeholder = "EmailAddress*", required = "required" })
+                            <button type="submit">Subscribe Now</button>
+                        }
+                    </div>
+                    <span><i class="fa fa-lock"></i> We never share your email with others</span>
+                </div>
+            </div>
+        </div>
+    </section>*@
+@{
+    Html.RenderAction("BlogsForHomeSection", "Blogs");
+
+}
+
+

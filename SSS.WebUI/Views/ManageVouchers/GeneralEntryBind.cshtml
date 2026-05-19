@@ -1,0 +1,53 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Common.DTO.VoucherEntryDTO>
+@{
+    ViewBag.Title = "GeneralEntry";
+    Layout = null;
+
+}
+<script src="~/Scripts/CommonScripts/Vouchers.js"></script>
+<div class="row">
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Trans Type</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        
+                        <tr class="gradeX">
+                           
+                            <td>@item.AccountName</td>
+                            <td ><input class="trans" type="text" value="@item.TransType" readonly /></td>
+                            <td ><input class="amnt" type="text" value="@item.Amount" readonly />
+                            @if (item.TransType == "Dr")
+                            {
+                                <input class="amnt1" type="number" name="amnt1" value="@item.Amount" hidden />
+                            }
+                            else
+                            {
+                                <input class="amnt2" type="number" name="amnt2" value="@item.Amount" hidden />
+                            }
+                            </td>
+                            <td>@item.Remarks</td>
+                            <td>
+                                <button type="button"  onclick="RemoveEntry(@item.ID)" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+                            </td>
+
+                        </tr>
+                    }
+                    <tr>
+                        <td colspan="5"><p id="textDanger" class="alert alert-danger"></p></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+</div>
+

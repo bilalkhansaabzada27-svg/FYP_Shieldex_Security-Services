@@ -1,0 +1,107 @@
+﻿@model SSS.Repo.Model.ShiftProof
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .big {
+        padding: 35px 35px 55px !important;
+    }
+</style>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i> Create Shift Proof</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Create", "ShiftProof", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.ShiftProofID)
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.GuardID, new { @class = "form-control", @placeholder = "Enter Guard ID" })
+                        @*@Html.ValidationMessageFor(a => a.GuardID, "", new { @class = "text text-danger" })*@
+                    </div>
+
+                    <label class="col-sm-2 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ShiftID, new { @class = "form-control", @placeholder = "Enter Shift ID" })
+                        @*@Html.ValidationMessageFor(a => a.ShiftID, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Client<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ClientID, new { @class = "form-control", @placeholder = "Enter Client ID" })
+                        @*@Html.ValidationMessageFor(a => a.ClientID, "", new { @class = "text text-danger" })*@
+                    </div>
+
+                    <label class="col-sm-2 control-label">Proof Status</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ProffStatus, new { @class = "form-control", @placeholder = "Enter Proof Status" })
+                        @*@Html.ValidationMessageFor(a => a.ProffStatus, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Picture URL</label>
+                    <div class="col-sm-10">
+                        @Html.TextBoxFor(a => a.PictureURL, new { @class = "form-control", @placeholder = "Enter Picture URL" })
+                        @*@Html.ValidationMessageFor(a => a.PictureURL, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Latitude</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Latitude, new { @class = "form-control", @placeholder = "Enter Latitude" })
+                        @*@Html.ValidationMessageFor(a => a.Latitude, "", new { @class = "text text-danger" })*@
+                    </div>
+
+                    <label class="col-sm-2 control-label">Longitude</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Longitude, new { @class = "form-control", @placeholder = "Enter Longitude" })
+                        @*@Html.ValidationMessageFor(a => a.Longitude, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Upload Timestamp</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.UploadTimestamp, new { @class = "form-control datepicker", @type = "text" })
+                        @*@Html.ValidationMessageFor(a => a.UploadTimestamp, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Reason</label>
+                    <div class="col-sm-10">
+                        @Html.TextAreaFor(a => a.ProffStatus, new { @class = "form-control", @rows = "3", @type = "text" })
+                        @*@Html.ValidationMessageFor(a => a.ProffStatus, "", new { @class = "text text-danger" })*@
+                    </div>
+                </div>
+
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>

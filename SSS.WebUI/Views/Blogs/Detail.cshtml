@@ -1,0 +1,182 @@
+﻿@model SSS.Repo.Model.Blog
+@using SSS.Common
+@using System.Configuration
+
+@{
+   
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+
+
+@section metataqs{
+    @{
+        string pagetitle =@Model.PageTitle+ @ConfigurationManager.AppSettings["CompnayName"];
+        string pageURL = Request.Url.ToString();
+        string pageKeyword = @Model.PageKeyWords+ " Security Guards,Security Services,Professional Guards,Trained Security Personnel,Reliable Security Solutions,Site Security,Guard Services,Security Patrols,Surveillance,Access Control,Alarm Response,24/7 Security,Security Consultation,Customized Security Plans,Emergency Response,Event Security,Residential Security,Commercial Security,Industrial Security";
+        string pagedescription = @Model.PageDescription+  " Welcome to Shieldex Security Service, where safeguarding your peace of mind is our top priority. With a steadfast commitment to protection, we specialize in providing comprehensive security solutions tailored to meet the unique needs of our clients. Whether it's safeguarding your premises, assets, or ensuring the safety of your personnel, our team of highly trained professionals stands ready to deliver unmatched expertise and dedication. At Swiftex, we believe in proactive measures, employing cutting-edge technology and strategic methodologies to mitigate risks effectively.";
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+    <meta itemprop="audience" content="Marketers" />
+}
+
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Content/sss_img/Blog-Banner.jpg) !important;   ">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>@Model.Title</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / blog Detail
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Main Content Area -->
+<section class="cleaning-content-block blog-details-area gray-bg">
+    <div class="container">
+        <div class="row">
+            <!-- Blog Main-content area -->
+            <div class="col-lg-8">
+                <div class="post-details-area">
+                    @*<div class="blog-slides">
+                            <div class="single-blog-slide">
+                                @if (Model.ImageURL != null)
+                                {
+
+
+                                    <img src="~/Uploads/GuardPhoto/@Model.ImageURL" alt="Image">
+
+                                }
+
+                            </div>
+
+                        </div>*@
+
+
+
+                    @if (Model.ImageURL != null)
+                    {
+
+
+                        <img src="~/Uploads/GuardPhoto/@Model.ImageURL" style="width:100%" alt="Image">
+
+                    }
+
+
+                    <div class="post-description" style=" word-wrap: break-word!important;">
+                        <ul class="list-inline">
+                            <li><a href="#"><i class="fa fa-calendar"></i> @Model.CreatedDateTime.Value.ToString("dd, yyyy")</a></li>
+                            <li><a href="#"><i class="fa fa-comments"></i>  @Model.CommentCount Comments     @*5 Comments*@</a></li>
+                            <li><a href="#"><i class="fa fa-user"></i> By @ConfigurationManager.AppSettings["CompnayName"]</a></li>
+                        </ul>
+                        <h2>@Model.Title</h2>
+                        <p>@Html.Raw(Model.Description)</p>
+                    </div>
+
+                    <div class="post-share-area">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <a href="/Blogs/Index" class="read-more-btn"><i class="fa fa-arrow-circle-left"></i> Back</a>
+                            </div>
+                            <div class="col-md-7 text-end">
+                                <ul class="list-inline">
+                                    @*<li><i class="ion-android-share-alt"></i> Share:</li>*@
+                                    <li><a href="@ConfigurationManager.AppSettings["CompanyFacebook"]" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+                                    <li><a href="@ConfigurationManager.AppSettings["CompanyTwitter"]" target="_blank"><i class="fa-brands fa-x-twitter"></i></a></li>
+                                    <li><a href="@ConfigurationManager.AppSettings["CompanyGoogle"]" target="_blank"><i class="fa-brands fa-google"></i></a></li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <!-- Comments Area -->
+                        <div class="comments-area">
+                            @{
+                                Html.RenderAction("BlogsComments", "Blogs");
+                            }
+
+                            @{
+                                Html.RenderAction("Post_BlogsComments", "Blogs");
+                            }
+
+
+                        </div> <!-- End Comments Area -->
+                    </div>
+                </div>
+            </div>
+            <!-- End Blog Main-content area -->
+            <!-- Blog Right Sidebar -->
+            <div class="col-lg-4">
+
+                @using (Html.BeginForm("SearchingBlog", "Blogs", FormMethod.Post))
+                {
+                    <div class="blog-serch-form sm-mt-30">
+                        <input type="text" name="Title" required placeholder="Search here.....">
+                        <button type="submit"><i class="fa fa-search"></i></button>
+                    </div>
+                }
+
+                @{
+                    Html.RenderAction("RecentBlog", "Blogs");
+                }
+
+
+                @{
+                    Html.RenderAction("SideBarBlogCategory", "Blogs");
+                }
+
+                <div class="tag_widget tag_list">
+                    <h3 class="widget-title">Tags</h3>
+                    @{
+                        Html.RenderAction("ServicesCategoriesTags", "BrowseServices");
+                    }
+                </div>
+
+                @*<div class="tag_widget tag_list">
+            <h3 class="widget-title">Tags</h3>
+            <ul>
+                <li>
+                    <a>Availability 24/7</a>
+                </li>
+                <li>
+                    <a>Professional Guard</a>
+                </li>
+                <li>
+                    <a>Well Groom</a>
+                </li>
+                <li>
+                    <a>Fully Licensed</a>
+                </li>
+                <li>
+                    <a>24/7 Managemen</a>
+                </li>
+                <li>
+                    <a>On Time</a>
+                </li>
+
+            </ul>
+        </div>*@
+            </div>
+            <!-- Blog Right Sidebar -->
+        </div>
+    </div>
+</section>
+<!-- End Main Content Area -->

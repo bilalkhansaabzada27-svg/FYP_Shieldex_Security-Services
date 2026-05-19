@@ -1,0 +1,193 @@
+﻿@*@using SSS.Common
+    @{
+        ViewBag.Title = "Locations";
+        Layout = null;
+        var showPopup = Session[SessionKeyItems.PopupShown] != null && (bool)Session[SessionKeyItems.PopupShown];
+    }
+
+    <style>
+        .display_flex {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bootstrap-select {
+            width: 100% !important;
+        }
+    </style>
+    <div class="modal Model_Overlay" id="myModal" tabindex="-1" role="dialog" @(showPopup ? "" : "style='display:none;'")>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="fa fa-times"></i></button>
+                    <h4 class="modal-title">Please Select Security Company Offices</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="display_flex">
+
+                        <label>Select Security Company Office</label>
+
+
+                        @Html.DropDownList("locationDropdown", (IEnumerable<SelectListItem>)ViewBag.LocationsList, "Select Office", new { @class = "selectpicker", data_live_search = "true", id = "locationDropdown" })
+                    <div style="display:none;color:red;" id="LocationError">Please select Security Company Office</div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="saveChangesBtn">Proceed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            if (@(showPopup ? "true" : "false")) {
+                $('#myModal').modal({
+                    backdrop: 'static',
+                    keyboard: false
+                });
+            }
+
+            $('#saveChangesBtn').click(function () {
+                var selectedLocationId = $('#locationDropdown').val();
+                if (!selectedLocationId) {
+                    $('#LocationError').show()
+                    return;
+                }
+                $('#LocationError').hide()
+                if (selectedLocationId) {
+                    $.ajax({
+                        url: '@Url.Action("LocationsSession", "ManageProceedNow")',
+                        type: 'POST',
+                        data: { id: selectedLocationId },
+                        success: function () {
+                            $.ajax({
+                                url: '@Url.Action("SetPopupShown", "ManageProceedNow")',
+                                type: 'POST',
+                                success: function () {
+                                    window.location.reload();
+                                },
+                                error: function () {
+                                    alert('Failed to save changes. Please try again.');
+                                }
+                            });
+                        },
+                        error: function () {
+                            alert('Failed to save changes. Please try again.');
+                        }
+                    });
+                }
+            });
+        });
+    </script>*@
+@using SSS.Common
+@{
+    ViewBag.Title = "Locations";
+    Layout = null;
+
+    // Get company-related session data to determine if offices exist
+    var hasOffices = ViewBag.LocationsList != null && ((IEnumerable<SelectListItem>)ViewBag.LocationsList).Any();
+    var showPopup = Session[SessionKeyItems.PopupShown] != null && (bool)Session[SessionKeyItems.PopupShown];
+}
+
+<style>
+    .display_flex {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bootstrap-select {
+        width: 100% !important;
+    }
+</style>
+
+<div class="modal Model_Overlay" id="myModal" tabindex="-1" role="dialog" @(showPopup ? "" : "style='display:none;'")>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                @* Show close button only if there are no offices *@
+                @if (!hasOffices)
+                {
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                        <i class="fa fa-times"></i>
+                    </button>
+                }
+                <h4 class="modal-title">Please Select Security Company Office</h4>
+            </div>
+            <div class="modal-body">
+                
+                <div class="display_flex">
+                    @if (hasOffices)
+                    {
+                        <div class="alert alert-block alert-info fade in">
+                            <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                            Please select your preferred office(s) from the below options. Once you click Proceed,   the system will display the relevant data for the selected office(s) within your company.
+                        </div>
+                        <label>Select Security Company Office</label>
+                        @Html.DropDownList("locationDropdown", (IEnumerable<SelectListItem>)ViewBag.LocationsList, "Select Office", new { @class = "selectpicker", data_live_search = "true", id = "locationDropdown" })
+                        <div style="display:none;color:red;" id="LocationError">Please select Security Company Office</div>
+                    }
+                    else
+                    {
+                        <div style="margin-top:20px;" class="alert alert-danger">No offices are available for your company at this time.</div>
+                    }
+                </div>
+            </div>
+            <div class="modal-footer">
+                @if (hasOffices)
+                {
+                    <button type="button" class="btn btn-primary" id="saveChangesBtn">Proceed</button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        if (@(showPopup ? "true" : "false")) {
+            $('#myModal').modal({
+                backdrop: 'static', // Prevents closing when clicking on the backdrop
+                keyboard: false // Disables closing when pressing the escape key
+            });
+        }
+
+        $('#saveChangesBtn').click(function () {
+            var selectedLocationId = $('#locationDropdown').val();
+            if (!selectedLocationId) {
+                $('#LocationError').show();
+                return;
+            }
+            $('#LocationError').hide();
+
+            if (selectedLocationId) {
+                $.ajax({
+                    url: '@Url.Action("LocationsSession", "ManageProceedNow")',
+                    type: 'POST',
+                    data: { id: selectedLocationId },
+                    success: function () {
+                        $.ajax({
+                            url: '@Url.Action("SetPopupShown", "ManageProceedNow")',
+                            type: 'POST',
+                            success: function () {
+                                window.location.reload();
+                            },
+                            error: function () {
+                                alert('Failed to save changes. Please try again.');
+                            }
+                        });
+                    },
+                    error: function () {
+                        alert('Failed to save changes. Please try again.');
+                    }
+                });
+            }
+        });
+    });
+</script>

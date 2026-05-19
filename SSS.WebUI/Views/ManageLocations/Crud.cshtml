@@ -1,0 +1,243 @@
+﻿@model SSS.Common.DTO.LocationDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Security Company Offices</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageLocations", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.IsDeleted)
+                @Html.HiddenFor(a => a.ModifiedBy)
+                @Html.HiddenFor(a => a.ModifiedDate)
+                @Html.HiddenFor(a => a.ProfileCode)
+                @Html.HiddenFor(a => a.UsersProfileType_ID)
+                @Html.HiddenFor(a => a.UsersProfile_ID)
+                @*@Html.HiddenFor(a => a.Organization_ID)*@
+                @Html.HiddenFor(a => a.Account_ID)
+
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Select Security Comapny</label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Organization_ID, (IEnumerable<SelectListItem>)ViewBag.Companies, new { @class = "form-control selectpicker", data_live_search = "true" })
+                        @Html.ValidationMessageFor(a => a.Organization_ID, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Offices Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.UserName, new { @class = "form-control", @type = "text", @placeholder = "Offices Name " })
+                        @Html.ValidationMessageFor(a => a.UserName, "", new { @class = "text text-danger" })
+                    </div>
+                    @*<label class="col-sm-2 control-label">Tag Line</label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.FatherName, new { @class = "form-control", @type = "text", @placeholder = "Tag Line" })
+                        </div>*@
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Email <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "text", @placeholder = "Email", @required = "required", @id = "emailField" })
+                        <div id="emailValidationMessage"></div>
+                    </div>
+
+                    <label class="col-sm-2 control-label">Password <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Password, new { @class = "form-control", @type = "password", @placeholder = "Password" })
+                        @Html.ValidationMessageFor(a => a.Password, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Phone <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.MobileNumber, new { @class = "form-control", @type = "text", @placeholder = "Phone", @required = "required", @id = "MobileNumberField" })
+                        <div id="MobileNumberValidationMessage"></div>
+                    </div>
+
+                    <label class="col-sm-2 control-label">City <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.City, new { @class = "form-control", @type = "text", @placeholder = "City" })
+                        @Html.ValidationMessageFor(a => a.City, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Status <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.UsersProfileStatus_ID, (IEnumerable<SelectListItem>)ViewBag.ProfileStatus, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.UsersProfileStatus_ID, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Logo <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ProfilePhotoPosted, new { @class = "form-control", @type = "file" })
+                    </div>
+                </div>
+                <div class="col-md-10">
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Address <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Address, new { @class = "form-control", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.Address, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">About</label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Note, new { @class = "form-control", @type = "text" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            @if (Model.UsersProfile_ID > 0)
+                            {
+                                <img src="~/Uploads/UserProfile/@Model.ProfilePhoto" id="blah" style="width:100px;height:100px" />
+                            }
+                            else
+                            {
+                                <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                            }
+                            <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                        </div>
+                    </div>
+                    <div class="form-group pull-right">
+
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<!-- CKEDITOR -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Location.js"></script>
+<script src="~/Scripts/CommonScripts/FormsValidationFocus.js"></script>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#ProfilePhotoPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+
+
+
+
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+
+
+@if (Model.UsersProfile_ID <= 0)
+{
+    <script>
+$(document).ready(function() {
+    $('#emailField').on('blur', function() {
+        var email = $(this).val();
+        var field = 'Email';
+        if (!email) {
+            $('#emailValidationMessage').html('Email cannot be empty').css('color', '#b94a48');
+            return;
+        }
+        var emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailPattern.test(email)) {
+            $('#emailValidationMessage').html('Please enter a valid email address.').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldEmail", "ManageLocations")', // Replace with your actual controller and action
+            type: 'POST',
+            data: {
+                field: field,
+                value: email
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#emailValidationMessage').html(response.message).css('color', '#b94a48');
+                } else {
+                    $('#emailValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#emailValidationMessage').html('An error occurred while checking the email.').css('color', '#b94a48');
+            }
+        });
+    });
+});
+    </script>
+
+
+
+    <script>
+$(document).ready(function() {
+    $('#MobileNumberField').on('blur', function() {
+        var phone = $(this).val();
+        if (!phone) {
+            $('#MobileNumberValidationMessage').html('Phone cannot be empty').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldPhone", "ManageLocations")', // Replace with your actual controller and action
+            type: 'POST',
+            data: {
+                MobileNumber: phone
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#MobileNumberValidationMessage').html(response.message).css('color', '#b94a48');
+                } else {
+                    $('#MobileNumberValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#MobileNumberValidationMessage').html('An error occurred while checking the phone.').css('color', '#b94a48');
+            }
+        });
+    });
+});
+    </script>
+}
+

@@ -1,0 +1,40 @@
+﻿@model SSS.Repo.Model.DashboardContractedViewModelNEW
+@{
+    ViewBag.Title = "GetScheduleGuards";
+    Layout = null;
+    int sumMale = 0;
+    int sumFeMale = 0;
+
+  //  sumMale = Model.schCount.DayScheduleMale.Value + Model.schCount.NightScheduleMale.Value;
+  //  sumFeMale = Model.schCount.DayScheduleFeMale.Value + Model.schCount.NightScheduleFeMale.Value;
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Client Name</th>
+            <th>Address</th>
+            <th>Shift</th>
+            <th>
+                Total Guards
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ClientShiftWithLocation)
+        {
+            <tr class="gradeX">
+                <td>@item.ClientName</td>
+                <td>@item.Address</td>
+                <td>
+                    @item.ShiftName
+                </td>
+                <td>
+                    @item.GuardCount
+                </td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
+

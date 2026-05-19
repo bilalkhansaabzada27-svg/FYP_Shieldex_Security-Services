@@ -1,0 +1,755 @@
+﻿@using SSS.Common
+@using System.Configuration
+
+@model SSS.Common.DTO.GuardDTO
+@{
+    /**/
+
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<style>
+    .body-scrol {
+        overflow: clip !important;
+    }
+
+    .cert-form {
+        text-wrap: nowrap;
+    }
+
+        .cert-form label, .cert-form div {
+            padding-inline: 3px;
+        }
+
+    .btn-group-cont {
+        display: flex !important;
+        justify-content: end !important;
+        gap: 10px;
+    }
+    .width-margin {
+        max-width: 400px;
+        margin-left: 20px;
+    }
+</style>
+<!-- ADVANCED -->
+<div class="row body-scrol">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4>
+                <i class="fa fa-bars"></i>Guards @if (Model.Guards_ID > 0)
+                {<i>( @Model.GuardCode ) @Model.GuardName</i>}
+            </h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big form-horizontal">
+            @using (Html.BeginForm("Crud", "ManageGuards", FormMethod.Post, new { @name = "Crud", @id = "Crud", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.Guards_ID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.IsDeleted)
+                @Html.HiddenFor(a => a.Account_ID)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.GuardCode)
+                @Html.HiddenFor(a => a.Organization_ID)
+                @Html.HiddenFor(a => a.ExitDate)
+                @Html.HiddenFor(a => a.IsExit)
+                @Html.HiddenFor(a => a.GuardName)
+                @Html.HiddenFor(a => a.UsersProfile_ID)
+
+                <div class="form-group">
+
+                    @if (Model.Guards_ID > 0)
+                    {
+                        @Html.HiddenFor(a => a.GuardsType_ID)
+
+                    }
+                    else
+                    {
+                        <label class="col-sm-1 control-label">Type <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.DropDownListFor(a => a.GuardsType_ID, (IEnumerable<SelectListItem>)ViewBag.GuardTypeForDropdown, "Select", new { @class = "form-control" })
+                            @Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })
+                        </div>
+
+                    }
+
+                    @*<label style="text-wrap:nowrap" class="col-sm-1 control-label">Leave Policy <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.LeavePolicyId, (IEnumerable<SelectListItem>)ViewBag.LeavePolicy, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(a => a.LeavePolicyId, "", new { @class = "text text-danger" })
+                </div>*@
+
+
+                    <label class="col-sm-1 control-label">Status <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.DropDownListFor(a => a.GuardsStatus_ID, (IEnumerable<SelectListItem>)ViewBag.GuardStatus, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.GuardsStatus_ID, "", new { @class = "text text-danger" })
+                    </div>
+                    @*<label class="col-sm-1 control-label">Account <span title="this is account head for Salaray calculations">!</span> </label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.HeadAccountID, (IEnumerable<SelectListItem>)ViewBag.HeadAccounts, new { @class = "form-control" })
+                </div>*@
+
+                    <label style="text-wrap:nowrap" class="col-sm-1 control-label">Date of Birth </label>
+                    <div class="col-sm-3">
+
+                        @Html.TextBoxFor(model => model.DateOfBirth, "{0:yyyy-MM-dd}", new { @required = "required", @class = "form-control", type = "date" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @if (Model.Guards_ID <= 0)
+                    {
+                        <label class="col-sm-1 control-label">Email <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "text", @placeholder = "Email", @required = "required", @id = "emailField" })
+                            <div id="emailValidationMessage"></div>
+                        </div>
+
+                        <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Password <i class="fa fa-asterisk"></i></label>
+
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.Password, new { @class = "form-control", @type = "Password", @placeholder = "Password" })
+                            @Html.ValidationMessageFor(a => a.Password, "", new { @class = "text text-danger" })
+                        </div>
+
+
+                        <div class="col-sm-2" style="padding-top:5px">
+                            @Html.CheckBoxFor(m => m.NotifyViaEmail) <span>Email login Details</span>
+
+                        </div>
+
+                    }
+                    <div class="col-sm-2" style="padding-top:5px">
+                        @Html.CheckBoxFor(m => m.IsSupervisor) <span>Shift Supervisor</span>
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                    {
+                        <label class="col-sm-1 control-label">Father Name <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.FatherName, new { @class = "form-control", @type = "text", @placeholder = "Father Name " })
+                            @Html.ValidationMessageFor(a => a.FatherName, "", new { @class = "text text-danger" })
+                        </div>
+                    }
+                    else
+                    {
+                        @*<label class="col-sm-2 control-label">Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.GuardName, new { @class = "form-control", @type = "text", @placeholder = "Name " })
+                        @Html.ValidationMessageFor(a => a.GuardName, "", new { @class = "text text-danger" })
+                    </div>*@
+
+                        <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">First Name <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.FirstName, new { @class = "form-control", @type = "text", @placeholder = "First Name" })
+                            @Html.ValidationMessageFor(a => a.FirstName, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Last Name <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.LastName, new { @class = "form-control", @type = "text", @placeholder = "Last Name" })
+                            @Html.ValidationMessageFor(a => a.LastName, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <label class="col-sm-1 control-label">Phone <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.Phone, new { @class = "form-control", @type = "text", @placeholder = "Phone", @required = "required", @id = "phoneField" })
+                            <div id="phoneValidationMessage"></div>
+                        </div>
+
+                    }
+                </div>
+
+                <div class="form-group">
+                    <label style="text-wrap: nowrap; " class="col-sm-1 control-label">Address Line 1 <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-5">
+                        @Html.TextBoxFor(a => a.IdCardNumber, new { @class = "form-control width-margin", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.IdCardNumber, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label" style="text-wrap:nowrap">Address Line 2 </label>
+                    <div class="col-sm-5">
+                        @Html.TextBoxFor(a => a.CurrentAddress, new { @placeholder = "Apt # or suite # ", @class = "form-control width-margin", @type = "text" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-1 control-label">City <i class="fa fa-asterisk"></i> </label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.Tehsil, new { @required = "required", @class = "form-control", @type = "text", @placeholder = "City" })
+                        @Html.ValidationMessageFor(a => a.Tehsil, "", new { @class = "text text-danger" })
+
+                    </div>
+
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">@ConfigurationManager.AppSettings["StateProvnice"] <i class="fa fa-asterisk"></i> </label>
+
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.SupervisorName, new { @required = "required", @class = "form-control", @type = "text", placeholder= @ConfigurationManager.AppSettings["StateProvnice"] })
+                        @Html.ValidationMessageFor(a => a.SupervisorName, "", new { @class = "text text-danger" })
+
+                    </div>
+
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Zip code <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.PostOffice, new { @required = "required", @class = "form-control", @type = "text", @placeholder = "Zip code" })
+                        @Html.ValidationMessageFor(a => a.PostOffice, "", new { @class = "text text-danger" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <label class="col-sm-1 control-label">Gender</label>
+                    <div class="col-sm-2">
+                        @Html.DropDownListFor(a => a.Gender, (IEnumerable<SelectListItem>)ViewBag.Genders, new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Permanent Address </label>
+                    <div class="col-sm-7">
+                        @Html.TextBoxFor(a => a.PermanentAddress, new { @class = "form-control", @type = "text" })
+                    </div>
+                </div>
+                <h4>Emergency Informations</h4>
+                <div class="box border orange">
+                    <div class="box-body big form-horizontal">
+                        <div class="form-group">
+                            <label style="text-align:left" class="col-lg-2">Contact Name <i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-4">
+                                @Html.TextBoxFor(a => a.FatherName, new { @class = "form-control", @type = "text", @placeholder = "" })
+                                @Html.ValidationMessageFor(a => a.FatherName, "", new { @class = "text text-danger" })
+                            </div>
+                            <label style="text-align:left" class="col-lg-2">Phone <i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-4">
+                                @Html.TextBoxFor(a => a.PoliceStation, new { @class = "form-control", @type = "text" })
+                                @Html.ValidationMessageFor(a => a.PoliceStation, "", new { @class = "text text-danger" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2">Address </label>
+                            <div class="col-sm-10">
+                                @Html.TextAreaFor(a => a.District, new { @class = "form-control", @type = "text", @placeholder = "" })
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <h4>Other Informations</h4>
+                <div class="box border orange">
+                    <div class="box-body big form-horizontal">
+
+
+
+                        <div class="form-group">
+
+                        </div>
+
+                        <div class="form-group">
+
+
+
+                            <div style="display:none">
+                                <label style="text-wrap:nowrap" class="col-sm-1 control-label">Account <span title="this is account head for Salaray calculations">!</span> </label>
+                                <div class="col-sm-2">
+                                    @Html.DropDownListFor(a => a.HeadAccountID, (IEnumerable<SelectListItem>)ViewBag.HeadAccounts, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <label class="col-sm-2 control-label">Social Security #</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.SocialSecurityNumber, new { @class = "form-control", @placeholder = "Social Security", type = "password" })
+                            </div>
+                            <label class="col-sm-2 control-label">Social Security Card</label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(a => a.SocialSecurityCard, new { @class = "form-control", @type = "file" })
+                            </div>
+                            @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                            {
+                                <label class="col-sm-2 control-label">Religion</label>
+                                <div class="col-sm-4">
+                                    @Html.DropDownListFor(a => a.Religion, (IEnumerable<SelectListItem>)ViewBag.ReligionList, new { @class = "form-control" })
+                                </div>
+                            }
+                            else
+                            {
+                                <label class="col-sm-1 control-label">Ethnicity </label>
+                                <div class="col-sm-2">
+                                    @Html.DropDownListFor(a => a.Religion, (IEnumerable<SelectListItem>)ViewBag.ReligionList, new { @class = "form-control" })
+                                </div>
+
+                            }
+                        </div>
+
+
+                        <div class="form-group">
+
+                            @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                            {
+                                <label class="col-sm-2 control-label">Police Station</label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.PoliceStation, new { @class = "form-control", @type = "text", @placeholder = "Police Station" })
+                                </div>
+                            }
+
+
+
+                        </div>
+
+                        <div class="form-group">
+
+                            @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                            {
+                                <label class="col-sm-2 control-label">Pay <i class="fa fa-asterisk"></i></label>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(a => a.Pay, new { @class = "form-control", @type = "text", @required = "required" })
+                                    @Html.ValidationMessageFor(a => a.Pay, "", new { @class = "text text-danger" })
+                                </div>
+
+                                <label class="col-sm-2 control-label">Eobi Rate <i class="fa fa-asterisk"></i></label>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(a => a.EubiRate, new { @class = "form-control", @type = "text", @value = "0", @required = "required" })
+                                    @Html.ValidationMessageFor(a => a.EubiRate, "", new { @class = "text text-danger" })
+                                </div>
+                                <label class="col-sm-2 control-label">Social Security Rate <i class="fa fa-asterisk"></i></label>
+                                <div class="col-sm-2">
+                                    @Html.TextBoxFor(a => a.PessiRate, new { @class = "form-control", @type = "text", @value = "0", @required = "required" })
+                                    @Html.ValidationMessageFor(a => a.PessiRate, "", new { @class = "text text-danger" })
+                                </div>
+                            }
+                            else
+                            {
+                                <label style="text-wrap:nowrap" ; class="col-sm-2 control-label">Salary Type <i class="fa fa-asterisk"></i></label>
+
+
+                                <div class="col-sm-2">
+                                    @Html.DropDownListFor(m => m.SalaryType, Model.SalaryTypes, new { @id = "SalaryType", @class = "form-control" })
+                                    @Html.ValidationMessageFor(a => a.SalaryType, "", new { @class = "text text-danger" })
+
+                                </div>
+                                <div name="fixedPayDiv" id="fixedPayDiv">
+                                    <label id="fixedPayDiv" class="col-sm-2 control-label">Pay/Month (@ConfigurationManager.AppSettings["Currency"]) <i class="fa fa-asterisk"></i></label>
+                                    <div id="fixedPayDiv" class="col-sm-2">
+                                        @Html.TextBoxFor(a => a.Pay, new { @class = "form-control", @type = "text", @required = "required" })
+                                        @Html.ValidationMessageFor(a => a.Pay, "", new { @class = "text text-danger" })
+                                    </div>
+                                </div>
+
+                                <div id="hourlyDiv">
+                                    <label id="hourlyDiv" class="col-sm-2 control-label">Pay Rate/Hour (@ConfigurationManager.AppSettings["Currency"]) <i class="fa fa-asterisk"></i></label>
+                                    <div id="hourlyDiv" class="col-sm-2">
+                                        @Html.TextBoxFor(a => a.EubiRate, new { @class = "form-control", @type = "text", @value = "0", @required = "required" })
+                                        @Html.ValidationMessageFor(a => a.EubiRate, "", new { @class = "text text-danger" })
+                                    </div>
+                                </div>
+
+                                <label class="col-sm-2 control-label" style="text-wrap: nowrap;">Security License Expiry </label>
+                                <div class="col-sm-2">
+
+                                    @Html.TextBoxFor(model => model.SecurityLicenseExpiry, "{0:yyyy-MM-dd}", new { @required = "required", @class = "form-control", type = "date" })
+
+                                </div>
+
+                            }
+
+                        </div>
+
+                        @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Lambardar Verification</label>
+                                <div class="col-sm-4">
+                                    @Html.TextAreaFor(a => a.LambardarVerification, new { @class = "form-control", @type = "text" })
+                                </div>
+                                <label class="col-sm-2 control-label">Police Station Verification </label>
+                                <div class="col-sm-4">
+                                    @Html.TextAreaFor(a => a.PoliceStationVerification, new { @class = "form-control", @type = "text" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+
+                                <label class="col-sm-2 control-label">Date of Birth</label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.DateOfBirth, new { @class = "form-control datepicker", @type = "text" })
+                                </div>
+                                <label class="col-sm-2 control-label">Date of Joining</label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.JoiningDate, new { @class = "form-control datepicker", @type = "text" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Witness Name </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.NameOfWitness, new { @class = "form-control", @type = "text", @placeholder = "Witness Name" })
+                                </div>
+                                <label class="col-sm-2 control-label">Witness CNIC </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.WitnessCNIC, new { @class = "form-control", @type = "text", @placeholder = "00000-0000000-0" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Witness Phone </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.WitnessContactNo, new { @class = "form-control", @type = "text", @placeholder = "0000-0000000" })
+                                </div>
+                                <label class="col-sm-2 control-label">Supervisor Name </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.SupervisorName, new { @class = "form-control", @type = "text", @placeholder = "Supervisor Name" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Supervisor Report</label>
+                                <div class="col-sm-10">
+                                    @Html.TextAreaFor(a => a.SupervisorReport, new { @class = "form-control", @type = "text" })
+                                </div>
+                            </div>
+                        }
+
+
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" style=" text-wrap: nowrap;">Security Guard license</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.SecurityGuardLicense, new { @class = "form-control", @type = "file" })
+                            </div>
+
+
+                            <label class="col-sm-2 control-label">Photo </label>
+                            <div class="col-sm-3">
+                                @Html.TextBoxFor(a => a.PhotoPosted, new { @class = "form-control", @type = "file" })
+
+                                @if (Model.Guards_ID > 0)
+                                {
+                                    <img src="~/Uploads/GuardPhoto/@Model.Photo" id="blah" style="width:100px;height:100px; margin-top:5px !important;" />
+                                }
+                                else
+                                {
+                                    <img src="~/Images/noImage.jpg" id="blah" style="width: 100px; height: 100px; margin-top: 5px !important;" name="PostedPhoto" />
+                                }
+                                <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+
+
+                            </div>
+                        </div>
+                        @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Government ID</label>
+                                <div class="col-sm-3">
+                                    @Html.TextBoxFor(a => a.GovernmentID, new { @class = "form-control", @type = "file" })
+                                </div>
+                            </div>
+                        }
+
+                        @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.Swift))
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label">Form I-9 </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.Form_I9Posted, new { @class = "form-control", @type = "file" })
+                                    @if (!string.IsNullOrEmpty(Model.Form_I9))
+                                    {
+                                        <a target="_blank" href="@AppConstants.GuardPhotoView@Model.Form_I9">View Form I-9</a>
+                                    }
+                                </div>
+
+                                <label class="col-sm-2 control-label">Form W-4 </label>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(a => a.Form_W4Posted, new { @class = "form-control", @type = "file" })
+                                    @if (!string.IsNullOrEmpty(Model.Form_W4))
+                                    {
+                                        <a target="_blank" href="@AppConstants.GuardPhotoView@Model.Form_W4">View Form W-4</a>
+                                    }
+                                </div>
+                            </div>
+
+                        }
+                    </div>
+                </div>
+
+
+                <div class="btn-group-cont ">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                </div>
+
+
+            }
+
+
+
+
+        </div>
+
+
+
+    </div>
+    <!-- /BASIC -->
+
+    <h4 class="" style="padding-inline:25px;">
+        Certificates
+    </h4>
+    <div class="box border orange">
+        <div class="box-body big form-horizontal">
+            @using (Html.BeginForm("BindEducation", "ManageGuards", FormMethod.Post, new { @name = "BindEducation", @id = "BindEducation" }))
+            {
+                <div class="form-group cert-form">
+                    <label class="col-sm-1 control-label">Degree <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.Degree, new { @class = "form-control", @type = "text", @placeholder = "Degree Title" })
+                        @Html.ValidationMessageFor(a => a.Degree, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label">Institute <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Institute, new { @class = "form-control", @type = "text", @placeholder = "Institute Name" })
+                        @Html.ValidationMessageFor(a => a.Institute, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label">Year </label>
+                    <div class="col-sm-1">
+                        @Html.TextBoxFor(a => a.CompletionYear, new { @class = "form-control", @type = "number", @placeholder = "Year" })
+                        @Html.ValidationMessageFor(a => a.CompletionYear, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="submit" class="btn btn-info">Add</button>
+                    </div>
+                </div>
+
+            }
+            <div id="degreeGuard">
+
+            </div>
+        </div>
+    </div>
+    <h4 style="padding-inline:25px;">
+        @ConfigurationManager.AppSettings["FDNY"]/Certificate of Fitness
+    </h4>
+    <div class="box border orange">
+        <div class="box-body big form-horizontal">
+            @using (Html.BeginForm("BindAttachment", "ManageGuards", FormMethod.Post, new { @name = "BindAttachment", @id = "BindAttachment", enctype = "multipart/form-data" }))
+            {
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Title <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.AttachedFileTitle, new { @class = "form-control", @type = "text", @placeholder = "File Title" })
+                        @Html.ValidationMessageFor(a => a.AttachedFileTitle, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label">File <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.AttachedFile, new { @class = "form-control", @type = "file", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.AttachedFile, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Expiration Date</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.ExpiryDate, "{0:yyyy-MM-dd}", new { @required = "required", @class = "form-control", type = "date" })
+
+                    </div>
+                    <label class="col-sm-1 control-label">Comments</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.AttachedComments, new { @class = "form-control", @type = "text", @placeholder = "Comments" })
+                        @Html.ValidationMessageFor(a => a.AttachedComments, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="submit" class="btn btn-info">Add</button>
+                    </div>
+                </div>
+            }
+            <div id="attachedGuard">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- /ADVANCED -->
+<!-- CKEDITOR -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+<!--Form Validation Focus-->
+<script src="@Url.Content("~/Scripts/CommonScripts/FormsValidationFocus.js")"></script>
+<script>
+    // Reset form after submission
+    document.getElementById("BindEducation").addEventListener("submit", function (event) {
+        // Prevent the form from actually submitting
+        event.preventDefault();
+
+        // Reset the form
+        this.reset();
+    });
+    document.getElementById("BindAttachment").addEventListener("submit", function (event) {
+        // Prevent the form from actually submitting
+        event.preventDefault();
+
+        // Reset the form
+        this.reset();
+    });
+</script>
+
+<script>
+
+
+
+    $(document).ready(function () {
+        $.get("/ManageGuards/BindEducation", function (data) {
+            $("#degreeGuard").html(data);
+        });
+        $.get("/ManageGuards/BindAttachment", function (data) {
+            $("#attachedGuard").html(data);
+        });
+    });
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#PhotoPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+
+
+
+
+
+
+
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#SalaryType').change(function () {
+
+            showhideSalaryBox();
+        });
+    });
+
+    function showhideSalaryBox() {
+
+        var selectedValue = $('#SalaryType').val();
+        // alert(selectedValue);
+
+        if (selectedValue === 'Hourly') {
+            $('#hourlyDiv').show();
+            $('#fixedPayDiv').hide();
+        } else if (selectedValue === 'Fixed Pay') {
+            $('#hourlyDiv').hide();
+            $('#fixedPayDiv').show();
+        } else {
+            $('#hourlyDiv').hide();
+            $('#fixedPayDiv').hide();
+        }
+
+    }
+
+    showhideSalaryBox();
+</script>
+@if (Model.Guards_ID <= 0)
+{
+    <script>
+$(document).ready(function() {
+    $('#emailField').on('blur', function() {
+        var email = $(this).val();
+        var field = 'Email';
+
+        if (!email) {
+            $('#emailValidationMessage').html('Email cannot be empty').css('color', '#b94a48');
+            return;
+        }
+
+        var emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailPattern.test(email)) {
+            $('#emailValidationMessage').html('Please enter a valid email address.').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldEmail", "ManageGuards")',
+            type: 'POST',
+            data: {
+                field: field,
+                value: email
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#emailValidationMessage').html(response.message).css('color', '#b94a48');
+                } else {
+                    $('#emailValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#emailValidationMessage').html('An error occurred while checking the email.').css('color', '#b94a48');
+            }
+        });
+    });
+});
+
+$(document).ready(function() {
+    $('#phoneField').on('blur', function() {
+        var phone = $(this).val();
+        if (!phone) {
+            $('#phoneValidationMessage').html('phone cannot be empty').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldPhone", "ManageGuards")', // Replace with your actual controller and action
+            type: 'POST',
+            data: {
+                phone: phone
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#phoneValidationMessage').html(response.message).css('color', '#b94a48');
+                } else {
+                    $('#phoneValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#phoneValidationMessage').html('An error occurred while checking the phone.').css('color', '#b94a48');
+            }
+        });
+    });
+});
+    </script>
+}
+
+
+
+<style>
+    .marg {
+        margin-left: 20px;
+    }
+</style>

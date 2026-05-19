@@ -1,0 +1,326 @@
+﻿@model SSS.Repo.AdminDTO.SalaryPrintDatewise
+@using SSS.Common;
+@using System.Configuration;
+@{
+
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    @*<meta name="viewport" content="width=device-width, initial-scale=1.0">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: "Roboto", sans-serif;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        .invoice-container {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            padding: 20px 40px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 40px 0; /* Add margin to the top and bottom */
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px 0px 30px;
+        }
+
+            .invoice-header .logo {
+                max-width: 150px;
+                /* margin-bottom: 20px; */
+            }
+
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 10px 30px;
+        }
+
+        .company-details {
+            width: 66%;
+        }
+
+        .customer-details {
+            width: 34%;
+        }
+
+        .invoice-details h4, p {
+            margin: 0 0 6px 0;
+        }
+
+        .invoice-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+            .invoice-table table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            .invoice-table td {
+                padding: 20px 10px;
+                text-align: center;
+                border-bottom: 1px solid;
+            }
+
+            .invoice-table th {
+                padding: 20px 10px;
+                text-align: center;
+                color: white;
+                font-weight: normal;
+            }
+
+        .header-right-sec {
+            text-align: end;
+        }
+
+            .header-right-sec h1 {
+                font-size: 50px;
+                margin-bottom: 0;
+                color: #ffab39;
+            }
+
+            .header-right-sec p {
+                margin: 0 0 4px;
+            }
+
+        .detail-cont {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+            .detail-cont i {
+                font-size: 20px;
+                color: white;
+            }
+
+            .detail-cont p {
+                margin: 0;
+            }
+
+        .social-icon {
+            background-color: #ffab39;
+            width: 40px;
+            height: 40px;
+            margin-right: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .amount {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .amount-r {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            align-items: end;
+            padding: 17px;
+        }
+
+        .grand-total {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .trr {
+            background: linear-gradient(to right, #ffab39 50%, #424242 50%);
+        }
+
+            .trr th {
+                text-wrap: nowrap;
+            }
+
+        .contact-details-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top: 25px;
+        }
+
+            .contact-details-footer button {
+                padding: 8px;
+                margin-bottom: 15px;
+                color: #000000;
+                border-radius: 4px;
+                border: 1px solid;
+                background: white;
+            }
+
+                .contact-details-footer button:hover {
+                    color: #ffab39;
+                }
+
+        @@media print {
+            .contact-details-footer button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body style="padding:0px; margin:0px;">
+    <div class="invoice-container" id="sectionToCapture">
+        <div class="invoice-header">
+            <div class="">
+                <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Company Logo" class="logo" />
+            </div>
+            <div class="header-right-sec">
+                <h1>Salary Slip</h1>
+                <br />
+                <p><b>Pay Period:</b> @Model.SalaryDateFrom.ToString("dd-MMM-yyyy") &nbsp;-&nbsp; @Model.SalaryDateTo.ToString("dd-MMM-yyyy")</p>
+                <p><b>Pay Date:</b> @DateTime.Now.ToString("G")</p>
+                @*<p>Salary Month: @Model.SalaryMonth</p>
+                    <p>Salary Year: @Model.SalaryYear</p>*@
+            </div>
+        </div>
+        <div class="invoice-details">
+            <div class="company-details">
+                <p><b>Social Security: </b>@Model.SocialSecurityNumber</p>
+                <p><b>Employee No: </b>@Model.GuardCode</p>
+
+                @*@<p><b>Name: </b>@Model.GuardName</p>*@
+                @*<p><b>CNIC: </b>@Model.IdCardNumber</p>*@
+                @*<p><b>Phone: </b>@Model.Phone</p>*@
+                @*<p><b>Guard Pay: </b>@Model.GuardPay</p>*@
+            </div>
+            <div class="customer-details">
+                @*<p><b>Salary Per Shift: </b>@Model.RatePerShift</p>*@
+                @*<p><b>Salary Per Hour: </b>@Model.RatePerHour</p>*@
+                <p><b> </b>@Model.GuardAddress</p>
+                @*<p><b>Total Presents: </b>@Model.NoOfShifts</p>*@
+            </div>
+        </div>
+        <div class="invoice-table">
+            <table>
+                <thead>
+                    <!--<tr class="trr" style="border-bottom:1px solid white;">
+                        <th colspan="">Rate</th>
+                        <th colspan="">Rate</th>-->
+                    @*<th colspan="2">Cash Replacement</th>
+                        <th colspan="2">Unpaid Replacement</th>
+                        <th colspan="2">Cash Over Time</th>
+                        <th colspan="2">Unpaid Over Time</th>*@
+                    <!--</tr>-->
+                    <tr class="trr">
+                        <th>Earnings</th>
+                        <th>Rate/Shift</th>
+                        <th>Rate/Hour</th>
+                        <th>This Period</th>
+                        @*<th>Shifts</th>
+                            <th>Cash</th>
+                            <th>Shifts</th>
+                            <th>Amount</th>
+                            <th>Hrs</th>
+                            <th>Cash</th>
+                            <th>Hrs</th>
+                            <th>Amount</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        @*<td>
+                                @Model.GuardPay
+                            </td>*@
+                        <td>
+                            Regular
+                        </td>
+                        <td>
+                            @ConfigurationManager.AppSettings["Currency"]@Model.RatePerShift.Value.ToString("N2")
+                        </td>
+                        <td>
+                            @ConfigurationManager.AppSettings["Currency"]@Model.RatePerHour.Value.ToString("N2")
+                        </td>
+                        <td>
+                            @ConfigurationManager.AppSettings["Currency"]@((Model.RatePerShift * Model.RatePerHour).Value.ToString("N2"))
+                        </td>
+                        @*<td>
+                                @Model.CashReplacementShift
+                            </td>
+                            <td>
+                                @ConfigurationManager.AppSettings["Currency"]@Model.CashReplacementCash
+                            </td>
+                            <td>
+                                @Model.ReplacementShift
+                            </td>
+                            <td>
+                                @ConfigurationManager.AppSettings["Currency"]@Model.ReplacementCash
+                            </td>
+                            <td>
+                                @Model.CashOTHours
+                            </td>
+                            <td>
+                                @ConfigurationManager.AppSettings["Currency"]@Model.CashOT
+                            </td>
+                            <td>
+                                @Model.OverTimeHrs
+                            </td>
+                            <td>
+                                @ConfigurationManager.AppSettings["Currency"]@Model.OverTimeCash
+                            </td>*@
+                    </tr>
+                </tbody>
+            </table>
+            <div class="grand-total" style="text-align:right !important;">
+                <span>Gross Pay:</span>
+                <span>@ConfigurationManager.AppSettings["Currency"]@((Model.RatePerShift * Model.RatePerHour).Value.ToString("N2"))</span>
+            </div>
+            <div class="contact-details-footer">
+                <div>
+                    <div class="detail-cont">
+                        <div class="social-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="">
+                            <p>@ConfigurationManager.AppSettings["CompanyPhone"]</p>
+                            <p>@ConfigurationManager.AppSettings["WhatsappNumber"]</p>
+                        </div>
+                    </div>
+                    <div class="detail-cont">
+                        <div class="social-icon" style=" background-color: #000000;"><i class="fa-solid fa-globe" style="color: #ffab39;"></i> </div>
+                        <div class="">
+                            <p>@ConfigurationManager.AppSettings["CompnayName"]</p>
+                            <p>@ConfigurationManager.AppSettings["CompanyEmail"]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="~/Content/jspdf.min.js"></script>
+        <script src="~/Content/html2canvas.js"></script>*@
+
+</body>
+</html>

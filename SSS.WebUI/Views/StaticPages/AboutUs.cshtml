@@ -1,0 +1,69 @@
+﻿@model SSS.Repo.Model.Web_StaticPage
+    @using System.Configuration;
+@{
+    ViewBag.Title = "AboutUs";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+@section metataqs{
+    @{
+        string pagetitle = "About Shieldex Security Services | NYC’s Smarter, Faster Security Company";
+        string pageURL = Request.Url.ToString();
+        string pageKeyword = "NYC security company, New York City security services, licensed security guards NYC, corporate security Manhattan, event security Queens, retail security Brooklyn, residential security patrol Bronx, innovative security solutions NYC, Shieldex Security Services" /*@ConfigurationManager.AppSettings["PageKeywords"]*/;
+        string pagedescription = "Discover the story behind Shieldex Security Services, New York City’s innovative security company. We provide licensed NYC security guards and customized patrol services—delivering smarter, faster, and more personal protection across Manhattan, Brooklyn, Queens, and the Bronx."/*@ConfigurationManager.AppSettings["PageDescription"]*/;
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+    <meta itemprop="audience" content="Marketers" />
+}
+<style>
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+</style>
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>About Us</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / About us
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Banner Area -->
+<!-- Start Team Details Area -->
+<section class="cleaning-content-block">
+    <div class="container">
+        <div class="expert-team">
+            <div class="row">
+            </div>
+            <div class="col-md-8 col-lg-10">
+                <div class="profile-details">
+                    @*<img src="~/Uploads/GuardPhoto/@Model.Photo" style="width:100%" alt="Image">*@
+                    <h2> @Model.Heading  </h2>
+                    <p>@Html.Raw(Model.Description)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- End Team Details Area -->
+@*@{
+        Html.RenderAction("Subscribers_detail", "Home");
+    }*@

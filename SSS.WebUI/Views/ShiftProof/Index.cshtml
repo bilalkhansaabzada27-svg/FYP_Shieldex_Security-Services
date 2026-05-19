@@ -1,0 +1,123 @@
+﻿@*@model SSS.Repo.Model.ShiftProof*@
+@model  IEnumerable<SSS.Repo.Model.ShiftProof>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Guard</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Staff</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+<div id="box">
+
+</div>
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Staff</h4>
+            <div class="tools hidden-xs">
+                <a href="/ShiftProof/Create" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New Staff</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            @*<input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />*@
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>ShiftProofID</th>
+                        <th>GuardID</th>
+                        <th>ShiftID</th>
+                        <th>ClientID</th>
+                        <th>PictureURL</th>
+                        <th>UploadTimestamp</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                        <th>ProffStatus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td width="40px;">
+                                <button onclick="Crud(@item.GuardID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                @*<button title="Guard is no more with us." onclick="ExitGuard(@item.GuardID)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            </td>
+                            <td>
+                                @*@if (item.PictureURL != null)
+                                {
+                                    string image = item.PictureURL;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" style="width:70px;height:70px !important;" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;" />
+                                }*@
+
+                            </td>
+                            <td>@item.ShiftProofID</td>
+                            <td>@item.GuardID</td>
+                            <td>@item.ShiftID</td>
+                            <td>@item.ClientID</td>
+                            <td>@item.PictureURL</td>
+                            <td>@item.UploadTimestamp</td>
+                            <td>@item.Latitude</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.ProffStatus</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+
+
+
+
+

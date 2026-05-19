@@ -1,0 +1,18 @@
+﻿ tr.odd > td {
+        background-color: #f2f2f2 !important;
+        /*#dfdfdf;*/
+    }
+
+    tr.even > td {
+        background-color: #ffffff !important;
+        /*background-color: #f2f2f2;*/ /*#dfdfdf;*/
+    }
+    /* hovered row colors */
+table tbody > tr.hover > td,
+tabletbody > tr:hover > td,
+tabletbody > tr.even:hover > td,
+table tbody > tr.odd:hover > td {
+	background-color: #fff !important;
+	color: #000;
+    cursor: pointer !important;
+}

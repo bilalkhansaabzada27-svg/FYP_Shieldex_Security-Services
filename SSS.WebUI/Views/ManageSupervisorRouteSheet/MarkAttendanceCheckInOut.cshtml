@@ -1,0 +1,226 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.AttendanceMasterDTO>
+@{
+    ViewBag.Title = "Check In/Out";
+    //Layout = null;
+    int count = 0;
+    long AttendanceMaster_ID = 0;
+    int? Organization_ID = 0;
+    int? Branch_ID = 0;
+    long UsersProfile_ID = 0;
+    string CheckInTime = "";
+    string CheckOutTime = "";
+    UserGeoLocation l = new UserGeoLocation();
+    if (TempData["UserGeoLocation"] != null)
+    {
+        l = TempData["UserGeoLocation"] as UserGeoLocation;
+    }
+
+    var list = Model.ToList(); // Convert to List
+    if (list.Count > 0)
+    {
+        var item = list[0];        // Access the first item
+        AttendanceMaster_ID = item.AttendanceMaster_ID;
+        Organization_ID = item.Organization_ID;
+        Branch_ID = item.Branch_ID;
+        UsersProfile_ID = item.UsersProfile_ID;
+        CheckInTime = item.AttendanceDetails[0].CheckInTime;
+        CheckOutTime = item.AttendanceDetails[0].CheckOutTime;
+    }
+}
+
+
+
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Manage Attendance</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Check In/Out Time</h3>
+            </div>
+            <div class="description">
+                Your are logged in from  IP:      Latitude:   @l.loc
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border green">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Check In/Out</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("MarkAttendanceCheckInOut", "ManageAttendance", FormMethod.Post, new { @name = "MarkAttendanceCheckInOut", @id = "MarkAttendanceCheckInOut", @class = "form-horizontal" }))
+            {
+                <input type="hidden" value="@AttendanceMaster_ID" name="AttendanceMaster_ID" id="AttendanceMaster_ID">
+                <input type="hidden" value="@Organization_ID" name="Organization_ID" id="Organization_ID">
+                <input type="hidden" value="@Branch_ID" name="Branch_ID" id="Branch_ID">
+                <input type="hidden" value="@UsersProfile_ID" name="UsersProfile_ID" id="UsersProfile_ID">
+
+                <div class="form-group">
+                    @if (l.isInside == false)
+                    {
+                        <h4 class="alert-info" style="padding:5px;">
+                            Could no determine your current location. Turn location services on and <a style="text-decoration:underline" href="~/ManageAttendance/MarkAttendanceCheckInOut">try again.</a>
+                            <small>
+                                you are @l.DistanceInMeters Meters Away from client location.
+                            </small>
+                        </h4>
+                    }
+                    <div class="col-sm-4">
+
+                        @if (Model != null)
+                        {
+                            @*if (Model.AttendanceDetails[0].CheckInTime != null)
+                                {
+                                    <button type="submit" disabled id="checkin" class="btn btn-success">Check In</button>
+                                }
+                                else
+                                {
+                                    <button type="submit" name="action" value="checkin" id="checkin" class="btn btn-success">Check In</button>
+                                }*@
+
+                            if (!string.IsNullOrEmpty(CheckInTime))
+                            {
+                                <button type="submit" disabled id="checkin" class="btn btn-success">Check In</button>
+                            }
+                            else
+                            {
+                                <button type="submit" name="action" value="checkin" id="checkin" class="btn btn-success">Check In</button>
+                            }
+
+                        }
+                        else
+                        {
+                            <button type="submit" name="action" value="checkin" id="checkin" class="btn btn-success">Check In</button>
+                        }
+
+                        @if (Model != null)
+                        {
+                            @*if (Model.AttendanceDetails[0].CheckOutTime != null)
+                                {
+                                    <button type="submit" disabled id="checkout" class="btn btn-info">Check Out</button>
+
+                                }
+                                else
+                                {
+                                    <button type="submit" name="action" value="checkout" id="checkout" class="btn btn-info">Check Out</button>
+                                }*@
+
+                            if (!string.IsNullOrEmpty(CheckOutTime))
+                            {
+                                <button type="submit" disabled id="checkout" class="btn btn-info">Check Out</button>
+
+                            }
+                            else
+                            {
+                                <button type="submit" name="action" value="checkout" id="checkout" class="btn btn-info">Check Out</button>
+                            }
+
+                        }
+                        else
+                        {
+                            <button type="submit" name="action" value="checkout" id="checkout" class="btn btn-info">Check Out</button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /ADVANCED -->
+
+
+@if (Model != null)
+{
+    <div class="row">
+        <!-- BOX -->
+        <div class="box border purple">
+            @*<div class="box-title">
+                    <h4><i class="fa fa-table"></i>Check In/Out List</h4>
+                    <div class="tools hidden-xs">
+                        <a href="javascript:;" class="reload">
+                            <i class="fa fa-refresh"></i>
+                        </a>
+                    </div>
+                </div>*@
+            <div class="box-body">
+
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Attendance Date</th>
+                            <th>IP Address</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Hours Worked</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="gradeX">
+                                <td>@item.AttendanceDate.ToString(BusinessManager.GenralDateForamt())</td>
+                                <td>@item.AttendanceDetails[count].LocationIP</td>
+                                <td>@item.AttendanceDetails[count].CheckInTime</td>
+                                <td>@item.AttendanceDetails[count].CheckOutTime</td>
+                                <td>@item.AttendanceDetails[count].HoursWorked</td>
+
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+
+
+            </div>
+        </div>
+        <!-- /BOX -->
+    </div>
+    <!-- /EXPORT TABLES -->
+}
+
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+
+<script>
+    $(document).ready(function () {
+        //$('#datatable2').DataTable({
+        //    "pageLength": 100,
+        //    "scrollX": true,
+        //    dom: 'Bfrtip',
+        //    buttons: [
+        //        'copy', 'csv', 'excel', 'pdf', 'print'
+        //    ]
+        //});
+    });
+</script>

@@ -1,0 +1,112 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.ScheduleDetailGuardAndClient_Result>
+@{
+    ViewBag.Title = "LoadGuardClientScheduleDetail";
+    Layout = null;
+}
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Schedule Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Client Code</th>
+                        <th>Client Name</th>
+                        @*<th>Contracted_Guard</th>
+                        <th>Contracted_Day</th>
+                        <th>Contracted_Night</th>
+                        <th>Schedule_Guard</th>
+                        <th>Schedule_Day</th>
+                        <th>Schedule_Night</th>*@
+                        <th>Guards Detail</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @{ 
+                        int ContractedTotal = 0;
+                        int ScheduleTotal = 0;
+                    }
+
+                    @foreach (var c in Model.Select(a=>a.ClientCode).Distinct())
+                    {
+                        var v = Model.Where(a => a.ClientCode == c).ToList();
+                        var obj = v.FirstOrDefault();
+                        foreach (var item in v)
+                        {
+                            ContractedTotal = item.ContractedDay.Value + item.ContractedNight.Value;
+                            ScheduleTotal = item.ScheduleDay.Value + item.ScheduleCount.Value;
+                        }
+
+                        <tr>
+                           
+                                <td>@obj.ClientCode</td>
+                                <td>@obj.Client</td>
+                                
+                            
+                            
+                                <td style="width:100%; text-align:left !important;" >
+                                    <table class="table table-bordered">
+                                        <tr>
+                                           
+                                            <th>Code</th>
+                                            <th>Name</th>
+                                            <th>Shift</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th>Action</th>
+                                        </tr>
+@foreach (var sd in v)
+{
+                                        <tr>
+                                            <td>@sd.GuardCode</td>
+                                            <td>@sd.GuardName</td>
+                                            <td>@sd.GuardShift</td>
+                                            <td>@sd.DateFrom.ToString(BusinessManager.GenralDateForamt())</td>
+                                            <td>@sd.DateTo.ToString(BusinessManager.GenralDateForamt())</td>
+                                            <td><a class="btn btn-success" href="/ManageLeave/statementsheet?Guard=@sd.GuardCode-@sd.GuardName&&ClientName=@sd.Client" target="_blank">Statement Sheet</a></td>
+                                        </tr>
+}
+                                    </table>
+                                </td>
+                                
+                            
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>
+
+

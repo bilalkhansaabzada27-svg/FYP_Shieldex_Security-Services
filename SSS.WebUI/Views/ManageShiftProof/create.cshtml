@@ -1,0 +1,120 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.ShiftProof
+@{
+    ViewBag.Title = "ShiftProof";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Shift Proof</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Shift Proof</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Shift Proof</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("create", "ManageShiftProof", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+
+
+                @*<div class="form-group">
+                        <label class="col-sm-2 control-label">Shift <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-10">
+                            @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.ClientLocationWithShift, new { @class = "form-control selectpicker", @data_live_search = "true" })
+                        </div>
+
+                    </div>*@
+
+                <div class="form-group">
+
+                    <div class="col-sm-4">
+                        <label class="control-label">PictureURL <i class="fa fa-asterisk"></i></label>
+                        <input type="file" name="Image" id="Image" class="form-control" />
+                    </div>
+
+
+
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Latitude <i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.Latitude, new { @class = "form-control", @type = "text", @placeholder = "Enter Latitude", })
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Longitude <i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.Longitude, new { @class = "form-control", @type = "text", @placeholder = "Enter Longitude" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" style="margin-left:12px">Client<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-12">
+
+                        @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.GuardShiftLocationLookupList, new { @class = "form-control selectpicker", data_live_search = "true", id = "DisplayDropdown" })
+                        @Html.ValidationMessageFor(a => a.DisplayId, "", new { @class = "text text-danger" })
+                    </div>
+
+
+                </div>
+
+                <div class="form-group">
+
+                </div>
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageShiftProof/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>

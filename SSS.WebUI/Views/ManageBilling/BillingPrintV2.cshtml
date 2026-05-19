@@ -1,0 +1,467 @@
+﻿@using SSS.Common;
+@using System.Configuration;
+@model IEnumerable<SSS.Repo.Model.Billing.BillingDetailViewModel>
+
+@{
+    Layout = null;
+
+    SSS.Repo.Model.Billing.BillingDetailViewModel fn = new SSS.Repo.Model.Billing.BillingDetailViewModel();
+    int numberofDAys = 0;
+    decimal unitprice = 0;
+    decimal unittotal = 0;
+    decimal subTotal = 0;
+
+    int rowtodislay =  3 - Model.Count();
+
+    if (Model.Any())
+    {
+        fn = Model.FirstOrDefault();
+        numberofDAys = (fn.BillToDate - fn.BillFromDate).Days;
+        numberofDAys = numberofDAys + 1;
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+        body {
+            font-family: "Roboto", sans-serif;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+           /* background-color: #f8f9fa;*/
+            padding:0px;
+        }
+
+        .invoice-container {
+            background-color: #ffffff;
+            border:none;
+            padding:0px;
+            max-width: 900px;
+            width: 100%;
+         /*   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);*/
+            margin: 0px; /* Add margin to the top and bottom */
+            /*padding:10px;*/
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-right:5px;
+            padding-left:5px;
+        }
+
+        .invoice-header .logo {
+            max-width: 150px;
+            /* margin-bottom: 20px; */
+        }
+
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            /*   padding: 10px 30px;*/
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+
+        .invoice-details h4, p {
+            margin: 0 0 6px 0;
+        }
+
+        .terms-cond {
+            margin-bottom: 5px;
+            width: 50%;
+            padding: 5px 5px;
+        }
+
+        .terms-cond h3, p {
+            margin-bottom: 5px;
+        }
+
+        .invoice-table {
+            width: 100%;
+            margin-bottom: 0px;
+        }
+
+        .invoice-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .invoice-table td {
+            padding: 5px 5px;
+            text-align: center;
+            border-bottom: 1px solid;
+        }
+
+        .invoice-table th {
+            padding: 5px 5px;
+            text-align: center;
+            color: white;
+            font-weight: normal;
+        }
+
+
+        .header-right-sec {
+            text-align: end;
+        }
+
+        .header-right-sec h1 {
+            font-size: 50px;
+            margin-bottom: 0;
+            color: #ffab39;
+        }
+
+        .header-right-sec p {
+            margin: 0 0 4px;
+        }
+
+        .detail-cont {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .detail-cont i {
+            font-size: 20px;
+            color: white;
+        }
+
+        .detail-cont p {
+            margin: 0;
+        }
+
+        .social-icon {
+            background-color: #ffab39;
+            width: 40px;
+            height: 40px;
+            margin-right: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .receipt {
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+            /*padding: 20px 0;*/
+        }
+
+        .payment-method p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .amounts {
+            margin-top: 20px;
+        }
+
+        .amount-row {
+            justify-content: space-between;
+            margin: 10px 0;
+            text-align: end;
+        }
+
+        .amount {
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+
+        .amount-r {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            align-items: end;
+            padding: 17px;
+        }
+        .amount-row span {
+            padding-right: 20px;
+        }
+
+        .grand-total {
+            background-color: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: end;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .trr {
+            background: linear-gradient(to right, #ffab39 55%, #424242 55%);
+        }
+
+        .trr th {
+            text-wrap: nowrap;
+        }
+        .contact-details-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top:25px;
+        }
+        .contact-details-footer button {
+            padding: 8px;
+            margin-bottom: 15px;
+            color: #000000;
+            border-radius: 4px;
+            border: 1px solid;
+            background: white;
+        }
+        .contact-details-footer button:hover {
+            color: #ffab39;
+
+        }
+        .gt-left{
+            padding-right:34px;
+        }
+
+
+        @@media print {
+            .contact-details-footer button {
+                display:none;
+            }
+        }
+
+        @@media print {
+    #printButton {
+        display: none;
+    }
+}
+
+    </style>
+</head>
+<body style="padding:0px; margin:0px;">
+    
+    <div class="invoice-container" id="sectionToCapture">
+        <div class="invoice-header">
+            <div class="">
+                <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Company Logo" class="logo" />
+            </div>
+            <div class="header-right-sec">
+                <h1>INVOICE</h1>
+                <p>Invoice No: <small>@fn.Clients_ID@fn.BillingHead_ID</small></p>
+                <p>Date:<small> @fn.CreatedDate.ToString(BusinessManager.GenralDateForamt())</small></p>
+                <p>Due-Date:<small> @fn.BillToDate.ToString(BusinessManager.GenralDateForamt())</small></p>
+                <p>Billing Period: <small> @fn.BillFromDate.ToString(BusinessManager.GenralDateForamt()) to @fn.BillToDate.ToString(BusinessManager.GenralDateForamt())</small></p>
+                <p>Bank Account: <small>@ConfigurationManager.AppSettings["CompanyBankAccount"]</small></p>
+                <p>SWIFT Code: <small>@ConfigurationManager.AppSettings["SwiftCode"]</small></p>
+            </div>
+        </div>
+        <div class="invoice-details">
+            <div class="company-details">
+                <h4>DEBIT FROM:</h4>
+                <p><b>@fn.Title </b> </p>
+                <p>A. @fn.Address</p>
+                <p>E. @fn.Email</p>
+                <p>P. @fn.Phone</p>
+            </div>
+            <div class="customer-details">
+                <h4>CREDIT TO:</h4>
+                <p><b> @ConfigurationManager.AppSettings["CompnayName"] </b></p>
+                <p>A.  @ConfigurationManager.AppSettings["CompanyAddress"]</p>
+                <p>E.  @ConfigurationManager.AppSettings["CompanyEmail"]</p>
+                <p>P.  @ConfigurationManager.AppSettings["CompanyPhone"]</p>
+            </div>
+        </div>
+        <div class="invoice-table">
+            <table>
+                <thead>
+                    <tr class="trr">
+                        <th>QTY</th>
+                        <th>DESCRIPTION</th>
+                        @*<th>GENDER</th>*@
+                        <th>RATE/HOUR</th>
+                        <th>UNIT PRICE</th>
+                        @*<th># OF WORKING DAYS</th>*@
+                        <th>UNIT TOTAL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        unitprice = item.HourlyRate * 8;
+                        unittotal = (unitprice * item.NumberofGuards)*numberofDAys;
+
+                        subTotal = subTotal + unittotal;
+                        <tr>
+                            <td>
+                                @item.NumberofGuards
+                            </td>
+
+                            <td>@item.NumberofGuards  @item.GuardTypeId for @numberofDAys Day(s) - <br /> @item.ShiftTypeId</td>
+
+                            @*<td>
+                                    @item.Gender
+                                </td>*@
+                        <td>
+                            @ConfigurationManager.AppSettings["Currency"]@item.HourlyRate
+                        </td>
+
+
+                        <td> @ConfigurationManager.AppSettings["Currency"]@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(unitprice) </td>
+                            @*<td>
+                                    @numberofDAys
+                                </td>*@
+                        <td>
+                            @ConfigurationManager.AppSettings["Currency"]@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(unittotal)
+                        </td>
+                        </tr>
+                    }
+                    @{
+
+                        decimal totaltax = 0;
+                        totaltax = fn.WithHoldTax + fn.FederalTax + fn.StateTax + fn.CityTax;
+                        decimal caculatedTax = SSS.Common.BusinessManager.CalculateTax(subTotal, totaltax);
+                        decimal grandTotal = subTotal + caculatedTax;
+                    }
+                    @for (int i = 0; i < rowtodislay; i++)
+                    {
+                        <tr style="border:none">
+                            <td style="border:none"> </td>
+                            <td style="border:none"> </td>
+                            <td style="border:none"> </td>
+                            <td style="border:none"> </td>
+                            <td style="border:none"> </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+            <div class="receipt">
+                <div class="payment-method">
+                    @*<p>Payment Method:</p>
+                        <p>Paypal: payments@websitename.com</p>
+                        <p>Card Payment WE Accept: Visa, Mastercard, Payoneer</p>*@
+                </div>
+                <div class="amounts">
+                    @*<div class="amount-row">
+                            <span>Sub-Total: </span>
+                            <span>$@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces(subTotal) </span>
+                        </div>
+                        <div class="amount-row">
+                            <span>Tax (@fn.WithHoldTax)%:</span>
+                            <span> $@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces(caculatedTax)</span>
+                        </div>*@
+
+                </div>
+                <div class="amount">
+                    <div class="amount-r">
+                        <div>Sub-Total: </div>
+                        <div>Tax (@totaltax)%:</div>
+
+                    </div>
+                    <div class="amount-r">
+                        <div>@ConfigurationManager.AppSettings["Currency"]@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(subTotal) </div>
+                        <div> @ConfigurationManager.AppSettings["Currency"]@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(caculatedTax)</div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="grand-total" style="text-align:right !important;">
+                <span class="gt-left">Grand Total:</span>
+                <span>@ConfigurationManager.AppSettings["Currency"]@SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(grandTotal)</span>
+            </div>
+            @*<div class="terms-cond">
+                   <div class="company-details">
+                    <h3><b>Terms & Conditions/Notes:</b> </h3>
+                    <p>You may use our website for lawful purposes only. You agree not to use our website in any way that violates applicable laws or regulations.</p>
+
+                   </div>
+
+                </div>*@
+            <div class="contact-details-footer">
+                <div>
+                    <div class="detail-cont">
+                        <div class="social-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="">
+                            <p>@ConfigurationManager.AppSettings["CompanyPhone"]</p>
+                            <p>@ConfigurationManager.AppSettings["WhatsappNumber"]</p>
+                        </div>
+                    </div>
+                    <div class="detail-cont">
+                        <div class="social-icon" style=" background-color: #000000;"><i class="fa-solid fa-globe" style="color: #ffab39;"></i> </div>
+                        <div class="">
+                            <p>@ConfigurationManager.AppSettings["CompnayName"]</p>
+                            <p>@ConfigurationManager.AppSettings["CompanyEmail"]</p>
+                        </div>
+                    </div>
+                    @*<div class="detail-cont">
+                          <div class="social-icon"><i class="fa-solid fa-location-dot"></i></div>
+                          <div class="">
+                              <p>Shieldex Security Services, LLC 99 Wall</p>
+                              <p>Street STE #372 New York, NY 10005</p>
+                          </div>
+                        </div>*@
+                </div>
+                <div>
+                    <button id="printButton" onclick="window.print()">Print</button>
+
+                    @*<button id="btnExport">Download</button>*@
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="~/Content/jspdf.min.js"></script>
+    <script src="~/Content/html2canvas.js"></script>
+
+    <script>
+        $("body").on("click", "#btnExport", function () {
+            debugger;
+            $("#btnExport").hide();
+            var HTML_Width = $("#sectionToCapture").width();
+            var HTML_Height = $("#sectionToCapture").height();
+            var top_left_margin = 15;
+            var PDF_Width = HTML_Width + (top_left_margin * 2);
+            var PDF_Height = (PDF_Width * 1.5) + (top_left_margin * 2);  // Corrected: added missing multiplication operator
+            var canvas_image_width = HTML_Width;
+            var canvas_image_height = HTML_Height;
+
+            var totalPDFPages = Math.ceil(HTML_Height / PDF_Height) - 1;
+
+            html2canvas($("#sectionToCapture")[0], { allowTaint: true }).then(function (canvas) {
+                canvas.getContext('2d');
+
+                console.log(canvas.height + "  " + canvas.width);
+
+                var imgData = canvas.toDataURL("image/jpeg", 1.0);
+                var pdf = new jsPDF('p', 'pt', [PDF_Width, PDF_Height]);
+                pdf.addImage(imgData, 'JPG', top_left_margin, top_left_margin, canvas_image_width, canvas_image_height);
+
+                for (var i = 1; i <= totalPDFPages; i++) {
+                    pdf.addPage(PDF_Width, PDF_Height);
+                    pdf.addImage(imgData, 'JPG', top_left_margin, -(PDF_Height * i) + (top_left_margin * 4), canvas_image_width, canvas_image_height);  // Corrected: added missing multiplication operator
+                }
+
+                pdf.save("Billing-invoice.pdf");
+            });
+            $("#btnExport").show();
+        });
+    </script>
+
+
+</body>
+</html>
+
+

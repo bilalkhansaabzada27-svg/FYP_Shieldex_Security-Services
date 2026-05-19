@@ -1,0 +1,38 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@{
+    ViewBag.Title = "ServicesCategories";
+    Layout = null;
+}
+<style>
+    .footer_ul {
+        list-style-type: none !important;
+    }
+</style>
+@if (Model != null)
+{
+   
+        <ul class="footer_ul">
+            @foreach (var subMenue in Model)
+            {
+                if (subMenue.Website_URL != null)
+                {
+                    <li>
+                        <a href="@subMenue.Website_URL">@subMenue.Title</a>
+                    </li>
+
+                }
+    else
+                    {
+
+                    
+                <li>
+                    <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = subMenue.Title.ToSeoUrl() + "-" + subMenue.Id })">@subMenue.Title</a>
+                </li>
+                }
+            }
+        </ul>
+    
+}
+

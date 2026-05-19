@@ -1,0 +1,91 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.ReminderUserProfile_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Reminder.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Reminders</h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New Reminder</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Title</th>
+                        <th>Amount</th>
+                        <th>Start_Date</th>
+                        <th>End_Date</th>
+                        <th>Detail</th>
+                        <th>Status</th>
+                        <th>Scanned</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <button onclick="Crud(@item.ReminderId)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                <button onclick="Delete(@item.ReminderId)" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+                            </td>
+                            <td>@item.EventName</td>
+                            <td>@item.Amount</td>
+                            <td>@item.StartDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.EndDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.EventDetail</td>
+                            <td>@item.ReminderStatusName</td>
+                            <td>
+                                @if (item.ScannedCopy != null)
+                                {
+                                    string image = item.ScannedCopy;
+                                    if (File.Exists(Server.MapPath("~/Uploads/Reminders/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/Reminders/@image" width="70" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                
+            ]
+
+        });
+    });
+</script>

@@ -1,0 +1,210 @@
+﻿@model SSS.Common.DTO.ChartOfAccountDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Account</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageAccounts", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.AccountID)
+                @Html.HiddenFor(a => a.AccountLevelTest)
+                @Html.HiddenFor(a => a.ProfileID)
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Accounts <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @if (Model.AccountID > 0)
+                        {
+                            @Html.DropDownListFor(a => a.Parent_Account_ID, (IEnumerable<SelectListItem>)ViewBag.AccountHead, "Select", new { @class = "form-control", @readonly = "readonly" })
+
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(a => a.Parent_Account_ID, (IEnumerable<SelectListItem>)ViewBag.AccountHead, "Select", new { @class = "form-control" })
+
+                        }
+                    </div>
+                    <label class="col-sm-2 control-label">Account Class<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @if (Model.AccountID > 0)
+                        {
+                            @Html.DropDownListFor(a => a.Account_Class, (IEnumerable<SelectListItem>)ViewBag.AccountLevelss, new { @class = "form-control", @readonly = "readonly" })
+
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(a => a.Account_Class, (IEnumerable<SelectListItem>)ViewBag.AccountLevelss, new { @class = "form-control" })
+
+                        }
+                        @Html.ValidationMessageFor(a => a.Account_Class, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Account Level<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.AccountLevel, (IEnumerable<SelectListItem>)ViewBag.GetAccountLevelItems, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Account Group<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.AccountGroupID, (IEnumerable<SelectListItem>)ViewBag.GetAccountGroupItem, new { @class = "form-control levelth" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Account Code<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @if (Model.AccountID > 0)
+                        {
+                            @Html.TextBoxFor(a => a.Account_Code, new { @class = "form-control", @readonly = "readonly" })
+                        }
+                        else
+                        {
+                            @Html.TextBoxFor(a => a.Account_Code, new { @class = "form-control" })
+                        }
+                    </div>
+
+                    <label class="col-sm-2 control-label">Account Name</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Account_Name, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.Account_Name, "", new { @class = "text text-danger" })
+
+                    </div>
+                </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">BS Notes</label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.BS_Note_ID, (IEnumerable<SelectListItem>)ViewBag.bagnotbs, "Select", new { @class = "form-control levelth" })
+                        </div>
+                    
+                        <label class="col-sm-2 control-label">PL Notes</label>
+                        <div class="col-sm-4">
+                            @Html.DropDownListFor(a => a.PL_Note_ID, (IEnumerable<SelectListItem>)ViewBag.bagnotbpl, "Select", new { @class = "form-control levelth" })
+                        </div>
+                    </div>
+                
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </div>
+                    }
+                </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Account.js"></script>
+<script>
+    $('#Parent_Account_ID').unbind('change').bind('change', function () {
+        debugger;
+        var data = $('#Parent_Account_ID :selected').text();
+        var index = data.lastIndexOf('-')
+        var arr = data.substring(0, index)
+        var length = arr.trim().length;
+
+        var id = $(this).val();
+
+        $.getJSON("/ManageAccounts/GetAccountById", { id: id }, function (response) {
+            debugger;
+
+            var level = response.AccountLevel;
+            if (level == 4) {
+                setAccountLevel(level)
+                //$("#AccountLevel").val(level);
+            } else {
+
+                level += 1;
+                setAccountLevel(level);
+            }
+            setAccountClass(response.Account_Class);
+            setAccountCode(response.Account_Code)
+
+            SetAccountGroup(response.AccountGroupID);
+
+        });
+
+
+
+    });
+    function setAccountLevel(level) {
+
+        debugger;
+
+        //$("#AccountLevel").text(level);
+        $("#AccountLevel").val(level);
+        Disabledthirdlevel(level)
+    }
+    function setAccountClass(Account_Class) {
+        debugger;
+
+        if (Account_Class != "") {
+            $("#Account_Class").val(Account_Class);
+            //$("#Account_Class").attr('disabled', true);
+        } else {
+            $("#Account_Class").attr('readonly', false);
+        }
+    }
+    function SetAccountGroup(groupid) {
+        debugger;
+
+        if (groupid > 0) {
+            $("#AccountGroupid :selected").val(groupid)
+        }
+
+
+    }
+    function setAccountCode(Account_Code) {
+        debugger;
+
+        if (Account_Code != "") {
+            $("#Account_Code").val(Account_Code);
+            $("#Account_Code :selected").val(Account_Code);
+            $("#Account_Code").attr('readonly', true);
+        } else {
+            $("#Account_Code").attr('readonly', false);
+        }
+    }
+
+
+    $(document).ready(function () {
+        debugger;
+
+        var AccountID = $("#AccountID").val();
+        if (AccountID > 0) {
+            var level = $("#AccountLevelTest").val();
+            $("#AccountLevel :selected").val($("#AccountLevelTest").val());
+            $("#AccountLevel").val($("#AccountLevelTest").val());
+            Disabledthirdlevel(level)
+        } else {
+            Disabledthirdlevel(0)
+        }
+
+    });
+    function Disabledthirdlevel(level) {
+        debugger;
+
+        if (level == 3) {
+            $(".levelth").attr('readonly', false)
+            //$(".levelth").val('')
+        } else {
+            $(".levelth").attr('readonly', true)
+        }
+    }
+
+</script>

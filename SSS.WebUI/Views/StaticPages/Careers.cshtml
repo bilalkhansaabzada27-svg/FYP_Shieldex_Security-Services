@@ -1,0 +1,70 @@
+﻿@model SSS.Repo.Model.Web_StaticPage
+
+@{
+    ViewBag.Title = "Careers";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+
+<style>
+    ul {
+        list-style-type: disc !important;
+    }
+
+    
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+</style>
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Careers</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / Careers
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Banner Area -->
+<!-- Start Team Details Area -->
+<section class="cleaning-content-block">
+    <div class="container">
+        <div class="expert-team">
+            <div class="row">
+                <div class="col-md-4 col-lg-4">
+                    <div class="profile-box">
+                        @if (Model.Photo != null)
+                        {
+
+                            <img src="~/Uploads/GuardPhoto/@Model.Photo" alt="Profile Image" />
+                        }
+
+
+                    </div>
+                </div>
+
+                <div class="col-md-8 col-lg-8">
+                    <div class="profile-details">
+                        <h1></h1>
+                        <h2>@Model.Heading</h2>
+                        <p>@Html.Raw(Model.Description)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Team Details Area -->
+
+@{
+    Html.RenderAction("Subscribers_detail", "Home");
+}

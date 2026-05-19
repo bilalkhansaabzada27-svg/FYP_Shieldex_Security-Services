@@ -1,0 +1,51 @@
+﻿@model IEnumerable<SSS.Repo.Model.Products>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@using System.Configuration
+@{
+    ViewBag.Title = "Shoplist";
+    Layout = null;
+}
+<style>
+   
+</style>
+<section class="cleaning-content-block our-shop">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Our Shop</h2>
+                    <p>
+                        Discover a world of wonders at our shop! From unique trinkets to must-have treasures,<br /> we have something special waiting just for you.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="shop-slides owl-carousel owl-theme">                  
+                        @foreach (var item in Model)
+                        {
+                            <div class="single-item">
+                                    <div class="shop-item-block">
+                                        <a href="@Url.RouteUrl("product-detail", new{controller = "Shop", action = "Product_detail", id = item.ProductName.ToSeoUrl()+"-"+item.ProductId})">
+                                            <div class="shop-single-item shop-item-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ProductImage);">
+
+                                            </div>
+                                        </a>
+                                <h3> @item.ProductName</h3>
+                                <span>@ConfigurationManager.AppSettings["Currency"]@item.Price</span>
+                                <a class="cart-btn" href="@Url.RouteUrl("product-detail", new{controller = "Shop", action = "Product_detail", id = item.ProductName.ToSeoUrl()+"-"+item.ProductId})"> Read More</a>
+                            </div>
+                        </div>
+                    }
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+

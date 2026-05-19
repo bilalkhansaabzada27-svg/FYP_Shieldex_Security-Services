@@ -1,0 +1,275 @@
+﻿@model IEnumerable<SSS.Repo.Model.SystemMessagesWithName>
+@{
+    ViewBag.Title = "SystemMessages";
+    Layout = null;
+}
+
+<style>
+    .unique-message-icon {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .unique-notification-panel {
+        display: none;
+        position: absolute;
+        top: 40px;
+        right: 0;
+        width: 300px;
+        background-color: #fff;
+        border: 1px solid #ddd;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        z-index: 9999;
+    }
+
+    .unique-notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background-color: #403c2a;
+        border-bottom: 1px solid #403c2a;
+        color: white;
+    }
+
+        .unique-notification-header h4 {
+            margin: 0;
+        }
+
+        .unique-notification-header .unique-close-btn {
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    .unique-notification-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .unique-notification-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+
+        .unique-notification-item:last-child {
+            border-bottom: none;
+        }
+
+    .unique-notification-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #fff;
+        margin-right: 10px;
+    }
+
+    .unique-avatar-a {
+        background-color: #f44336;
+    }
+
+    .unique-avatar-b {
+        background-color: #e91e63;
+    }
+
+    .unique-avatar-c {
+        background-color: #9c27b0;
+    }
+
+    .unique-avatar-d {
+        background-color: #673ab7;
+    }
+
+    .unique-avatar-e {
+        background-color: #3f51b5;
+    }
+
+    .unique-avatar-f {
+        background-color: #2196f3;
+    }
+
+    .unique-avatar-g {
+        background-color: #03a9f4;
+    }
+
+    .unique-avatar-h {
+        background-color: #00bcd4;
+    }
+
+    .unique-avatar-i {
+        background-color: #009688;
+    }
+
+    .unique-avatar-j {
+        background-color: #4caf50;
+    }
+
+    .unique-avatar-k {
+        background-color: #8bc34a;
+    }
+
+    .unique-avatar-l {
+        background-color: #cddc39;
+    }
+
+    .unique-avatar-m {
+        background-color: #ffeb3b;
+    }
+
+    .unique-avatar-n {
+        background-color: #ffc107;
+    }
+
+    .unique-avatar-o {
+        background-color: #ff9800;
+    }
+
+    .unique-avatar-p {
+        background-color: #ff5722;
+    }
+
+    .unique-avatar-q {
+        background-color: #795548;
+    }
+
+    .unique-avatar-r {
+        background-color: #9e9e9e;
+    }
+
+    .unique-avatar-s {
+        background-color: #607d8b;
+    }
+
+    .unique-avatar-t {
+        background-color: #ff4081;
+    }
+
+    .unique-avatar-u {
+        background-color: #651fff;
+    }
+
+    .unique-avatar-v {
+        background-color: #00e676;
+    }
+
+    .unique-avatar-w {
+        background-color: #d500f9;
+    }
+
+    .unique-avatar-x {
+        background-color: #00bfa5;
+    }
+
+    .unique-avatar-y {
+        background-color: #ffd600;
+    }
+
+    .unique-avatar-z {
+        background-color: #c51162;
+    }
+
+    .unique-avatar-default {
+        background-color: #607d8b;
+    }
+
+    .unique-notification-content {
+        flex-grow: 1;
+    }
+
+        .unique-notification-content p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .unique-notification-content span {
+            font-size: 12px;
+            color: #888;
+        }
+    .main-messsage p{
+        font-size: 12px !important;
+        color: #888 !important;
+        font-weight: normal;
+    }
+    .unique-notification-footer {
+        padding: 15px;
+        background: #e7e7e7;
+        text-align: center;
+        text-decoration: none;
+    }
+</style>
+
+<li class="dropdown" id="header-message">
+    <a href="#" class="dropdown-toggle unique-message-icon" onclick="toggleMessagesPanel()">
+        <i class="fa fa-bell"></i>
+        <span class="badge">@Model.Count()</span>
+    </a>
+    <div class="unique-notification-panel" id="uniqueMessagePanel">
+        <div class="unique-notification-header">
+            <h5><i class="fa fa-bell"></i> Messages</h5>
+            <span class="unique-close-btn" onclick="toggleMessagesPanel()">✖</span>
+        </div>
+        <ul class="unique-notification-list">
+            @if (Model.Count() > 0)
+            {
+                foreach (var item in Model)
+                {
+                    item.SetAvatarClass();
+                    <li class="unique-notification-item">
+                        @if (item.UserName != null)
+                        {
+                            <div class="unique-notification-avatar @item.AvatarClass">@item.UserName[0]</div>
+                        }
+                        <div class="unique-notification-content">
+                            <p>@item.UserName</p>
+                            <span class="main-messsage">@Html.Raw(item.AlertMessage)</span>
+                        </div>
+                    </li>
+                }
+            }
+            else
+            {
+                <li class="unique-notification-item">
+                    <div class="unique-notification-avatar unique-avatar-n">N</div>
+                    <div class="unique-notification-content">
+                        <p>No Messages yet.</p>
+                        @*<span>No Notification Available</span>*@
+                    </div>
+                </li>
+            }
+        </ul>
+        <div class="unique-notification-footer">
+            <a href="/ManageSystemAlerts/MySystemAlerts">See All Messages</a>
+        </div>
+    </div>
+</li>
+
+<script>
+    function toggleMessagesPanel() {
+        const panel = document.getElementById('uniqueMessagePanel');
+        if (panel.style.display === 'none' || panel.style.display === '') {
+            panel.style.display = 'block';
+            document.addEventListener('click', handleOutsideClickOfMessages);
+
+        } else {
+            panel.style.display = 'none';
+            document.removeEventListener('click', handleOutsideClickOfMessages);
+        }
+    }
+    function handleOutsideClickOfMessages(event) {
+        const panel = document.getElementById('uniqueMessagePanel');
+        const bellIcon = document.querySelector('.unique-message-icon');
+
+        if (!panel.contains(event.target) && !bellIcon.contains(event.target)) {
+            panel.style.display = 'none';
+            document.removeEventListener('click', handleOutsideClickOfMessages);
+        }
+    }
+</script>

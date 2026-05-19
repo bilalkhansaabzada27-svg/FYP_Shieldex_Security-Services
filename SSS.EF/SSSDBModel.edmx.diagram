@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9fb84365260442c482fdb4ee1fb91890" Name="Diagram1" ZoomLevel="36">
+        <EntityTypeShape EntityType="SSS_DBModel.AccountGroup" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ActivityLog" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.AssignmentType" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.AttendanceDetail" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.AttendanceMaster" Width="1.5" PointX="2.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.AttendanceStatu" Width="1.5" PointX="4.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.BillingDetail" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.BillingHead" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ChartofAccount" Width="1.5" PointX="2.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Client" Width="1.5" PointX="8.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ClientsContract" Width="1.5" PointX="4.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ClientsFeedback" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ClientsType" Width="1.5" PointX="10.75" PointY="5.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ContractStatu" Width="1.5" PointX="6.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.FiringRecord" Width="1.5" PointX="10.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Guard" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.GuardsAttachment" Width="1.5" PointX="12.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.GuardsEducation" Width="1.5" PointX="6.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.GuardsLeave" Width="1.5" PointX="8.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.GuardsStatu" Width="1.5" PointX="10.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.GuardsType" Width="1.5" PointX="12.75" PointY="13.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Item" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ItemGroup" Width="1.5" PointX="14.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.MainMenu" Width="1.5" PointX="14.75" PointY="6.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.MaintenanceRecord" Width="1.5" PointX="14.75" PointY="9.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ManyMenu" Width="1.5" PointX="14.75" PointY="14.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Note" Width="1.5" PointX="0.75" PointY="15.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Policy" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Process" Width="1.5" PointX="16.75" PointY="4.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Reminder" Width="1.5" PointX="16.75" PointY="7.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ReminderStatu" Width="1.5" PointX="10.75" PointY="16.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.SalaryDetail" Width="1.5" PointX="16.75" PointY="11.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.SalaryHead" Width="1.5" PointX="16.75" PointY="15.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ScheduleDetail" Width="1.5" PointX="6.75" PointY="17.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ScheduleMaster" Width="1.5" PointX="12.75" PointY="17.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.ShiftType" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Stock" Width="1.5" PointX="0.75" PointY="18.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.StockAssignment" Width="1.5" PointX="2.75" PointY="18.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.StockTransfer" Width="1.5" PointX="18.75" PointY="3.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.StockType" Width="1.5" PointX="18.75" PointY="8.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.SubMenu" Width="1.5" PointX="18.75" PointY="11.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.UsersProfile" Width="1.5" PointX="18.75" PointY="14.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.UsersProfileStatu" Width="1.5" PointX="8.75" PointY="19.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.UsersProfileType" Width="1.5" PointX="14.75" PointY="19.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.Vendor" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.VoucherDetail" Width="1.5" PointX="20.75" PointY="5.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.VoucherHead" Width="1.5" PointX="20.75" PointY="10.75" />
+        <EntityTypeShape EntityType="SSS_DBModel.VoucherType" Width="1.5" PointX="20.75" PointY="15.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

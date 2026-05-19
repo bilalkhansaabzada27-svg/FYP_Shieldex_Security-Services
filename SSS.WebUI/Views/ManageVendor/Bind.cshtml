@@ -1,0 +1,79 @@
+﻿@model IEnumerable<SSS.EF.VendorList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Vendor.js"></script>
+<!-- EXPORT TABLES -->
+
+<div class="row">
+        <!-- BOX -->
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-table"></i>Vendors</h4>
+                <div class="tools hidden-xs">
+                    <a href="#" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Add New Vendor </i>
+                    </a>
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body">
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Vendor Code</th>
+                            <th>Vendor Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Person Name</th>
+                            <th>Mobile</th>
+                            <th>CNIC</th>
+                            <th>Address</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                            @foreach (var item in Model)
+                            {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="Crud(@item.Vendor_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                            </td>
+                            <td>@item.VendorCode</td>
+                            <td>@item.VendorName</td>
+                            <td>@item.Phone</td>
+                            <td>@item.Email</td>
+                            <td>@item.City</td>
+                            <td>@item.ContactPerson</td>
+                            <td>@item.Mobile</td>
+                            <td>@item.CNIC</td>
+                            <td>@item.Address</td>
+
+                        </tr>
+                            }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

@@ -1,0 +1,63 @@
+﻿@model  SSS.Repo.Model.DashboardContractedViewModelNEW
+
+@{
+    ViewBag.Title = "GetContractedGuards";
+    Layout = null;
+    int sumMale = 0;
+    int sumFeMale = 0;
+
+   // sumMale = Model.conCount.MaleDayContracted.Value + Model.conCount.MaleNightContracted.Value;
+   // sumFeMale = Model.conCount.FeMaleDayContracted.Value + Model.conCount.FeMaleNightContracted.Value;
+}
+<table class="table" id="contractedGuards">
+    <thead>
+        <tr>
+            <th>Shift Name</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+
+            <th>Total Shifts </th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ShiftContractDto)
+        {
+            <tr class="gradeX">
+                <td>
+                    @item.Title
+                </td>
+                <td colspan="1">
+                    @item.ShiftStartTime
+                </td>
+                <td colspan="1">
+                    @item.ShiftEndTime
+                </td>
+                <td>
+                    @item.ContractCount
+                </td>
+            </tr>
+        }
+        @*<tr class="gradeX">
+                <td>Morning Shift (7am or 8 am to 3pm or 4pm respectively)</td>
+                <td colspan="2">@Model.conCount.ContractedClients</td>
+            </tr>
+            <tr class="gradeX">
+                <td>Afternoon Shift (3pm or 4pm to 11pm or midnight respectively)</td>
+                <td>@Model.conCount.MaleDayContracted</td>
+                <td>@Model.conCount.FeMaleDayContracted</td>
+            </tr>
+            <tr class="gradeX">
+                <td>Overnight Shift (11pm or Midnight to 7am or 8am respectively)</td>
+                <td>@Model.conCount.MaleNightContracted</td>
+                <td>@Model.conCount.FeMaleNightContracted</td>
+            </tr>*@
+        @*<tr class="gradeX">
+                <td>Total</td>
+                <td>@sumMale</td>
+                <td>@sumFeMale</td>
+            </tr>*@
+    </tbody>
+</table>
+
+

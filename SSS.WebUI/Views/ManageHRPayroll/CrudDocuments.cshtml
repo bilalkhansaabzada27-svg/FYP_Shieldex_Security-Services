@@ -1,0 +1,154 @@
+﻿@using SSS.Common
+@model SSS.Repo.AdminDTO.GuardDocumentsDTO
+@{
+    ViewBag.Title = "Guard Documents";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Documents</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("CrudDocuments", "ManageHRPayroll", FormMethod.Post, new { @name = "CrudDocuments", @id = "CrudDocuments", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.DocumentID)
+                @Html.HiddenFor(a => a.CreateDateTime)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.Organization_ID)
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, "Select Guard", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Guards_ID, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Document Type<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.DocTypeID, (IEnumerable<SelectListItem>)ViewBag.DocumentTypes, "Select Document Type", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.DocTypeID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Document Name<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.DocumentName, new { @class = "form-control", @type = "text", @required = "required", @title = "Document Name" })
+                    </div>
+                    <label class="col-sm-2 control-label">Issue Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.IssueDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.IssueDate, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Expiry Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ExpiryDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ExpiryDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Document File </label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.DocumentPosted, new { @class = "form-control", @type = "file" })<br />
+                        @if (Model.DocumentID > 0)
+                        {
+                            <b><a href="~/Uploads/GuardDocuments/@Model.DocumentUrl" target="_blank"><i class="fa fa-file fa-fw"></i> View File</a></b>
+                        }
+
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            @if (Model.DocumentID > 0)
+                            {
+                                <img src="~/Uploads/GuardDocuments/@Model.DocumentUrl" id="blah" style="width:100px;height:100px" />
+
+                                <a href="~/Uploads/GuardDocuments/@Model.DocumentUrl" target="_blank">View File</a>
+                                <iframe src="~/Uploads/GuardDocuments/@Model.DocumentUrl" width="150" height="175"></iframe>
+
+                            }
+                            else
+                                {
+                                    <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                                }
+                                <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                        </div>
+                    </div>
+                </div>*@
+
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="BindDocuments()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+
+
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/HRPayroll.js"></script>
+
+<script>
+    //function readURL(input) {
+
+    //    if (input.files && input.files[0]) {
+    //        var reader = new FileReader();
+
+    //        reader.onload = function (e) {
+    //            $('#blah').attr('src', e.target.result);
+    //        }
+
+    //        reader.readAsDataURL(input.files[0]);
+    //    }
+    //}
+
+    //$("#DocumentPosted").change(function () {
+    //    readURL(this);
+    //});
+
+    //$(".removeImg").on("click", function () {
+    //    $('#blah').attr('src', "#");
+    //    $('#imgInp').val("");
+    //    $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    //})
+
+</script>

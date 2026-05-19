@@ -1,0 +1,256 @@
+﻿@model IEnumerable<SSS.Repo.Model.StockAssignmentListWithGuardID>
+@using System.Configuration
+@{
+    ViewBag.Title = "uniformvocher";
+    Layout = null;
+    SSS.Repo.Model.StockAssignmentListWithGuardID obj = new SSS.Repo.Model.StockAssignmentListWithGuardID();
+    if (Model != null)
+    {
+        obj = Model.FirstOrDefault();
+    }
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="form-group" id="hidediv">
+    <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+
+
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+@*<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>*@
+
+<div id="divToPrint">
+
+    <style>
+        body {
+            font-size: 15px;
+        }
+
+        .main {
+            color: black !important;
+            padding: 10px;
+            width: 90%;
+            justify-content: center;
+        }
+
+        h4 {
+            text-align: center;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+        h1, h3, h4 {
+            font-weight: 600;
+        }
+
+        .logo {
+            margin-top: 10px;
+            margin-left: 80px;
+        }
+
+            .logo img {
+                max-height: 120px;
+            }
+
+        .text {
+            border-bottom: 1px solid black !important;
+            border: none;
+            margin: 8px;
+            background-color: transparent;
+        }
+
+        table, th, td {
+            border-collapse: collapse;
+            border: 1px solid black;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        td {
+            height: 30px;
+        }
+
+        p, span {
+            font-weight: bold;
+        }
+
+        .date-input {
+            float: right;
+        }
+
+        @@media print {
+            #printButton{
+                display:none;
+            }
+            .logo {
+                margin-top: 10px;
+                margin-left: 10px;
+            }
+
+            #text-input-1 {
+                margin-left: 55%;
+                margin-top: -5%;
+            }
+
+            #text-input-3 {
+                margin-left: 55%;
+                margin-top: -5%;
+            }
+
+            .text-input {
+            }
+
+            .text {
+                width: 150px !important;
+            }
+
+            .heading {
+                margin-left: 27%;
+                margin-top: -15%;
+            }
+
+            .heading-1 {
+                margin-left: 27%;
+                margin-top: 1%;
+            }
+
+            h1 {
+                font-weight: 500;
+            }
+        }
+    </style>
+    <div class="main">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="logo"><a href="/"><img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="logo name" /></a></div>
+            </div>
+            <div class="col-md-8">
+                <h1 class="heading"> @ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <h3 class="heading-1">@ConfigurationManager.AppSettings["CompanyAddress"]</h3>
+            </div>
+        </div>
+
+        <h4>Uniform Vocher</h4>
+        <p>Uniform Today</p>
+        <p>34-24 Hunters Point Avenue</p>
+
+        <div class="date-input">
+            @if (obj.AssignDate != null)
+            {
+                <input class="text" disabled value="@obj.AssignDate.ToString("dd/MM/yyyy")" type="text" name="" id="">
+            }
+            else
+            {
+                <input class="text" type="date" name="" id="">
+            }
+
+            <p style="margin:-32px;"> DATE</p>
+        </div>
+        <br>
+        <span> Employee Name</span>
+        <input style="width: 500px;" class="text" disabled value="@obj.GuardName" type="text" name="" id="">
+
+        <br />
+        <span>New Hire</span>
+        <br />
+
+        <table style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Item#</th>
+                    <th>Description</th>
+                    <th>Patches/Logo</th>
+                    <th>Size</th>
+                    <th>Qty</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count() > 0 && Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.ItemName</td>
+                            <td>@item.Remarks</td>
+                            <td>SSS Security</td>
+                            <td>@item.ItemNo</td>
+                            <td>@item.Quantity</td>
+                        </tr>
+                    }
+
+
+                }
+
+            </tbody>
+
+
+
+        </table>
+        <br />
+
+
+        <div class="row">
+            <div class="col-md-6">
+                <span class="text-input">Print Name:</span>
+
+                <input style="width:304px;" class="text" type="text" name="" id="">
+            </div>
+
+            <div class="col-md-6" id="text-input-1">
+
+                <span>Print Name:</span>
+                <input style="width:304px;" value="" class="text" type="text" name="" id="">
+            </div>
+            <div class="col-md-6">
+                <span class="text-input-2">Signature:</span>&nbsp;&nbsp;&nbsp;
+
+                <input style="width:304px;" class="text" type="text" name="" id="">
+            </div>
+            <div class="col-md-6" id="text-input-3">
+                <span>Signature:</span>&nbsp;&nbsp;&nbsp;
+                <input style="width:304px;" class="text" type="text" name="" id="">
+            </div>
+        </div>
+        <br />
+        <hr />
+        <p style="text-align:center;">Licensed,Bonded,Insured in N.Y.S</p>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>

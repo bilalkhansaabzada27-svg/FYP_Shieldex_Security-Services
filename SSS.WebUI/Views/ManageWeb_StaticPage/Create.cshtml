@@ -1,0 +1,180 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.Web_StaticPage
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                @*<img src="~/Content/sss_img/ssg-logo-big1.png" />*@
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Static Pages</a>
+            </li>
+            <li>Create Static Pages</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Static Pages</h3>
+        </div>
+    
+    </div>
+</div>
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add Static Pages</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+    <div class="box-body big">
+
+        @using (Html.BeginForm("Create", "ManageWeb_StaticPage", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.StaticPageID)
+            @Html.HiddenFor(a => a.BranchID)
+            @Html.HiddenFor(a => a.OrganizationID)
+            @Html.HiddenFor(a => a.UserId)
+            @Html.HiddenFor(a => a.Parent_ID)
+            @Html.HiddenFor(a => a.CreatedDate)
+            @Html.HiddenFor(a => a.IsDeleted)
+            <div class="form-group">
+
+                @*<div class="col-sm-6">
+                    <label class="control-label">Perant Service</label>
+                    @Html.DropDownListFor(a => a.ParentId, (IEnumerable<SelectListItem>)ViewBag.ServiceParentCategory, "--Select Perant Service--", new { @class = "form-control", style = "text-transform:capitalize;" })
+                    @Html.ValidationMessageFor(a => a.ParentId, "", new { @class = "text text-danger" })
+                </div>*@
+
+
+                <div class="col-sm-6">
+                    <label class="control-label">Title <i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.Title, new { @class = "form-control", @type = "text", @placeholder = "Enter Title", @maxlength = "450", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Title, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label"> Heading <i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.Heading, new { @class = "form-control", @type = "text", @placeholder = "Enter Heading Name", @maxlength = "450", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Heading, "", new { @class = "text text-danger" })
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @*<div class="col-sm-6">
+                    <label class="control-label">SNO</label>
+                    @Html.TextBoxFor(a => a.SNO, new { @class = "form-control", @type = "number", @placeholder = "SNO", @maxlength = "90" })
+                    @Html.ValidationMessageFor(a => a.SNO, "", new { @class = "text text-danger" })
+                </div>*@
+                <div class="col-sm-6 pull-left">
+                    <label class="control-label">Image</label>
+                    <input type="file" name="Image" id="Image" class="form-control" />
+                </div>
+
+                @*<div class="col-sm-6 pull-right">
+                    <label class="control-label">Staic Page Images</label>
+                    <input type="file" name="StaicPageImages" id="StaicPageImages" class="form-control" />
+                </div>*@
+
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label class="control-label">Brief Description <i class="fa fa-asterisk"></i></label>
+                    @Html.TextAreaFor(a => a.BriefDescription, new { @class = "form-control", @type = "text", @maxlength = "1000", @required = "required" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label class="control-label">Description </label>
+                    @Html.TextAreaFor(a => a.Description, new { @class = "form-control editor1", id = "editor1", name = "editor1", @type = "text", @maxlength = "10000" })
+                </div>
+            </div>
+
+            // fieldset Start
+            <fieldset class="seo-form">
+                <legend><strong>About SEO</strong></legend>
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Page Title<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.PageTitle, new { @class = "form-control", @type = "text", @placeholder = "Title ", @maxlength = "200", })
+                        @Html.ValidationMessageFor(a => a.PageTitle, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Page Keyword<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.PageKeyword, new { @class = "form-control page_key", @type = "text", @placeholder = "Keyword ", @maxlength = "450", })
+                        @Html.ValidationMessageFor(a => a.PageKeyword, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Page Description<i class="fa fa-asterisk"></i></label>
+                        @Html.TextAreaFor(w => w.PageDescription, new { @class = "form-control", @rows = "8", @id = "pageDescriptionInput" })
+                    </div>
+                </div>
+
+
+            </fieldset>
+            // fieldset End
+
+            <div class="form-group pull-right">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="/ManageWeb_StaticPage/Index" class="btn btn-danger">Cancel</a>
+            </div>
+            <div class="form-group">
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+      
+
+    
+</style>

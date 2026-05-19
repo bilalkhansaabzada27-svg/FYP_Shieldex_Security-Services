@@ -1,0 +1,136 @@
+﻿@using SSS.Common
+@using System.Configuration
+@model IEnumerable<SSS.Repo.AdminDTO.ProfitLossDTO>
+@{
+    ViewBag.Title = "Load Report";
+    Layout = null;
+}
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Profit Loss  Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                @if (Model.Any())
+                {
+                    var Receivables = Model.Where(a => a.Type == "Receivable").ToList();
+                    var ReceivedList = Model.Where(a => a.Type == "Received").ToList();
+                    var SallaryPayedList = Model.Where(a => a.Type == "SallaryPayed").ToList();
+                    decimal TotalReceivable = 0;
+                    decimal TotalReceived = 0;
+                    decimal TotalPaid = 0;
+                    if (Receivables.Any())
+                    {
+                        <thead>
+                            <tr>
+                                <th colspan="5"> <strong> Receivables</strong></th>
+                            </tr>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Amount Receivable</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Receivables)
+                            {
+                                <tr>
+                                    <td>@item.UserName</td>
+                                    <td>@ConfigurationManager.AppSettings["Currency"] @item.TotalAmount</td>
+                                </tr>
+                                TotalReceivable = TotalReceivable + item.TotalAmount;
+                            }
+                        </tbody>
+                    }
+
+                    if (ReceivedList.Any())
+                    {
+                        <thead>
+                            <tr>
+                                <th colspan="5"> <strong>Received</strong></th>
+                            </tr>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Amount Received</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ReceivedList)
+                            {
+                                <tr>
+                                    <td>@item.UserName</td>
+                                    <td>@ConfigurationManager.AppSettings["Currency"] @item.TotalAmount</td>
+                                </tr>
+                                TotalReceived = TotalReceived + item.TotalAmount;
+                            }
+
+                        </tbody>
+                    }
+                    if (SallaryPayedList.Any())
+                    {
+                        <thead>
+                            <tr>
+                                <th colspan="5"><strong> Sallary Paid</strong></th>
+                            </tr>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Amount Paid</th>
+
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in SallaryPayedList)
+                            {
+                                <tr>
+                                    <td>@item.UserName</td>
+                                    <td>@ConfigurationManager.AppSettings["Currency"] @item.TotalAmount</td>
+                                </tr>
+                                TotalPaid = TotalPaid + item.TotalAmount;
+                            }
+                        </tbody>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">No Record To Display</td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>
+
+

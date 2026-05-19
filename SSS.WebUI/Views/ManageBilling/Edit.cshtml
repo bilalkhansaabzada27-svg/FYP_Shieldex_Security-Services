@@ -1,0 +1,107 @@
+﻿@model SSS.EF.BillingDetail
+@{
+    ViewBag.Title = "Edit";
+    Layout = null;
+}
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Billing Edit</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Edit", "ManageBilling", FormMethod.Post, new { @name = "Edit", @id = "Edit", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a=>a.BillingDetail_ID)
+                @Html.HiddenFor(a => a.BillingHead_ID)
+                @Html.HiddenFor(a => a.Client_ID)
+                @Html.HiddenFor(a=>a.NoOfArmyFemaleGuardDay)
+                @Html.HiddenFor(a=>a.NoOfArmyFemaleGuardNight)
+                @Html.HiddenFor(a=>a.NoOfArmyMaleGuardDay)
+                @Html.HiddenFor(a=>a.NoOfArmyMaleGuardNight)
+                @Html.HiddenFor(a=>a.NoOfCivilFemaleGuardDay)
+                @Html.HiddenFor(a=>a.NoOfCivilFemaleGuardNight)
+                @Html.HiddenFor(a=>a.NoOfCivilMaleGuardDay)
+                @Html.HiddenFor(a=>a.NoOfCivilMaleGuardNight)
+                @Html.HiddenFor(a=>a.NoOfSupervisorFemaleGuardDay)
+                @Html.HiddenFor(a => a.NoOfSupervisorFemaleGuardNight)
+                @Html.HiddenFor(a => a.NoOfSupervisorMaleGuardDay)
+                @Html.HiddenFor(a => a.NoOfSupervisorMaleGuardNight)
+
+           
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Shifts Supervisor Male Night <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.NoOfShiftsSupervisorMaleNight, new { @class = "form-control", @type = "number" })
+                    </div>
+                    <label class="col-sm-2 control-label">Rate Supervisor Male Night <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.RateSupervisorMaleNight, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-1 control-label">With Hold Tax </label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.WithHoldTax, new { @class = "form-control", @type = "text" })
+                    </div>
+                    <label class="col-sm-1 control-label">GST </label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.GST, new { @class = "form-control", @type = "text" })
+                    </div>
+                    <label class="col-sm-1 control-label">Tax Type</label>
+                    <div class="col-sm-3">
+                        @Html.DropDownListFor(a => a.TaxType, (IEnumerable<SelectListItem>)ViewBag.TaxLists, "Select", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Net Total </label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.NetTotal, new { @class = "form-control", @type = "text",@readonly= "readonly" })
+                    </div>
+                    <label class="col-sm-2 control-label">Grand Total with Tax </label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.GrandTotalWithTax, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Billing.js"></script>
+
+
+@*<script>
+    $('input').change(function () {
+        var shift = 0;
+        var amount = 0;
+        $('input[name^="value"]', this.form).each(function (index, elem) {
+            shift = shift + $(elem).val();
+            amount = amount + this.
+                ;
+            var total = $("#NetTotal").val();
+            total = shift * amount;
+            var grandTotal = $("#GrandTotalWithTax").val();
+            grandTotal = tot
+        });
+    });
+</script>*@

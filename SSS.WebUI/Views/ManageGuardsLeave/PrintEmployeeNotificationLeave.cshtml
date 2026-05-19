@@ -1,0 +1,236 @@
+﻿
+@model SSS.Repo.Model.SP_funeral_leave
+@{
+    ViewBag.Title = "PrintEmployeeNotificationLeave";
+    Layout = null;
+}
+
+
+@*<script>
+    $(document).ready(function () {
+        $("#printButton2").click(function () {
+            var divContent = $("#divToPrint").html();
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+            printWindow.document.write(divContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+    });
+</script>*@
+
+
+
+
+
+<html>
+<head>
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+    @*<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>*@
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" media="all">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="form-group" id="hidediv">
+    <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+    </div>
+
+    @*<div class="form-group">
+        <button type="submit" class="btn btn-success" id="printButton2" style="float: right;">Print</button>
+    </div>*@
+    
+
+
+    <div>
+     
+
+        <div class="container mt-3" id="divToPrint">
+            <style>
+                table, th, td, tr {
+                    border: 1px solid black;
+                    border-collapse: collapse;
+                }
+
+                td {
+                    width: 12%;
+                }
+
+                @@media print {
+                    table, th, td, tr {
+                        border: 1px solid black;
+                        border-collapse: collapse;
+                    }
+
+                    td {
+                        width: 12%;
+                    }
+
+                    body {
+                        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+                        font-size: 18px;
+                        line-height: 1.428571429;
+                        color: #333;
+                        background-color: #fff;
+                    }
+
+                    b, strong {
+                        font-weight: 700 !important;
+                    }
+
+                    #upperhead {
+                        background-color: black !important;
+                        color: white !important;
+                    }
+
+                    #lowerhead {
+                        background-color: black !important;
+                        color: white !important;
+                    }
+                    #printButton{
+                        display:none!important;
+                    }
+                    input[type=checkbox]{
+                        margin-right:5px;
+                    }
+                }
+            </style>
+            <div class="row">
+                <div class=" filterable">
+                    <h2 class="mainheading"><b>Employee Notification of my intension to use earned safe or sick leave </b></h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <td colspan="12" id="upperhead" style="background-color:black; color:white;"> For Employee Use</td>
+                            </tr>
+                        </thead>
+                        @if (Model != null)
+                        {
+                            <tbody>
+
+                                <tr>
+                                    <td>Data Request Made:</td>
+                                    <td>@Model.CreatedDate.ToString("d")</td>
+                                    <td>Location:</td>
+                                    <td>@Model.LocationName</td>
+                                </tr>
+                                <tr>
+                                    <td>Employee Name:</td>
+                                    <td>@Model.GuardName</td>
+                                    <td>	Employee ID:</td>
+                                    <td>@Model.GuardCode</td>
+                                </tr>
+                                <tr>
+                                    <td>Department/Group:</td>
+                                    <td></td>
+                                    <td>Manager/Supervisor:	</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="12"> I am notifying you of my intension to use earned safe or sick leave on the following date(s) and time(s):</td>
+                                </tr>
+                          
+
+                                <tr>
+                                    <td>Date:</td>
+                                    <td>@Model.FromDate.ToString("d") to @Model.ToDate.ToString("d")</td>
+                                    <td><input type="checkbox" name="checkbox2" disabled checked>Shift:  @Model.ShiftType</td>
+                                    @*<td><input type="checkbox" name="checkbox2">From__:__ am/pm.   To__:__am/pm.</td>*@
+                                <td><input type="checkbox" name="checkbox2" checked disabled>Shift Time: @(new DateTime().Add(Model.ShiftStartTime).ToString("hh:mm tt"))  To  @(new DateTime().Add(Model.ShiftEndTime).ToString("hh:mm tt"))</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td colspan="2">
+                                        Signature Of Employee:
+                                        @if (Model.GuardSignature != null)
+                                        {
+                                            <img src="~/Uploads/GuardPhoto/@Model.GuardSignature" style="width: 100%; max-width: 200px;background-color: rgb(74 74 74) !important; filter: contrast(1.5) brightness(1.2);" />
+                                        }
+                                    </td>
+                                    <td colspan="2">
+                                        Date: @Model.CreatedDate.ToString("d")
+                                    </td>
+                                <tr>
+                                <tr>
+                                    <td colspan="12">
+                                        <b>Important Information:</b><p>
+                                            <b>AUTHORIZED USES:</b> Under New York City's Eamed Safe and Sick Time Act (Paid Safe and Sick Leave Law), you are permitted to use eamed safe and sick leave for absence from work due to <b>(1)</b> need for preventive medical care; <b>(2)</b> mental or physical illness, injury, or health condition; <b>(3)</b> need for medical diagnosis, care, or treatment of a mental or physical llness, injury, or health condition for yourself or for a family member; <b>(4)</b> need for assistance when you or a family member may be the victim of any act or threat of domestic violence or unwanted sexual contact, stalking, or human trafficking. Your employer may discipline you, including dismissal from employment, if you use eamed safe and sick leave for a purpose other than those authorized by the Paid Safe and Sick Leave Law.<br>
+                                            <b>ADVANCE NOTICE:</b> If your need for safe or sick leave is foreseeable, your employer can require up to seven <b>(7)</b> days reasonable advance notice, in writing, of your intention to use safe or sick leave. Your employer's requirement for advance notice must be provided in written safe and sick leave policies.<br>
+                                            ⚫<b> MINIMUM INCREMENT:</b> The Paid Safe and Sick Leave Law allows your employer to set a reasonable minimum increment for the use of safe and sick leave, but this minimum cannot be more than four <b>(4)</b> hours per day unless otherwise permitted by state or federal law. Your employer's minimum increment must be provided in written safe and sick leave policies.<br>
+                                            <b>.DOCUMENTATION:</b> After you use more than three <b>(3)</b> consecutive workdays of safe or sick leave, your employer may require documentation signed by <b>(1)</b> a licensed health care provider for use of sick leave; or <b> (2)</b> reasonable documentation from social service provider, attorney, court, law enforcement, clergy member, or notarized letter by you indicating the need for safe leave. Your employer cannot ask you for the reason why you are using safe or sick leave, except as required by other state or federal laws. Your employer's requirements and procedures for submitting documentation must be provided in written safe and sick leave policies.<br>
+                                            <b>FINDING A REPLACEMENT:</b> The Paid Safe and Sick Leave Law prohibits your employer from requiring you to search for or find a replacement employee for the hours you are scheduled to work and plan to use safe or sick leave.<br>
+                                            <b>RETALIATION PROHIBITED:</b> The Paid Safe and Sick Leave Law prohibits your employer from taking negative actions against you for requesting safe or sick leave, using safe or sick leave, or attempting to exercise any other rights protected by the Paid Safe and Sick Leave Law. If you believe your employer has taken unlawful retaliatory action against you, you may file a complaint with the New York City Department of Consumer Affairs online at nyc.gov/dca or by calling 311.
+                                        </p>
+                                    </td>
+                                </tr>
+
+
+
+                            </tbody>
+                            }
+
+
+                        </table>
+
+                    <table class="Table" style="margin: 35px 0px 0px 0px">
+                        <thead>
+                            <tr>
+                                <td colspan="12" id="lowerhead" style="background-color:black; color:white;"> For Employee Use Only</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <tr>
+                                <td>Minimum Increment:</td>
+
+                                <td><input type="checkbox" name="checkbox2">Required:</td>
+                                <td><input type="checkbox" name="checkbox2">Not Applicable:</td>
+                                <td>Date Returned to Work:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Documentation:</td>
+
+                                <td><input type="checkbox" name="checkbox2">Required:</td>
+                                <td><input type="checkbox" name="checkbox2">Not Applicable:</td>
+                                <td>	Date Documentation provided:</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td colspan="1">Pay Authorized by:</td>
+                                <td colspan="2"></td>
+                                <td colspan="1">Date paid:	</td>
+                                <td colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="12">
+                                    <b>Provide a copy of this Completed Form to the employee Named above.</b>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        function printDiv() {
+            window.print();
+        }
+
+        $(document).ready(function () {
+            printDiv();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

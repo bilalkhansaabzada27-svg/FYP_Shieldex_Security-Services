@@ -1,0 +1,210 @@
+﻿@using SSS.Common
+@model IEnumerable < SSS.Repo.Model.SP_GetQuotations>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<style>
+    .count-badge {
+        background-color: white;
+        color: red;
+        border-radius: 50%;
+        padding: 2px 7px;
+        font-size: 15px;
+        margin-left: 6px;
+        display: inline-block;
+    }
+
+    .delete-btn {
+        padding: 8px 14px;
+        font-size: 14px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        float: right;
+        margin-bottom: 10px;
+    }
+    .box.border .box-body, .box.solid .box-body {
+        padding: 10px 10px 54px 10px !important;
+    }     
+    
+    .delete-btn.disabled-btn {
+            background-color: #ccc;
+            cursor: not-allowed;
+            float: right;
+            margin-bottom: 10px;
+        }
+</style>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Quotation</a>
+            </li>
+            <li>Quotation List</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Quotation List</h3>
+        </div>
+        <div class="description">Quotation List</div>
+    </div>
+</div>
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Quotation</h4>
+            <div class="tools hidden-xs">
+                @*<a href="/ManageQuotation/Create" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"></i>
+                </a>*@
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+
+            <button type="button" onclick="deleteSelected()" class="delete-btn inquiry-delete-btn" style="position:relative">
+                Delete <span id="selectedCount" class="count-badge inquiry-count">0</span>
+            </button>
+
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        @*<th>Action</th>*@
+                        @*<th>ID</th>*@
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Service </th>
+                        <th>Facility Type</th>
+                        <th>Weekly Schedule</th>
+                        <th>Service Duration</th>
+                        <th>Property Address</th>
+                        <th><input type="checkbox" id="selectAll" /></th> <!-- Select All checkbox -->
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <!--<td>
+                    <a href="/ManageQuotation/Create/@item.QuoteId" class="btn btn-success"><i class="fa fa-edit"></i></a>-->
+                            @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            <!--</td>-->
+
+                            <td>@item.Name</td>
+                            <td>@item.Email</td>
+                            <td>@item.Phone</td>
+                            <td>@item.CompanyName</td>
+                            <td>@item.ServiceCategoryTitle</td>
+                            <td>@item.FacilityType</td>
+                            <td>@item.WeeklySchedule</td>
+                            <td>@item.ServiceDuration</td>
+                            <td>@item.PropertyAddress</td>
+                            <td><input type="checkbox" name="Checkboxs" id="Checkboxs" class="inquiry-checkbox" value="@item.QuoteId" /></td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <button type="button" onclick="deleteSelected()" class="delete-btn inquiry-delete-btn" style="position:relative">
+                Delete <span id="selectedCount" class="count-badge inquiry-count">0</span>
+            </button>
+
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const selectAll = document.getElementById('selectAll');
+        const checkboxes = document.querySelectorAll('.inquiry-checkbox');
+        const deleteBtns = document.querySelectorAll('.inquiry-delete-btn');
+        const countBadges = document.querySelectorAll('.inquiry-count');
+
+        // Update count and button state
+        function updateCount() {
+            const checkedCount = document.querySelectorAll('.inquiry-checkbox:checked').length;
+
+            countBadges.forEach(badge => badge.textContent = checkedCount);
+
+            deleteBtns.forEach(btn => {
+                if (checkedCount === 0) {
+                    btn.disabled = true;
+                    btn.classList.add("disabled-btn");
+                } else {
+                    btn.disabled = false;
+                    btn.classList.remove("disabled-btn");
+                }
+            });
+
+            // Handle selectAll state
+            selectAll.checked = (checkedCount === checkboxes.length);
+        }
+
+        // Select All functionality
+        selectAll.addEventListener('change', function () {
+            checkboxes.forEach(cb => cb.checked = selectAll.checked);
+            updateCount();
+        });
+
+        // Add change event to individual checkboxes
+        checkboxes.forEach(cb => cb.addEventListener('change', updateCount));
+
+        // Initialize
+        updateCount();
+    });
+
+    // Delete selected inquiries
+    function deleteSelected() {
+        const checkedBoxes = document.querySelectorAll('.inquiry-checkbox:checked');
+        const inquiryIds = Array.from(checkedBoxes).map(cb => cb.value);
+
+        if (inquiryIds.length === 0) {
+            alert("Please select at least one inquiry to delete.");
+            return;
+        }
+
+        if (!confirm("Are you sure you want to delete selected inquiries?")) return;
+
+        $.ajax({
+            url: '/ManageQuotation/DeleteQuotes',
+            type: 'POST',
+            traditional: true,
+            data: { id: inquiryIds },
+            success: function () {
+                location.reload();
+            }
+        });
+    }
+
+</script>

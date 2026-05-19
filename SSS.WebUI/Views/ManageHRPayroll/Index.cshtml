@@ -1,0 +1,55 @@
+﻿@using SSS.Common
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int Guardid = 0;
+    if (Session[SessionKeyItems.Guards_ID] != null)
+    {
+        Guardid = Convert.ToInt32(Session[SessionKeyItems.Guards_ID]);
+    }
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Documents</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                @if (Guardid > 0)
+                {
+                    <h3 class="content-title pull-left">View Documents</h3>
+                }
+                else
+                {
+                    <h3 class="content-title pull-left">Manage Documents</h3>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+<div id="box">
+
+</div>
+<script>
+    $.get('@Url.Action("BindDocuments", "ManageHRPayroll")', function (data) {
+        $("#box").html(data);
+    });
+</script>
+

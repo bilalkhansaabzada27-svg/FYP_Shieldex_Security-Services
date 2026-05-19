@@ -1,0 +1,131 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.StockReportDTO
+@{
+    ViewBag.Title = "StockReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Stock Report</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Stock Report</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Stock Report</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("LoadStockReport", "ManageReports", FormMethod.Post, new { @name = "LoadStockReport", @id = "LoadStockReport", @class = "form-horizontal" }))
+            {
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">From Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.FromDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.FromDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">To Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ToDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ToDate, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">From Location <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.FromLocation, (IEnumerable<SelectListItem>)ViewBag.Branches, "Select", new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">To Location<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ToLocation, (IEnumerable<SelectListItem>)ViewBag.Branches, "Select", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Vendor <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.VendorID, (IEnumerable<SelectListItem>)ViewBag.Vendors, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                    </div>
+                    <label class="col-sm-2 control-label">Item <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ItemID, (IEnumerable<SelectListItem>)ViewBag.Items, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Stock Type<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.StockTypeID, (IEnumerable<SelectListItem>)ViewBag.StockTypes, "Select", new { @class = "form-control" })
+                    </div>
+                    <label class="col-sm-2 control-label">Stock Assign<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @*<input type="checkbox" value="@Model.IsAssign" name="IsAssign" id="IsAssign" />*@
+                        @Html.CheckBoxFor(m => m.IsAssign, new { @checked = Model.IsAssign })
+                        @*@Html.CheckBoxFor(a => a.IsAssign.Value, new { @class = "form-control", @type = "text" })*@
+                    </div>
+                </div>
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Load</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                    </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<div id="loadStockReport">
+
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/StockReport.js"></script>

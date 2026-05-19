@@ -1,0 +1,58 @@
+﻿body {
+
+  margin:0px;
+  background-color:black;
+  
+}
+
+
+.boxSec{
+   padding:10px;
+    width:400px;
+    margin:auto;
+    margin-top:100px;
+    border:1px solid #e2e2e2;
+    border-radius:5px;
+    background-color:white;
+    transition:1s;
+}
+
+
+.input{
+    padding:14px;
+    font-family:sans-serif;
+    float:left;
+    width:300px;
+    border:1px solid #e2e2e2;
+    border-bottom-right-radius:5px;
+    border-top-right-radius:5px;
+    
+}
+
+ .stage {
+           
+          
+           transform:translateZ(15deg);
+            margin:auto;
+            -webkit-perspective: 1200px;
+            -moz-perspective: 1200px;
+            -ms-perspective: 1200px;
+            perspective: 1200px;
+
+        }
+.inputHeader{
+    text-align:center;
+    padding:15px;
+    width:50px;
+    float:left;
+    background-color:#e2e2e2;
+    border-bottom-left-radius:5px;
+    border-top-left-radius:5px;
+}
+.inputSec{
+    margin:5px;
+    
+}
+
+
+

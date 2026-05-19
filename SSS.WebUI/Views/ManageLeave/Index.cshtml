@@ -1,0 +1,254 @@
+﻿@*change*@
+@using System.Configuration;
+@model SSS.Repo.Model.SP_funeral_leave
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="form-group" id="hidediv">
+    <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+<div id="divToPrint">
+
+
+    <style>
+        .main {
+            font-size: 15px;
+            padding: 50px;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+        h5 {
+            font-size: 18px;
+        }
+
+        .text {
+            border-bottom: 1px solid black !important;
+            border: none;
+            margin: 8px;
+            background-color: transparent;
+        }
+
+        .logo {
+            margin-top: 10px;
+        }
+
+            .logo img {
+                max-height: 120px;
+            }
+
+        .col-md-4 {
+            width: 20.333333%;
+        }
+
+        h1, h3 {
+            font-weight: bold;
+        }
+
+        p {
+            margin: -9px 87px 0px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        tr {
+            border-bottom: 1px solid black;
+            padding: 2px;
+        }
+
+        td {
+            height: 35px;
+        }
+
+        @@media print {
+            .heading {
+                line-height: 0px !important;
+            }
+
+            #hidediv {
+                display: none;
+            }
+
+            h1 {
+                margin-top: -12%;
+                margin-left: 20%;
+            }
+
+            h3 {
+                margin-top: -4%;
+                margin-left: 20%;
+            }
+
+            #employe {
+                margin-left: 50%;
+                margin-top: -5%;
+            }
+
+            #cell {
+                margin-left: 50%;
+                margin-top: -5%;
+            }
+
+            #post {
+                margin-left: 50%;
+                margin-top: -5%;
+            }
+
+            #date {
+                margin-left: 50%;
+                margin-top: -8%;
+            }
+
+            .aprove {
+                margin-top: 0%;
+                margin-left: 0%;
+                line-height: 2px !important;
+            }
+
+            #disaprove {
+                margin-top: -1%;
+            }
+        }
+    </style>
+
+    <div class="main">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="logo">
+                    <a href="/"><img src="@ConfigurationManager.AppSettings["LogoBlack"]" height="200" alt="logo" /></a>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <h1>@ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <h3>@ConfigurationManager.AppSettings["CompanyAddress"]</h3>
+
+            </div>
+        </div>
+        <hr>
+        <p style="text-align:center;">THIS FORM IS TO BE COMPLETED AND SUBMITTED TO BE APPROVED BY THE CONTRRACT/OPERATIONS MANGER OF SSS SECURITY INC (MAIN OFFICE).CALL THE MAIN OFFICE AFTER 24 HOURS  TO VERIFY IF THE  REQUEST  HAS BEEN  APPROVED/DISAPROVED. </p>
+        <div class="row">
+            <div class="col-md-5">
+                OFFICE NAME:<input class="text" disabled type="text" value="@Model.LocationName" name="" id="">
+            </div>
+            <div class="col-md-5" id="employe">
+                EMLPOYEE#:<input class="text" disabled value="@Model.GuardName" type="text" name="">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-5">
+                HOME PHONE:<input class="text" disabled type="text" value="@Model.Phone" name="" id="">
+            </div>
+            <div class="col-md-5" id="cell">
+                CELL#:<input class="text" disabled type="text" value="@Model.Phone" style="width:220px;" name="">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-5">
+                SITE NAME:<input class="text" disabled style="width: 205px;" value="@Model.LocationName" type="text" name="" id="">
+            </div>
+            <div class="col-md-5" id="post">
+                POST:<input class="text" type="text" disabled value="@Model.Client" style="width:227px;" name="">
+            </div>
+        </div>
+        LOCATION ADDRESS:<input class="text" disabled type="text" value="@Model.Address" name="" id="">
+        <i>CIRCLE ALL THAT APPLY</i>
+        <h5 class="heading" style="line-height:10px;">FUNERAL LEAVE</h5>
+        <i>MUST APPROVED PROOF</i>
+        <h4 class="heading">BISINESS/PERSONAL/MEDICALE LEAVE:</h4>
+        <i style="line-height:20px;">3 BUSINESS DAYS ADVANCE NOTICE REQUIRED HOLIDAYS AND WEEKENEDS ARE NOT CONSIDERED BUSINESS DAYS, STATE REASON FOR LEAVE ATTACH PROOF OR SEND PROOF TO SSS SECURITY MAIN OFFICE.</i>
+        <table style="margin-top:-3%;">
+            <tbody>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <label>
+            LAST NORMAL WORKING DAY:
+        </label>
+        @*@Htkml.TextBoxFor(a => a.LastNormalWorkingDay, new { @class = "text", @type = "text", @required = "required" })*@
+        <br />
+        LAST NORMAL WORKING DAY: <input class="text" disabled value="@Model.CreatedDate.AddDays(-1).ToString("dd/MM/yyyy")" type="text" name="" id="">
+        <br />
+        LEAVE DAY: <input class="text" type="text" disabled value="@Model.CreatedDate.ToString("dd/MM/yyyy")" name="" id="">
+        <br />
+        RETURNED DATE: <input class="text" type="text" disabled value="@Model.ToDate.ToString("dd/MM/yyyy")" name="" id="">
+        <br />
+        FIRST DATE REPORT ON DATE: <input class="text" disabled type="text" value="@Model.FromDate.ToString("dd/MM/yyyy")" name="" id="">
+
+        <div class="row">
+            <div class="col-md-6">
+                <input class="text" style="width: 230px;" disabled type="text" value="" name="" id=""><br />
+                SECURITY OFFICER SIGNATURE
+            </div>
+
+            <div class="col-md-6" id="date">
+                <input class="text" style="width: 230px;" disabled value="" type="text" name="" id="">
+                <p>DATE</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <input class="text" style="width: 230px;" disabled type="text" value="" name="" id=""><br />
+                OPERATION/CONTRACT MANAGER
+            </div>
+
+            <div class="col-md-6" id="date">
+                <input class="text" style="width: 230px;" disabled value="" type="text" name="" id="">
+                <p>DATE</p>
+
+            </div>
+        </div>
+
+        <br>
+        <h3 class="aprove">APPROVED</h3>
+
+        <h3 id="disaprove" style="margin-left:60%;margin-top:-5%;">DISAPPROVED</h3>
+
+    </div>
+</div>
+
+
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>

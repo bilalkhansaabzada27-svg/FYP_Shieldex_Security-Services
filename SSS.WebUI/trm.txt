@@ -1,0 +1,117 @@
+Software Owner: service@serviceprovider.pk
+
+ORG:    info@serviceprovider.pk
+Branch Location:
+Email:   loc@serviceprovider.pk
+Password: 123
+
+Guard Login
+Email:    sg@serviceprovider.pk
+Password: 123
+
+Field Supervisor Login
+Email:   fs@serviceprovider.pk
+Password: 123
+
+
+Dispatch Manager Login
+Email:   dm@serviceprovider.pk
+Password: 123
+
+Client Login
+
+
+Email:   client@serviceprovider.pk
+Password: 123
+
+
+
+
+  if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                {
+                  
+
+                  }
+
+---------------
+
+Enum for coutnry seting : SSS.Common.EnumCountry
+
+************* AJ ***********
+
+
+loc: loc@sss.com
+
+Guard: sg@sss.com  /  guard@sss.com
+
+field superwise fs@sss.com / fieldsupervisors@sss.com
+shift superves: sp@sss.com / shiftsupervisor@sss.com
+Dispatch manger: dm@sss.com  dispatch@sss.com
+
+client: client@sss.com
+
+Note: password is same as email id
+
+
+
+
+
+
+
+------
+
+Organization: webadmin@swiftexsecurity.com /	webadmin@swiftexsecurity.com
+Location: super@admin.com /	super@admin.com
+
+
+
+
+
+------------------------
+
+org: sp.pk@sp.pk / sp.pk@sp.pk
+loczTion: ks@sp.pk
+client: hb@sp.pk
+guard   sg01@sp.pk
+dispatcher: dispatcher@sp.pk
+
+
+
+****************  Ashan  ***********************************
+
+
+***************************  Ali  ***********************************
+
+
+
+
+***************************  usman  ***********************************
+
+
+Select * from UsersProfile where UsersProfileStatus_ID = 1
+
+Do Checkkout forcefully by job schedule
+
+
+jitney guards aaj present hn or un ka AutoCheckout flag false he or un ka checkin time not
+null he or un ka checkout time null he or abi jo time parameter mai geya he wo 15 minutes sey ziada ho
+geya he un ki jonsi shift he us shift ka timeto sey to un guards k checkout mai abi parameter wala time update ker
+do or checkin and checkout times ka difference nikal k hoursworked mai update ker do or master mai AutoCheckout flag b true ker do
+
+mark atten ki copy karo or us pe date picker and shift drop then load pe grid load kerwao with checkbox k kin guards ko next shift allow kerni he with checkINOut time as well
+on saving un guards ki pichli shift checkout ker do or flag b or new shift attendance laga do 
+
+
+check karey k aaj ki date mai us ki shift konsi thi or ager edit kerty hoay shift change he to pichli shift ka timeTo update ker dey purani shift k checkout mai or  or aik new entry ker dey 
+attendance ki new shift k sath or checkin k sath 
+
+Youtube Demo Link of SS: https://www.youtube.com/watch?v=UqqW5BETuoE&ab_channel=softwarequalityassurance-SQA
+Second Link: https://youtu.be/Yl0ZxuZ5UCk
+
+
+
+--------------------  Which Table is used in which Store Procedures -----------------------
+
+SELECT OBJECT_NAME(OBJECT_ID),definition 
+ FROM sys.all_sql_modules 
+WHERE definition LIKE '%ClientsContract%'

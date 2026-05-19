@@ -1,0 +1,107 @@
+﻿@model IEnumerable<SSS.Repo.Model.LeavePolicy>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+ <style>
+     #content .page-header {
+         background: none repeat scroll 0 0 #FFFFFF;
+         border-bottom-color: #cdd2d2;
+         color: #000000;
+         margin: 0px -15px 0px;
+         min-height: 45px;
+         overflow: hidden;
+         padding: 0 20px;
+         position: relative;
+     }
+ </style>
+
+
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<!-- EXPORT TABLES -->
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Leave Policy</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Leave Policy</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Leave Policy</h4>
+            <div class="tools hidden-xs">
+                <a href="/ManageLeavePolicy/Create">
+                    <i class="fa fa-user-plus"> Create New Leave Policy </i>
+                </a>
+                @*<a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"> Reload</i>
+                    </a>*@
+            </div>
+        </div>
+        <div class="box-body">
+            <div class="alert alert-block alert-info fade in">
+                <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                The Leave Policy page allows you to create and define leave policies for your companies. Set the Leave Policy Name, allocate Sick Leave (in hours), specify Funeral Leave, and determine if Annual Leave is offered.
+            </div>
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        @*<th>Action</th>*@
+                        <th>Action</th>
+                        <th>Leave Policy Name</th>
+                        <th>Sick Leave</th>
+                        <th>Funeral Leave</th>
+                        <th>Annual Leave</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <a href="/ManageLeavePolicy/Create?id=@item.LeavePolicyId" class="btn btn-success"><i class="fa fa-edit"></i></a>
+
+                                @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            </td>
+                            <td>@item.Name</td>
+                            @if (item.SickLeave > 0)
+                            {
+                                <td>@item.SickLeave hours</td>
+                            }
+                            else
+                            {
+                                <td>@item.SickLeave hour</td>
+                            }
+                            <td>@item.FuneralLeave</td>
+                            <td>@item.AnnualLeave</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <!-- /BOX -->
+    </div>
+</div>

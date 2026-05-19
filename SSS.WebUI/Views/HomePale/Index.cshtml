@@ -1,0 +1,621 @@
+﻿@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_LayoutFrontendGreen.cshtml";
+}
+@section metataqs{
+    @{
+        string pagetitle = @ConfigurationManager.AppSettings["CompnayName"];
+        string pageURL = Request.Url.ToString();
+        string pageKeyword = @ConfigurationManager.AppSettings["PageKeywords"];
+        string pagedescription = @ConfigurationManager.AppSettings["PageDescription"];
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+    <meta itemprop="audience" content="Marketers" />
+}
+
+@if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(SSS.Common.EnumCountry.Pakistan))
+{
+}
+else
+{
+    <script>
+
+            var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?62326';
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = url;
+            var options = {
+          "enabled":true,
+          "chatButtonSetting":{
+              "backgroundColor":"#4dc247",
+              "ctaText":"",
+              "borderRadius":"25",
+              "marginLeft":"0",
+              "marginBottom":"50",
+              "marginRight":"50",
+              "position":"right"
+          },
+          "brandSetting":{
+              "brandName":"@ConfigurationManager.AppSettings["CompnayName"]",
+              "brandSubTitle":"Team Spirit - Building the safest society client by client.",
+              "brandImg": "@ConfigurationManager.AppSettings["WhatsAppLogo"]",
+              "welcomeText":"Hi there!\nHow can I help you?",
+              "messageText":"Hello, I have a question about {{page_link}}",
+              "backgroundColor":"#0a5f54",
+              "ctaText":"Start Chat",
+              "borderRadius":"25",
+              "autoShow":false,
+              "phoneNumber":"@ConfigurationManager.AppSettings["WhatsappNumber"]"
+                }
+        };
+            s.onload = function() {
+                CreateWhatsappChatWidget(options);
+            };
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+    </script>
+}
+
+
+<style>
+</style>
+@{
+    Html.RenderAction("Index", "MainSlider");
+}
+@*<div class="homepage-slides owl-carousel owl-theme">
+        <div class="single-slider-item slide-bg-1">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <h1>The <span>best</span> cleaning company in the country</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="single-slider-item slide-bg-2">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10 offset-lg-1 text-center">
+                                <h1>Professional <span>Cleaning</span> Services Provider</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="single-slider-item slide-bg-3">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-10 offset-lg-1 text-center">
+                                <h1>Quality <span>Presentation</span> Customer Service are our true values</h1>
+                                <p>We provide best solutions for a Clean Environment. If you need any help in cleaning or maintenance.</p>
+                                <a href="contact-us.html" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>*@
+<div class="working-info">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp">
+                    <i class="fa-regular fa-clock"></i>
+                    <h3>Opening Hours</h3>
+                    <p>
+                        @ConfigurationManager.AppSettings["CompanyWorkingDays"] <br />
+                        <span>@ConfigurationManager.AppSettings["CompanyWorkingHours"]</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <i class="fa fa-phone"></i>
+                    <h3>Any Questions?</h3>
+                    <p>
+                        Call Us Now <br />
+                        <span>@ConfigurationManager.AppSettings["CompanyPhone"]</span>
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+                <div class="single-working-info wow animate__animated animate__fadeInUp" data-wow-delay="0.8s">
+                    <i class="fa fa-home"></i>
+                    <h3>Visit Us</h3>
+                    <p>
+                        Our Security is fully <br /><span> Licensed, bonded and insured in Pakitan</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="cleaning-content-block about-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Superior Security Guard</h2>
+                    <p>
+                        Superior Security Guards (Pvt.) Limited, SSG is a leading private security company operating in Pakistan since 1989. SSG is one of the pioneers in provision of security services to its valued clientele including embassies, diplomatic missions/consulates, banks/financial institutions, oil companies, industries, airlines, business houses, residences and others.<br />
+                        SSG head office is located at Karachi with four fully operational offices at Karachi, Lahore, Quetta and Islamabad. Our branch offices at Multan, Azad Kashmir and Faisalabad shall commence operations shortly.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="who-we-info">
+                    <div class="single-info">
+                        <i class="fa fa-users"></i>
+                        <h4>Our Mission</h4>
+                        <p>We believe in proactive protection and reliable service.</p>
+                    </div>
+                    <div class="single-info">
+                        <i class="fa fa-bath"></i>
+                        <h4>Our Services</h4>
+                        <p>We strive to create a safe and secure environment.</p>
+                    </div>
+                    <div class="single-info">
+                        <i class="fa fa-shield"></i>
+                        <h4>Why Choose Our Security?</h4>
+                        <p>The highest standards of professionalism.</p>
+                    </div>
+                    <div class="single-info">
+                        <i class="fa fa-cogs"></i>
+                        <h4>Our Team</h4>
+                        <p>A diverse and dynamic team united by a shared passion for innovation.</p>
+                    </div>
+                    <ul class="list-inline">
+                        <li><img src="~/Content/sss_img/check-green.png" alt="check" /> Well Groom</li>
+                        <li><img src="~/Content/sss_img/check-green.png" alt="check" /> Fully Licensed</li>
+                        <li><img src="~/Content/sss_img/check-green.png" alt="check" /> 24/7 Management</li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="promo-video" style="height: 95%; width: 113%; margin-left: -35px;">
+                    <div class="promo-video">
+                        <div class="promo-video-block promo-video-bg" style=" background-image: url(/Content/ssg_img/thumbnaithumbnails.jpg);">
+                            <a href="~/Content/video%201.mp4" type="video/mp4" class="promo-play-btn popup-vimeo">
+                                <i class="fa fa-play"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@{
+    Html.RenderAction("ServicesForHomePageSection_one", "Home");
+}
+
+
+@{
+    Html.RenderAction("Index", "Quotation");
+}
+
+
+
+<section class="why-choose-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Why Choose US? </h2>
+                    <p>
+                        Experience unparalleled dedication, proven reliability, and a steadfast commitment to surpassing expectations with every service at Superior Security Guards (Pvt.) Limited.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row ">
+            <div class="col-lg-6 col-xl-4">
+                <div class="choose-reasons">
+                    <i class="fa fa-star"></i>
+                    <h4>LICENSED & INSURED</h4>
+                    <p class="">
+                        Superior Security Guards (Pvt.) Limited operates with full bonding, insurance, and licensing in Pakistan. Our extensive experience and comprehensive coverage provide added peace of mind, reflecting our commitment to excellence in every facet of our services.
+                    </p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-users"></i>
+                    <h4>STATE-OF-ART TECHNOLOGY</h4>
+                    <p class="">At Superior Security Guards (Pvt.) Limited, our dedication to innovation ensures a safer environment for our clients. Utilizing proprietary in-house software and a mobile app, we meticulously monitor guard activities, ensuring top-notch service delivery.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4 hidden-md">
+                <div class="service-team">
+                    <img src="~/Images/main-image (1).jpg" alt="Service Man" />
+
+
+
+
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4">
+                <div class="choose-reasons">
+                    <i class="fa fa-wrench"></i>
+                    <h4>CERTIFIED AND WELL-TRAINED SECURITY GUARDS</h4>
+                    <p class="">Superior Security Guards (Pvt.) Limited is a trusted security provider in Pakistan. Our licensed and trained guards offer round-the-clock protection, access control, patrols, and customized services. With their experience and friendly demeanor, they ensure the safety of personnel and properties of any size.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-life-ring"></i>
+                    <h4>WE ARE ON TIME EACH TIME</h4>
+                    <p class="">Punctuality is our priority; we ensure our security guards are always on time. Our licensed security professionals are dedicated to delivering the highest quality security services to our valued customers.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+@*<section class="cleaning-content-block achivment-section" style="background-image: url('../../Content/sss_img/Our-ClientsNum.jpg'); ">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp">
+                    <div class="counter-box">
+                        <i class="fa fa-calendar"></i>
+                        <h3 class="counter">30</h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="counter-box">
+                        <i class="fa fa-user-plus"></i>
+                        <h3 class="counter">1599</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <div class="counter-box">
+                        <i class="fa fa-users"></i>
+                        <h3 class="counter">1299</h3>
+                        <p>Our Employees</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 wow animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+                    <div class="counter-box">
+                        <i class="fa fa-trophy"></i>
+                        <h3 class="counter">199</h3>
+                        <p>Awards</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+@{
+    Html.RenderAction("ServicesForHomePageSection_two", "Home");
+}
+
+@*<section class="cleaning-content-block our-team gray-bg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Meet Our Awesome Team</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="team-slides owl-carousel owl-theme">
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-1.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Kristiana</h3>
+                            <span>- Founder</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-2.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Williamson</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-3.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Miranda joy</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-4.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Lauren Cox</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-5.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Jessie Barnett</h3>
+                            <span>- Team Member</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-slide-item">
+                    <div class="team-box-item">
+                        <img src="~/SysTheme/fetheme/assets/img/team-6.jpg" alt="" />
+                        <div class="member-info">
+                            <h3>Team Member</h3>
+                            <span>- Lauren Cox</span>
+                        </div>
+                        <div class="social-media">
+                            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://twitter.com/?lang=en" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://bd.linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+@*<section class="cleaning-content-block price-table">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Flexible Pricing</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp">
+                    <div class="single-price-table">
+                        <h3>Basic Plan</h3>
+                        <div class="amount-text">
+                            <h2>$2000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.4s">
+                    <div class="single-price-table">
+                        <h3>Standard Plan</h3>
+                        <div class="amount-text">
+                            <h2>$5000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 wow animate__animated animate__fadeInUp" data-wow-delay="0.6s">
+                    <div class="single-price-table">
+                        <h3>Ultimate Plan</h3>
+                        <div class="amount-text">
+                            <h2>$9000</h2>
+                            <p>Per Day</p>
+                        </div>
+                        <ul class="offer-list">
+                            <li>Apartment Cleaning</li>
+                            <li>Office Cleaning</li>
+                            <li>House Cleaning</li>
+                            <li>Car Washing</li>
+                            <li>Green Cleaning</li>
+                            <li>Maintenance Service</li>
+                        </ul>
+                        <a href="#" class="select-plan">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+@{
+    Html.RenderAction("Index", "BrowseTestimonial");
+}
+
+@*<section class="cleaning-content-block testimonial">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Our Valueable Client Says</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras dapibus lacus quis massa tempor, <br class="hidden-xs" />
+                            nec accumsan dui porttitor. Curabitur eros sapien
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slides owl-carousel owl-theme">
+                <div class="testimonial-slide-item wow animate__animated animate__fadeInUp">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="profile-item">
+                                <img src="~/SysTheme/fetheme/assets/img/client-img.jpg" class="img-circle" alt="nick" />
+                                <span class="qout-icon"><img src="~/SysTheme/fetheme/assets/img/qoute.png" alt="qoute" /></span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3>John Doe</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-slide-item wow animate__animated animate__fadeInUp">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <div class="profile-item">
+                                <img src="~/SysTheme/fetheme/assets/img/client-img.jpg" class="img-circle" alt="nick" />
+                                <span class="qout-icon"><img src="~/SysTheme/fetheme/assets/img/qoute.png" alt="qoute" /></span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h3>John Doe</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+
+@*@{
+        Html.RenderAction("Shoplist", "Home");
+
+    }*@
+
+
+@*<section class="cleaning-content-block our-shop">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center">
+                        <h2>Our Shop</h2>
+                        <p>
+                            Discover a world of wonders at our shop! From unique trinkets to must-have treasures,<br /> we have something special waiting just for you.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="shop-slides owl-carousel owl-theme">
+                        <div class="single-item">
+                            <div class="shop-item-block">
+                                <div class="shop-single-item shop-item-bg-1" style="background-image: url(../../Content/sss_img/shop_img1.png);">
+                                    <div class="shop-hover">
+                                        <a title="Quick View" class="shop-btn" href="#"><i class="fa fa-eye"></i></a>
+                                        <a title="View Details" class="shop-btn" href="#"><i class="fa fa-paper-plane"></i></a>
+                                        <a title="Add to Wishlist" class="shop-btn" href="#"><i class="fa fa-heart"></i></a>
+                                    </div>
+                                </div>
+                                <h3> 4G/Wifi Battery Camera</h3>
+                                <span> $4,347.00</span>
+                                <a class="cart-btn" href="#"><i class="fa fa-shopping-cart"></i> Add to Cart</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>*@
+@if (@ConfigurationManager.AppSettings["HomeClientSection"] =="True")
+{
+    {
+        Html.RenderAction("Index", "BrowseClients");
+    }
+}
+
+
+
+@{
+    Html.RenderAction("Subscribers", "Home");
+
+}
+
+
+@*<section class="cleaning-content-block subscription" style=" background: url(../../SysTheme/fetheme/assets/img/Subscribe-now.jpg) !important;" >
+        <div class="container">
+            <div class="row wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                <div class="col-lg-6 offset-lg-3 text-center">
+                    <p>Get latest news in your inbox</p>
+                    <h2>Subscribe now</h2>
+                    <div class="subscribe-form">
+                        @using (Html.BeginForm("Create", "ManageSubscribers", FormMethod.Post))
+                        {
+                            @Html.TextBox("EmailAddress", null, new { @id = "contact_EmailAddress", @class = "form-control", placeholder = "EmailAddress*", required = "required" })
+                            <button type="submit">Subscribe Now</button>
+                        }
+                    </div>
+                    <span><i class="fa fa-lock"></i> We never share your email with others</span>
+                </div>
+            </div>
+        </div>
+    </section>*@
+@{
+    Html.RenderAction("BlogsForHomeSection", "Blogs");
+
+}
+
+

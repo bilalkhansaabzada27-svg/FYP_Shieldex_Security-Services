@@ -1,0 +1,89 @@
+﻿@model IEnumerable<SSS.Repo.Model.ClientsLocation>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Clients Location</a>
+            </li>
+            <li>Clients Location</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Clients Location</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Client Location</h4>
+            <div class="tools hidden-xs">
+                <a href="/ManageBlog/Create" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create Location </i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                       
+                        <th>Name</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                       
+                        <th>Distance In Meters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                @*<a href="/ManageBlog/Create/@item.Id" class="btn btn-success"><i class="fa fa-edit"></i></a>*@
+                                @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            </td>
+                            
+                            <td>@item.Name</td>
+                            <td>@item.Latitude</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.DistanceInMeters</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->

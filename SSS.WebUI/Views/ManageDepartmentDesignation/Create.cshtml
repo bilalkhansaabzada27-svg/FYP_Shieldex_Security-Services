@@ -1,0 +1,110 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.DepartmentDesignation
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Department Designation</a>
+            </li>
+            <li>Blog</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Department Designation</h3>
+        </div>
+
+    </div>
+</div>
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add Department Designation</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+    <div class="box-body big">
+
+        @using (Html.BeginForm("Create", "ManageDepartmentDesignation", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.Id)
+            @Html.HiddenFor(a=>a.CreatedByUserId)
+
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Departments</label>
+                    @Html.DropDownListFor(a => a.DepartmentId, (IEnumerable<SelectListItem>)ViewBag.departmenttype, "--Select Department--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                    @Html.ValidationMessageFor(a => a.DepartmentId, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Name</label>
+                    @Html.TextBoxFor(a => a.Description, new { @class = "form-control", @type = "text", @required = "required" , placeholder="Name of Designation"})
+                </div>
+            </div>
+
+            <div class="form-group pull-right">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="/ManageBlog/Index" class="btn btn-danger">Cancel</a>
+            </div>
+            <div class="form-group">
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+</style>

@@ -1,0 +1,174 @@
+﻿
+@using SSS.Common
+@model SSS.Repo.Model.WhatsAppMessages
+
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .mr-top-20px{
+        margin-top:20px
+    }
+</style>
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">WhatsApp Messages</a>
+            </li>
+            <li>WhatsApp Messages</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create WhatsApp Messages</h3>
+        </div>
+
+    </div>
+</div>
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add WhatsApp Messages</h4>
+        <div class="tools hidden-xs">
+            @*<a href="#box-config" data-toggle="modal" class="config">
+                    <i class="fa fa-cog"></i>
+                </a>*@
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            @*<a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+                <a href="javascript:;" class="remove">
+                    <i class="fa fa-times"></i>
+                </a>*@
+        </div>
+    </div>
+    <div class="box-body big">
+
+        @using (Html.BeginForm("Create", "ManageWhatsAppMessages", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.WhatsAppMessagesId)
+            @*@Html.HiddenFor(a => a.PolicyID)*@
+
+
+
+
+
+
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label class="control-label">Select Guard Type</label>
+                    @Html.DropDownListFor(a => a.guardTypeId, (IEnumerable<SelectListItem>)ViewBag.GuardTypes, "--Select Guard Type--", new { @class = "form-control", id = "roleTypeDropdown", required = "required" })
+                </div>
+                <div class="col-sm-6">
+                    <label class="control-label">Select Specific Role</label>
+                    @Html.DropDownListFor(a =>a.GuardId, new SelectList(Enumerable.Empty<SelectListItem>(), "Value", "Text"), "--Select Specific Role--", new { @class = "form-control", id = "specificRoleDropdown" })
+                </div>
+                @*<div class="col-sm-6">
+                    <label class="control-label">Subject</label>
+                    @Html.TextBoxFor(a => a.Name, new { @class = "form-control", @type = "text", @placeholder = "Name", @maxlength = "255" })
+                    @Html.ValidationMessageFor(a => a.Name, "", new { @class = "text text-danger" })
+                </div>*@
+                <div class="col-lg-3 mr-top-20px">
+                    <input type="checkbox" name="sendToAll" id="sendToAll"/>
+                    <label class="control-label" for="sendToAll">Send To all</label>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-lg-12">
+                    <label class="control-label">Message<sup class="text-danger">*</sup></label>
+                    @Html.TextAreaFor(a => a.Message, new
+                        {
+                            @class = "form-control",
+                            @type = "text",
+                            @required = "required"
+                        })
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group pull-right">
+                <button type="submit" id="hity" class="btn btn-info pull-right">Send</button>
+
+            </div>
+            <div class="form-group">
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+</style>
+
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('#roleTypeDropdown').change(function() {
+            var selectedRoleTypeId = $(this).val();
+            $.ajax({
+                url: '@Url.Action("GetSpecificRoles", "ManageWhatsAppMessages")', // URL to the controller action
+                type: 'POST',
+                data: { roleTypeId: selectedRoleTypeId },
+                success: function(response) {
+                    var $specificRoleDropdown = $('#specificRoleDropdown');
+                    $specificRoleDropdown.empty(); // Clear existing options
+                    $specificRoleDropdown.append('<option value="">--Select Specific Role--</option>'); // Default option
+                    $.each(response, function(index, item) {
+                        $specificRoleDropdown.append($('<option></option>').val(item.value).text(item.text));
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.error('AJAX error:', status, error);
+                }
+            });
+        });
+    });
+</script>

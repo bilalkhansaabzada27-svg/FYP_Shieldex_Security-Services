@@ -1,0 +1,52 @@
+﻿@using SSS.WebUI.Security
+@using SSS.Common
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int GuardId = CookieHandler.Guards_ID;
+}
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+@*<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">*@
+@*<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Scheduling</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Patrol</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+
+
+<div id="box">
+
+</div>
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Patrol.js"></script>
+<script>
+    $.get('@Url.Action("Bind", "ManagePatrol")', function (data) {
+        $("#box").html(data);
+        $('.selectpicker').selectpicker('refresh');
+    });
+</script>
+

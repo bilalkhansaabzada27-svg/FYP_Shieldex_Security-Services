@@ -1,0 +1,242 @@
+﻿@model SSS.Repo.Model.SP_funeral_leave
+@using System.Configuration;
+@{
+    ViewBag.Title = "statementsheet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $("#printButton").click(function () {
+            var divContent = $("#divToPrint").html();
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+            printWindow.document.write(divContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+    });
+</script>
+
+
+<div class="form-group">
+    <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+<div id="divToPrint">
+    <style>
+        @@media print {
+            .main {
+                height: 20%;
+            }
+
+            #text-1 {
+                width: 8.5%;
+            }
+
+            .text {
+                width: 10%;
+            }
+
+            #text2 {
+                width: 8%;
+            }
+
+            .span {
+                margin-top: -6.5% !important;
+                margin-right: -1% !important;
+            }
+
+            .para {
+                font-size: 10px;
+                margin-top: -1%;
+                margin-left: 5%;
+            }
+        }
+
+        .span {
+            float: right;
+            margin-right: 60px;
+            margin-top: -5%;
+        }
+
+        .para {
+            margin-left: 470px;
+            font-size: 10px;
+        }
+
+        .main {
+            color: black !important;
+            width: 94%;
+            padding: 30px;
+        }
+
+        h2 {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        h5 {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+        .text {
+            border-bottom: 1px solid black !important;
+            border: none;
+            margin: 8px;
+            background-color: transparent;
+        }
+
+        .office-section {
+            border: 1px solid black;
+            padding: 4px;
+        }
+
+        span {
+            font-weight: bold;
+        }
+
+        .table-section-1 {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid black;
+        }
+
+        tr {
+            border-bottom: 1px solid black;
+            padding: 2px;
+        }
+
+        td {
+            height: 35px;
+        }
+
+        .table-section-2 {
+            width: 100%;
+            border-collapse: collapse;
+        }
+    </style>
+    <div class="main">
+        <div class="header">
+            <h2>@ConfigurationManager.AppSettings["CompnayName"]</h2>
+            <h2>@ConfigurationManager.AppSettings["CompanyAddress"]</h2>
+        </div>
+
+        <hr>
+        <h3 style="text-align:center; font-weight:bold;">Statement Sheet</h3>
+        <div class="row">
+            <div class="col-md-12">
+                <i>Specify document use: </i>
+                <span>Internal [ ] For Incident Report [ ]</span>
+                &nbsp; &nbsp;
+                <i>File under:</i>
+                <input class="text" type="text" name="" id="text-1">
+                <p class="para">(For Office Use Only)</p>
+                <span class="span">Staff [ ] &nbsp; Client[ ] </span>
+            </div>
+
+
+
+            <div class="col-md-12">
+                <span>Name (Print):</span>
+                <input class="text" style="width:220px !important" disabled value="@Model.GuardName" type="text" name="" id="text2">
+                <span> Site:</span>
+                <input class="text" disabled value="@Model.Client" type="text" name="" id="">
+                <span>Date:</span>
+                <input class="text" type="text" name="" id="">
+
+                <span>Time:</span>
+                <input class="text" type="text" name="" id="">
+            </div>
+        </div>
+        <br />
+
+        <table class="table-section-1">
+
+            <tbody>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                </tr>
+
+
+            </tbody>
+        </table>
+
+
+
+        <span style="font-weight:600; font-size:18px;">Signature:</span>
+        <input class="text" type="text" name="" id="">
+        <br />
+        <div class="office-section" style="font-size:20px;">
+            <h5 style="font-size:20px;">For Office Use Only:</h5>
+            <label>Report Reviewed by:</label>
+            <input class="text" type="text" name="" id="">
+            <label>Title:</label>
+            <input style="width:190px;" class="text" type="text" name="" id="">
+            <label>Date:</label>
+            <input style="width:80px;" class="text" type="text" name="" id="">
+            <br>
+
+
+            <table class="table-section-2">
+
+                <tbody>
+                    <tr>
+                        <td colspan="3">Action Taken:</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+@*<div class="form-group">
+        <button type="submit" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+    </div>*@
+
+
+
+
+

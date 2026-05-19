@@ -1,0 +1,279 @@
+﻿@model IEnumerable<SSS.Repo.Model.Web_Inquiry>
+@{
+    ViewBag.Title = "WebInquiry";
+    Layout = null;
+}
+<style>
+    .eye-button {
+        float: right;
+        cursor: pointer;
+        text-decoration: none;
+        color: white;
+        margin-top: 4px;
+    }
+
+    .count-badge {
+        background-color: #ff5722;
+        color: #fff;
+        border-radius: 50%;
+        padding: 3px 8px;
+        font-size: 13px;
+        margin-left: 6px;
+        display: inline-block;
+    }
+
+    .delete-btn {
+        padding: 8px 14px;
+        font-size: 14px;
+        background-color: #f44336;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        float: right;
+        margin-bottom: 10px;
+    }
+
+        .delete-btn.disabled-btn {
+            background-color: #ccc;
+            cursor: not-allowed;
+            float:right;
+            margin-bottom:10px;
+        }
+</style>
+
+
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="box border purple" style="margin-bottom: 0px !important">
+            <div class="box-title">
+                <a href="/ManageWeb_Inquiry/Index">  <h4><i class="fa fa-envelope"></i>Inquiries</h4></a>
+                @*<a class="button_viewall" href="/ManageWeb_Inquiry/Index">View  All</a>*@
+                <a class="eye-button" href="/ManageWeb_Inquiry/Index"><i class="fa fa-eye"></i></a>
+
+            </div>
+        </div>
+        <div class="panel-body">
+            <table class="table table-striped table-bordered table-hover">
+                <button type="button" onclick="deleteSelected()" class="delete-btn inquiry-delete-btn" style="position:relative">
+                    Delete <span id="selectedCount" class="count-badge inquiry-count">0</span>
+                </button>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th class="hidden-xs">Email</th>
+                        <th>Phone #</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FirstName</td>
+                            <td class="hidden-xs">@item.Email</td>
+                            <td>@item.Phone</td>
+                            <td><input type="checkbox" name="Checkboxs" id="Checkboxs" class="inquiry-checkbox" value="@item.InquiryID" /></td>
+                        </tr>
+                        <tr>
+
+                            <td colspan="3" style="max-width: 400px; word-wrap: break-word; white-space: normal;">
+                                @Html.Raw(item.Description)
+                            </td>
+                        </tr>
+                    }
+
+
+                </tbody>
+
+            </table>
+            <button type="button" onclick="deleteSelected()" class="delete-btn inquiry-delete-btn" style="position:relative">
+                Delete <span id="selectedCount" class="count-badge inquiry-count">0</span>
+            </button>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const checkboxes = document.querySelectorAll('.inquiry-checkbox');
+        const deleteBtns = document.querySelectorAll('.inquiry-delete-btn');
+        const countBadges = document.querySelectorAll('.inquiry-count');
+
+        function updateCount() {
+            const checkedCount = document.querySelectorAll('.inquiry-checkbox:checked').length;
+
+            // Update all count badges and buttons
+            countBadges.forEach(badge => badge.textContent = checkedCount);
+            deleteBtns.forEach(btn => {
+                if (checkedCount === 0) {
+                    btn.disabled = true;
+                    btn.classList.add("disabled-btn");
+                } else {
+                    btn.disabled = false;
+                    btn.classList.remove("disabled-btn");
+                }
+            });
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateCount);
+        });
+
+        updateCount(); // Initialize
+    });
+
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    const checkboxes = document.querySelectorAll('.inquiry-checkbox');
+    //    const countBadge = document.getElementById('inquiryCount'); // changed
+    //    const deleteBtn = document.getElementById('inquiryDeleteBtn'); // changed
+
+    //    // Function to update the count
+    //    function updateCount() {
+    //        const checkedCount = document.querySelectorAll('.inquiry-checkbox:checked').length;
+    //        countBadge.textContent = checkedCount;
+
+    //        // Disable/Enable button based on count
+    //        if (checkedCount === 0) {
+    //            deleteBtn.disabled = true;
+    //            deleteBtn.classList.add("disabled-btn");
+    //        } else {
+    //            deleteBtn.disabled = false;
+    //            deleteBtn.classList.remove("disabled-btn");
+    //        }
+    //    }
+
+    //    // Add event listener to each checkbox
+    //    checkboxes.forEach(function (checkbox) {
+    //        checkbox.addEventListener('change', updateCount);
+    //    });
+
+    //    // Initialize count on page load
+    //    updateCount();
+    //});
+
+    function deleteSelected() {
+        let checkedBoxes = document.querySelectorAll('.inquiry-checkbox:checked');
+        let inquiryIds = [];
+
+        checkedBoxes.forEach(function (checkbox) {
+            inquiryIds.push(checkbox.value);
+        });
+
+        if (inquiryIds.length === 0) {
+            alert("Please select at least one inquiry to delete.");
+            return;
+        }
+
+        if (!confirm("Are you sure you want to delete selected inquiries?")) {
+            return;
+        }
+
+        // Send IDs to controller using AJAX
+        $.ajax({
+            url: '/ManageDashboard/DeleteInquiry',
+            type: 'POST',
+            traditional: true,
+            data: { id: inquiryIds },
+            success: function () {
+                location.reload();
+            }
+        });
+    }
+</script>
+@*<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const checkboxes = document.querySelectorAll('.inquiry-checkbox');
+        const countBadge = document.getElementById('selectedCount');
+        const deleteBtn = document.getElementById('deleteBtn');
+
+        // Function to update the count
+        function updateCount() {
+            const checkedCount = document.querySelectorAll('.inquiry-checkbox:checked').length;
+            countBadge.textContent = checkedCount;
+
+            // Optional: Disable button if no items selected
+            if (checkedCount === 0) {
+                deleteBtn.disabled = true;
+                deleteBtn.classList.add("disabled-btn");
+            } else {
+                deleteBtn.disabled = false;
+                deleteBtn.classList.remove("disabled-btn");
+            }
+        }
+
+        // Add event listener to each checkbox
+        checkboxes.forEach(function (checkbox) {
+            checkbox.addEventListener('change', updateCount);
+        });
+
+        // Initialize count on page load
+        updateCount();
+    });
+
+    function deleteSelected() {
+        let checkedBoxes = document.querySelectorAll('.inquiry-checkbox:checked');
+        let inquiryIds = [];
+
+        checkedBoxes.forEach(function (checkbox) {
+            inquiryIds.push(checkbox.value);
+        });
+
+        if (inquiryIds.length === 0) {
+            alert("Please select at least one inquiry to delete.");
+            return;
+        }
+
+        if (!confirm("Are you sure you want to delete selected inquiries?")) {
+            return;
+        }
+
+        // Send IDs to controller using AJAX
+        $.ajax({
+            url: '/ManageDashboard/DeleteInquiry',
+            type: 'POST',
+            traditional: true,
+            data: { id: inquiryIds },
+            success: function () {
+                location.reload();
+            }
+        });
+    }
+</script>*@
+
+
+@*<script>
+        function deleteSelected() {
+            let checkedBoxes = document.querySelectorAll('.inquiry-checkbox:checked');
+            let inquiryIds = [];
+
+            checkedBoxes.forEach(function (checkbox) {
+                inquiryIds.push(checkbox.value);
+            });
+
+            if (inquiryIds.length === 0) {
+                alert("Please select at least one inquiry to delete.");
+                return;
+            }
+
+            if (!confirm("Are you sure you want to delete selected inquiries?")) {
+                return;
+            }
+
+            // Send IDs to controller using AJAX
+            $.ajax({
+                url: '/ManageDashboard/DeleteInquiry',
+                type: 'POST',
+                traditional: true,
+                data: { id: inquiryIds },
+                success: function () {
+                    location.reload();
+                }
+            });
+        }
+
+    </script>*@

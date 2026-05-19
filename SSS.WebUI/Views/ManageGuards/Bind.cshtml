@@ -1,0 +1,172 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.GuardsList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Guards</h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Photo</th>
+                        <th>ID Number</th>
+                        <th>Name</th>
+                        @*<th>Phone</th>*@
+
+                        @*<th>Father Name</th>*@
+                        <th>Type</th>
+                        <th>Status</th>
+                        @*<th>Gender</th>
+                            <th>Pay</th>
+                            <th>EOBI</th>
+                            <th>Social Security</th>
+                            <th>CNIC</th>
+                            <th>Date Birth</th>
+                            <th>Joining Date</th>
+                            <th>Phone</th>
+                            <th>Post Office</th>
+                            <th>Police Station</th>
+                            <th>City</th>
+                            <th>District</th>
+                            <th>Current Address</th>
+                            <th>Permanent Address</th>
+                            <th>Religion</th>
+                            <th>Witness Name</th>
+                            <th>Witness CNIC</th>
+                            <th>Witness Contact</th>
+                            <th>Lumberdar Verification</th>
+                            <th>Police Verification</th>
+                            <th>Supervisor Verification</th>
+                            <th>Supervisor Name</th>
+                            <th>Exit Date</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td style="width:30px;">
+                                <button onclick="Crud(@item.GuardID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                <button title="Guard is no more with us." onclick="ExitGuard(@item.GuardID)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>
+                            </td>
+                            <td>
+                                @if (item.Photo != null)
+                                {
+                                    string image = item.Photo;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" style="width:70px;height:70px !important;"/>
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" style="width: 70px; height: 70px !important;" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" style="width: 70px; height: 70px !important;" />
+                                }
+
+                            </td>
+                            <td>@item.GuardCode</td>
+                            <td>@item.GuardName</td>
+                            @*<td>@item.Phone</td>*@
+                            @*<td>@item.FatherName</td>*@
+                            <td>@item.TypeTitle</td>
+                            <td>@item.StatusTitle</td>
+                            @*<td>@item.Gender</td>
+                                <td>@item.Pay</td>
+                                <td>@item.EubiRate</td>
+                                <td>@item.PessiRate</td>
+                                <td>@item.IdCardNumber</td>
+                                @if (item.DateOfBirth != null)
+                                {
+                                    <td>@item.DateOfBirth.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                                }
+                                else {
+                                    <td></td>
+                                }
+                                <td>@item.JoiningDate.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                                <td>@item.Phone</td>
+                                <td>@item.PostOffice</td>
+                                <td>@item.PoliceStation</td>
+                                <td>@item.Tehsil</td>
+                                <td>@item.District</td>
+                                <td>@item.CurrentAddress</td>
+                                <td>@item.PermanentAddress</td>
+                                <td>@item.Religion</td>
+                                <td>@item.NameOfWitness</td>
+                                <td>@item.WitnessCNIC</td>
+                                <td>@item.WitnessContactNo</td>
+                                <td>@item.LambardarVerification</td>
+                                <td>@item.PoliceStationVerification</td>
+                                <td>@item.SupervisorReport</td>
+                                <td>@item.SupervisorName</td>
+                                @if (item.ExitDate != null)
+                                {
+                                    <td>@item.ExitDate.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                                }
+                                else
+                                {
+                                    <td></td>
+                                }*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+
+    //
+    function ExitGuard(id) {
+        $("#dialog").dialog();
+        $("#SelectedGuardId").val(id);
+    }
+    function SaveExitGuard() {
+        debugger;
+        var date = $(".dateUnSch").val();
+        var id = $("#SelectedGuardId").val();
+        $.get("/ManageGuards/ExitGuards", { id: id, date: date }, function (data) {
+            $('div.ui-dialog').hide();
+            Bind();
+        });
+    }
+</script>

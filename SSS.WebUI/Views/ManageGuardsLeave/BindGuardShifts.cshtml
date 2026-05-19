@@ -1,0 +1,61 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.ShiftTypeDTO>
+@{
+    ViewBag.Title = "Guard Shifts";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Guards Shifts</h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="CrudGuardShift(0)">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Title</th>
+                        <th>Shift Start Time</th>
+                        <th>Shift End Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="CrudGuardShift(@item.ShiftType_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                            </td>
+                            <td>@item.Title</td>
+                            <td>@item.ShiftStartTime</td>
+                            <td>@item.ShiftEndTime</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true
+        });
+    });
+</script>

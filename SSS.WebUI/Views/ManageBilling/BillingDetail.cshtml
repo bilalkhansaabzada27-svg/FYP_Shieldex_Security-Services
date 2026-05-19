@@ -1,0 +1,223 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.BillingMasterDetailHeadID_Result>
+@{
+    ViewBag.Title = "BillingDetail";
+    Layout = null;
+}
+
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Billing Detail</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        @*<th>Billing Month</th>
+                        <th>Billing Year</th>*@
+                        <th>Client Name</th>
+                        @*<th>No Of Guards in Day</th>
+                        <th>No Of Guards in Night</th>
+
+                        <th>NoOfSupervisorMaleGuardsDay</th>
+                        <th>NoOfArmyMaleGuardsDay</th>
+                        <th>NoOfCivilMaleGuardsDay</th>
+                        <th>NoOfSupervisorFemaleGuardsDay</th>
+                        <th>NoOfArmyFemaleGuardsDay</th>
+                        <th>NoOfCivilFemaleGuardsDay</th>
+                        <th>NoOfSupervisorMaleGuardsNight</th>
+                        <th>NoOfArmyMaleGuardsNight</th>
+                        <th>NoOfCivilMaleGuardsNight</th>
+                        <th>NoOfSupervisorFemaleGuardsNight</th>
+                        <th>NoOfArmyFemaleGuardsNight</th>
+                        <th>NoOfCivilFemaleGuardsNight</th>
+
+
+                        <th>RateSupervisorMaleDay</th>
+
+                        <th>RateArmyMaleDay</th>
+                        <th>RateCivilMaleDay</th>
+                        <th>RateSupervisorFemaleDay</th>
+                        <th>RateArmyFemaleDay</th>
+                        <th>RateCivilFemaleDay</th>
+                        <th>RateSupervisorMaleNight</th>*@
+
+                        @*<th>RateArmyMaleNight</th>
+                        <th>RateCivilMaleNight</th>
+                        <th>RateSupervisorFemaleNight</th>
+
+                        <th>RateArmyFemaleNight</th>
+
+                        <th>RateCivilFemaleNight</th>
+                        <th>NoOfShiftsSupervisorMaleDay</th>
+
+                        <th>NoOfShiftsArmyMaleDay</th>
+                        <th>NoOfShiftsCivilMaleDay</th>
+                        <th>NoOfShiftsSupervisorFemaleDay</th>
+                        <th>NoOfShiftsArmyFemaleDay</th>
+                        <th>NoOfShiftsCivilFemaleDay</th>
+                        <th>NoOfShiftsSupervisorMaleNight</th>
+
+                        <th>NoOfShiftsArmyMaleNight</th>
+
+                        <th>NoOfShiftsCivilMaleNight</th>
+                        <th>NoOfShiftsSupervisorFemaleNight</th>
+
+
+                        <th>NoOfShiftsArmyFemaleNight</th>
+
+                        <th>NoOfShiftsCivilFemaleNight</th>*@
+
+
+                        @*<th>Total</th>
+                        <th>GST</th>
+                        <th>With Hold Tax</th>
+                        <th>Total GST</th>
+                        <th>Total WHT</th>
+                        <th>Total With Tax</th>*@
+                        <th>CreatedDate</th>
+                        <th>DueDate</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ 
+                        decimal totalGstAmount = 0;
+                        decimal totalWHTAmount = 0;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        
+                        decimal gstTotal = 0;
+                        decimal whtTotal = 0;
+if(item.GST !=null){
+                        if (item.TaxType == "%")
+                        {
+                            gstTotal = (item.NetTotal.Value / 100) * item.GST.Value;
+                            decimal amountTax = gstTotal + item.NetTotal.Value;
+                            whtTotal = (amountTax / 100) * item.WithHoldTax.Value;
+
+                        }
+                        else
+                        {
+                            gstTotal = item.GST.Value;
+                            whtTotal = item.WithHoldTax.Value;
+                        }
+}
+                        <tr class="gradeX">
+                            <td>
+                                @*<button onclick="Edit(@item.BillingDetail_ID)" class="btn btn-danger"><i class="fa fa-edit"></i></button>*@
+                                <button onclick="BillingPrint(@item.BillingHeadID,@item.Client_ID)" class="btn btn-success"><i class="fa fa-print"></i></button>
+                            </td>
+                            @*<td>@item.BillingMonth</td>
+                            <td>@item.BillingYear</td>*@
+                            <td>@item.ClientsName</td>
+                            @*<td>@item.NumberOfGuardsInDay</td>
+                            <td>@item.NumberOfGuardsInNight</td>
+
+                            <td>@item.NoOfSupervisorMaleGuardDay</td>
+
+                            <td>@item.NoOfArmyMaleGuardDay</td>
+
+                            <td>@item.NoOfCivilMaleGuardDay</td>
+                            <td>@item.NoOfSupervisorFemaleGuardDay</td>
+
+                            <td>@item.NoOfArmyFemaleGuardDay</td>
+                            <td>@item.NoOfCivilFemaleGuardDay</td>
+
+                            <td>@item.NoOfSupervisorMaleGuardNight</td>
+                            <td>@item.NoOfArmyMaleGuardNight</td>
+                            <td>@item.NoOfCivilMaleGuardNight</td>
+                            <td>@item.NoOfSupervisorFemaleGuardNight</td>
+
+                            <td>@item.NoOfArmyFemaleGuardNight</td>
+
+                            <td>@item.NoOfCivilFemaleGuardNight</td>
+
+                            <td>@item.RateSupervisorMaleDay</td>
+
+
+                            <td>@item.RateArmyMaleDay</td>
+                            <td>@item.RateCivilMaleDay</td>
+                            <td>@item.RateSupervisorFemaleDay</td>
+
+                            <td>@item.RateArmyFemaleDay</td>
+                            <td>@item.RateCivilFemaleDay</td>
+                            <td>@item.RateSupervisorMaleNight</td>
+
+                            <td>@item.RateArmyMaleNight</td>
+
+                            <td>@item.RateCivilMaleNight</td>
+                            <td>@item.RateSupervisorFemaleNight</td>
+
+
+                            <td>@item.RateArmyFemaleNight</td>
+
+                            <td>@item.RateCivilFemaleNight</td>
+
+                            <td>@item.NoOfShiftsSupervisorMaleDay</td>
+
+                            <td>@item.NoOfShiftsArmyMaleDay</td>
+
+                            <td>@item.NoOfShiftsCivilMaleDay</td>
+                            <td>@item.NoOfShiftsSupervisorFemaleDay</td>
+
+                            <td>@item.NoOfShiftsArmyFemaleDay</td>
+                            <td>@item.NoOfShiftsCivilFemaleDay</td>
+
+                            <td>@item.NoOfShiftsSupervisorMaleNight</td>
+                            <td>@item.NoOfShiftsArmyMaleNight</td>
+                            <td>@item.NoOfShiftsCivilMaleNight</td>
+                            <td>@item.NoOfShiftsSupervisorFemaleNight</td>
+
+                            <td>@item.NoOfShiftsArmyFemaleNight</td>
+
+                            <td>@item.NoOfShiftsCivilFemaleNight</td>
+
+
+                            <td>@item.NetTotal</td>
+                            <td>@item.GST @item.TaxType</td>
+                            <td>@item.WithHoldTax @item.TaxType</td>
+                            <td>@gstTotal</td>
+                            <td>@whtTotal</td>
+                            <td>@item.GrandTotalWithTax</td>*@
+                            <td>@item.CreatedDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.DueDate.ToString(BusinessManager.GenralDateForamt())</td>
+
+                        </tr>
+                        totalGstAmount = totalGstAmount + gstTotal;
+                        totalWHTAmount = totalWHTAmount + whtTotal;
+                    }
+                </tbody>
+                <tfoot>
+                    
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+        $(document).ready(function () {
+            $('#datatable2').DataTable({
+                "pageLength": 100,
+    "scrollX": true,
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+
+            });
+        });
+</script>

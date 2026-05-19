@@ -1,0 +1,100 @@
+﻿@model IEnumerable<SSS.Repo.Model.MainSlider>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+<style>
+    .cleaning-btn {
+        background-color: #4dc247 !important;
+    }
+
+         .tagline-carousel {
+            background: #1a1a1a;
+            padding: 2rem 0;
+            overflow: hidden;
+        }
+
+        .carousel-content {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .carousel-item {
+            flex: none;
+            color: #ff6b35;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 4rem;
+            white-space: nowrap;
+        }
+
+        @@keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    @@media only screen and (min-width: 320px) and (max-width: 375px) {
+        .homepage-slides .owl-nav {
+            bottom: 75px !important;
+        }
+        .choose-section .single-choose .choose-text p{
+            max-width:100% !important;
+        }
+    }
+    @@media only screen and (min-width: 376px) and (max-width: 767px) {
+        .homepage-slides .owl-nav {
+            bottom: 100px !important;
+        }
+    }
+
+        @@media only screen and (min-width: 320px) and (max-width: 767px) {
+
+            .single-slider-item {
+                height: 668px;
+                background-size: cover;
+                background-position: center;
+            }
+
+                .homepage-slides .owl-nav [class*=owl-] {
+                    background-color: transparent !important;
+                }
+
+                    .homepage-slides .owl-nav [class*=owl-]:hover {
+                        background-color: transparent !important;
+                    }
+        }
+
+
+</style>
+
+<div class="homepage-slides owl-carousel owl-theme">
+    @foreach (var item in Model)
+    {
+        <div class="single-slider-item slide-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL) !important">
+            <div class="d-table">
+                <div class="d-tablecell">
+                    <div class="container">
+                        <div class="row">
+
+                            <div class="col-lg-8">
+                                <h1><span>@item.MainHeading</span> </h1>
+                                <p class="elementor-heading-title elementor-size-default"><b>@item.SubHeading</b></p>
+
+                                <p class="fontsize_p"> @Html.Raw(item.Description)</p>
+                                <a href="#quotation" class="cleaning-btn slide-btn">Request A Quote</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+<style>
+    .fontsize_p {
+        font-size: 14px !important;
+        line-height: 20px !important;
+    }
+</style>

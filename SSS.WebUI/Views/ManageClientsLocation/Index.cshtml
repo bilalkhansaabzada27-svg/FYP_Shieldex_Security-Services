@@ -1,0 +1,90 @@
+﻿@model IEnumerable<SSS.Repo.Model.ClientsLocations>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+   /* thead th, tbody td{
+        text-align:center !important;
+    }*/
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Clients Location</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Clients Location</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Clients Locations</h4>
+            <div class="tools hidden-xs">
+                <a href="/ManageClientsLocation/Create">
+                    <i class="fa fa-user-plus"> Create Client New Location</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action </th>
+                        <th>Client </th>
+                        @*<th>Name</th>*@
+                        @*<th> Start Time</th>
+                        <th> End Time</th>*@
+                        <th>Location Address</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                        <th>Distance in Meters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr class="gradeX">
+                        <td>
+                            <a href="/ManageClientsLocation/Create?ClientsLocationId=@item.ClientsLocationId" class="btn btn-success"><i class="fa fa-edit"></i></a>
+
+
+                        </td>
+                        <td>
+                            @item.ClientName
+                        </td>
+                     @*<td>@item.StartTime</td>
+                        <td>@item.EndTime</td>*@
+                        <td>@item.Name</td>
+                        <td>@item.Latitude</td>
+                        <td>@item.Longitude</td>
+                        <td>@item.DistanceInMeters</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+

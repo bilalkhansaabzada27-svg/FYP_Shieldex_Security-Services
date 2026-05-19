@@ -1,0 +1,87 @@
+﻿@using SSS.Common
+@using System.Configuration;
+@*@model IEnumerable<SSS.EF.SalaryList_Result>*@
+
+@model IEnumerable<SSS.Repo.AdminDTO.SalaryListDatewise>
+
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Salary.js"></script>
+<!-- EXPORT TABLES -->
+<div class="salaryCrud">
+</div>
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Salary</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Action</th>
+                        @*<th colspan="2">Weekly / Bi-Weekly Dates</th>*@
+                        <th colspan="2">Salary Date Range</th>
+                        <th rowspan="2">Salary Month</th>
+                        <th rowspan="2">Salary Year</th>
+                        <th rowspan="2">Total Amount</th>
+                        <th rowspan="2">Date Generated</th>
+                    </tr>
+                    <tr>
+                        <th>Salary Date From</th>
+                        <th>Salary Date To</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="SalaryDetail(@item.SalaryHead_ID)" class="btn btn-success"><i class="fa fa-info"></i></button>
+                            </td>
+                            <td>@item.SalaryDateFrom.ToString("dd-MMM-yyyy")</td>
+                            <td>@item.SalaryDateTo.ToString("dd-MMM-yyyy")</td>
+                            <td>@item.SalaryMonth</td>
+                            <td>@item.SalaryYear</td>
+                            <td>@ConfigurationManager.AppSettings["Currency"]@item.TotalAmount</td>
+                            <td>@item.DateGenerated.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $.get('../../ManageSalary/Crud', { id: 0 }, function (data) {
+
+            $(".salaryCrud").html(data);
+        });
+    })
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+        });
+    });
+</script>

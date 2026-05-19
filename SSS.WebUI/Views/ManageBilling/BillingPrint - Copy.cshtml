@@ -1,0 +1,248 @@
+﻿@model SSS.EF.BillingPrint_Result
+@{
+    ViewBag.Title = "BillingPrint";
+    Layout = null;
+    int totalSuperGuards = 0;
+    totalSuperGuards = Model.NoOfSupervisorFemaleGuardDay.Value + Model.NoOfSupervisorFemaleGuardNight.Value + Model.NoOfSupervisorMaleGuardDay.Value + Model.NoOfSupervisorMaleGuardNight.Value;
+    int totalArmyGuards = 0;
+    totalArmyGuards = Model.NoOfArmyFemaleGuardDay.Value + Model.NoOfArmyFemaleGuardNight.Value + Model.NoOfArmyMaleGuardDay.Value + Model.NoOfArmyMaleGuardNight.Value;
+    int totalCivilGuards = 0;
+    totalCivilGuards = Model.NoOfCivilFemaleGuardDay.Value + Model.NoOfCivilFemaleGuardNight.Value + Model.NoOfCivilMaleGuardDay.Value + Model.NoOfCivilMaleGuardNight.Value;
+
+
+}
+<style>
+    html {
+      /*  background: url('../../Images/LetterPad.jpg') no-repeat center center fixed;*/
+    }
+    body{
+      /*  background-image: url('../../Images/LetterPad.jpg');*/
+    }
+    @@media print {
+* {
+    -webkit-print-color-adjust: exact !important; /*Chrome, Safari */
+    color-adjust: exact !important;  /*Firefox*/
+  }
+}
+    html, body {
+        margin: 0px;
+        padding: 0px;
+    } 
+    body {
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        background-attachment: scroll;
+        background-position: 50% 50%;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        content: "";
+        z-index: 0;
+    }
+</style>
+<body onload="window.print()" >
+    <h1 style="text-align: center; margin-top:25%">
+        Billing Slip @Model.BillingMonth - @Model.BillingYear.
+    </h1>
+    <table width="100%" border="1" style="margin-top:5%">
+            <tr class="col-md-12">
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        <span style="font-weight:bold">Client Name</span>
+                    </h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.ClientsName</h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        <span style="font-weight:bold">Phone</span>
+                    </h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.Phone</h4>
+                </td>
+
+            </tr>
+        <tr class="col-md-12">
+            <td class="col-md-2" colspan="1">
+                <h4>
+                    <span style="font-weight:bold">Contact Person</span>
+                </h4>
+            </td>
+            <td class="col-md-4" colspan="2">
+                <h4>@Model.ContactPerson</h4>
+            </td>
+            <td class="col-md-2" colspan="1">
+                <h4>
+                    <span style="font-weight:bold">Mobile</span>
+                </h4>
+            </td>
+            <td class="col-md-4" colspan="2">
+                <h4>@Model.ContactPersonMobile</h4>
+            </td>
+
+        </tr>
+        <tr>
+            <td class="col-md-2" colspan="1">
+                <h4>
+                    <span style="font-weight:bold">Address</span>
+                </h4>
+            </td>
+            <td class="col-md-10" colspan="5">
+                <h4>@Model.Address</h4>
+            </td>
+        </tr>
+        </table>
+        <br />
+        <br />
+        <table width="100%" border="1">
+            <tr>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        <span style="font-weight:bold">Guard Type</span>
+                    </h4>
+
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        <span style="font-weight:bold">No Of Guards</span>
+                    </h4>
+                </td>
+
+                <td class="col-md-4" colspan="2">
+                    <center>
+                        <h4>
+                            <span style="font-weight:bold">Shifts Present</span>
+                        </h4>
+                    </center>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <center>
+                        <h4>
+                            <span style="font-weight:bold">Amount</span>
+                        </h4>
+                    </center>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-2">
+                    <h4>
+                        Supervisor
+                    </h4>
+                </td>
+                <td class="col-md-2">
+                    <h4>@totalSuperGuards</h4>
+
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.SuperShiftTotal</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.SuperTotal</h4>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        Unarmed Security Guard
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@totalArmyGuards</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.ArmyShiftTotal</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.ArmyTotal</h4>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        Civil
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@totalCivilGuards</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.CivilShiftTotal</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@Model.CivilTotal</h4>
+                </td>
+            </tr>
+            @{ 
+                int totalGuards = totalArmyGuards + totalCivilGuards + totalSuperGuards;
+                int totalShifts = Model.ArmyShiftTotal.Value + Model.CivilShiftTotal.Value + Model.SuperShiftTotal.Value;
+                decimal totalAmount = Model.ArmyTotal.Value + Model.CivilTotal.Value + Model.SuperTotal.Value;
+            }
+            <tr>
+                <td class="col-md-2" colspan="1">
+                    <h4>
+                        Total
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@totalGuards</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@totalShifts</h4>
+                </td>
+                <td class="col-md-4" colspan="2">
+                    <h4>@totalAmount</h4>
+                </td>
+            </tr>
+            <tr>
+                <td style="border-style:hidden !important"></td>
+                <td style="border-style:hidden !important"></td>
+
+                <td class="col-md-2" colspan="2">
+                    <h4>
+                        GST
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@Model.GST @Model.TaxType</h4>
+                </td>
+            </tr>
+            <tr>
+                <td style="border-style:hidden !important"></td>
+                <td style="border-style:hidden !important"></td>
+                <td class="col-md-2" colspan="2">
+                    <h4>
+                        With Holding Tax
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@Model.WithHoldTax @Model.TaxType</h4>
+                </td>
+            </tr>
+            <tr>
+                <td style="border-style:hidden !important"></td>
+                <td style="border-style:hidden !important"></td>
+                <td class="col-md-2" colspan="2">
+                    <h4>
+                        Net Amount
+                    </h4>
+                </td>
+                <td class="col-md-2" colspan="1">
+                    <h4>@Model.GrandTotalWithTax</h4>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top:20%">
+            <p style="text-align:right">Sign & Stamp</p>
+
+        </div>
+</body>
+
+
+
+
+

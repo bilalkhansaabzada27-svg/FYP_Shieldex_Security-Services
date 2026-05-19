@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Scheduling</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage Scheduling</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+
+
+<div id="box">
+    
+</div>
+<script>
+    $.get('@Url.Action("Bind", "ManageScheduling")', function (data) {
+        $("#box").html(data);
+    });
+</script>
+
+<ul style="color: #f5f6f6;">
+    <li>ScheduledMasterAndDetailList</li>
+</ul>

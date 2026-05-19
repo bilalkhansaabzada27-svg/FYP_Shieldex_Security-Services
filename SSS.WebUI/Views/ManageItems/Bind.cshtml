@@ -1,0 +1,63 @@
+﻿@model IEnumerable<SSS.EF.ItemGroupItemList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<script src="~/Scripts/CommonScripts/Item.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+        <!-- BOX -->
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-table"></i>Items</h4>
+                <div class="tools hidden-xs">
+                    <a href="#" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Add New Item </i>
+                    </a>
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body">
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Item Name</th>
+                            <th>Item Group</th>
+                            <th class="hidden-xs">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="gradeX">
+                                    <td>
+                                        <button onclick="Crud(@item.ItemID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                    </td>
+                                    <td>@item.ItemName</td>
+                                    <td>@item.GroupTitle</td>
+                                    <td>@item.ItemDescription</td>
+                                </tr>
+                            }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>
+

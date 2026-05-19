@@ -1,0 +1,124 @@
+﻿@model IEnumerable<SSS.Repo.Model.EmployeeViolations>
+@using SSS.Common
+@using SSS.WebUI.Security
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<style>
+    th{
+        text-wrap:nowrap;
+        overflow:auto;
+    }
+
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Violation Report</a>
+            </li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Violation Reports</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Violation Reports</h4>
+            <div class="tools hidden-xs">
+                @if (CookieHandler.GuardsTypeID != (int)EnumguardType.SecurityGuards &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.ArmedSecurityGaurd &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.UnarmedSecurityGuard &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.BodyGuard)
+                {
+                    <a href="/ManageEmployeeViolations/Create">
+                        <i class="fa fa-user-plus"> Create New Report </i>
+                        
+                    </a>
+                }
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div id="dialog" title="Basic dialog" style="display:none;">
+                <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+                <input type="hidden" id="SelectedGuardId">
+                <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+            </div>
+            <div class="box-body">
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Employee Name</th>
+                            <th>Guard Name</th>
+                            <th>Priority 1</th>
+                            <th>Priority 2</th>
+                            <th>Priority 3</th>
+                            <th>Supervisor Name</th>
+                            <th>Description</th>
+                            @*<th>Signature</th>
+                                <th>Employee Signature</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+
+                            <tr class="gradeX">
+                                <td style="display:flex;">
+                                    @*@if (Session[SessionKeyItems.GuardsTypeID] != null && (int)Session[SessionKeyItems.GuardsTypeID] != (int)EnumguardType.SecurityGuards)
+                                    {
+                                        <a href="/ManageEmployeeViolations/Create/@item.EmployeeViolationID" class="btn btn-success"><i class="fa fa-edit"></i></a>
+
+                                    }*@
+                                    <a href="/ManageLeave/EmployeeViolationNotice/@item.EmployeeViolationID" target="_blank" class="btn btn-success" style="margin-left:3px;"><i class="fa fa-print"></i></a>
+                                </td>
+                                <td>@item.EmployeeName</td>
+                                <td>@item.clientNameWithShift</td>
+                                <td>@item.Priority_One</td>
+                                <td>@item.Priority_Two</td>
+                                <td>@item.Priority_Three</td>
+                                <td>@item.SupervisorName</td>
+                                @*<td><img src="~/Uploads/GuardPhoto/@item.Signature" style="width:50px; height:50px" /></td>
+                                    <td><img src="~/Uploads/GuardPhoto/@item.EmployeeSignature" style="width:50px; height:50px" />
+                                    </td>*@
+                                <td colspan="7">@item.Description</td>
+                            </tr>
+
+                        }
+
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

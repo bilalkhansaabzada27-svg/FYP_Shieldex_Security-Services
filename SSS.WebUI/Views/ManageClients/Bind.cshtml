@@ -1,0 +1,96 @@
+﻿@using SSS.Common
+@using System.Configuration
+@*@model IEnumerable<SSS.EF.ClientsList_Result>*@
+@model IEnumerable<SSS.Repo.Model.ClientsV1>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Client.js"></script>
+<!-- EXPORT TABLES -->
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Clients </h4>
+            <div class="tools hidden-xs">
+                <a onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New Client</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Code</th>
+                        <th>@ConfigurationManager.AppSettings["OrganizationName"]</th>
+                        <th>Contact Name</th>
+                        <th class="hidden-xs">Email</th>
+
+                        <th>Cell</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        @*<th>Address</th>*@
+                        <th>Client Type</th>
+                        <th>Status</th>
+                        @*<th>Latitude</th>
+                            <th>Longitude</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="Crud(@item.ClientID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                @*<a href="/ManageClients/UpdateInformation/@item.ClientID" class="btn btn-success"><i class="fa fa-edit"></i></a>*@
+                            </td>
+                            <td>@item.ClientCode</td>
+                            <td>@item.ClientName</td>
+                            <td>@item.ContactPerson</td>
+                            <td>@item.Email</td>
+                            <td>@item.ContactPersonMobile</td>
+
+                            <td>@item.Phone</td>
+                            <td>@item.City</td>
+                            @*<td>@item.Address</td>*@
+                            <td>@item.TypeTitle</td>
+                            @{
+                                string status = "In-Active";
+                                if (item.IsActive == true)
+                                {
+                                    status = "Active";
+                                }
+                            }
+                            <td>@status</td>
+                            @*<td>@item.Latitude</td>
+                                <td>@item.Longitude</td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

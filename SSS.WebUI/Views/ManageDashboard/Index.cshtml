@@ -1,0 +1,195 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+    .eye-button{
+        float:right;
+        cursor:pointer;
+        text-decoration:none;
+        i{
+             color:white;
+         }
+    }
+    .button_viewall {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 4px 8px;
+        font-size: 14px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s ease, border-color 0.3s ease;
+        float: right;
+        position: relative;
+        bottom: 4.5px;
+    }
+
+        .button_viewall:hover, .button_viewall:active, .button_viewall:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            text-decoration: none;
+        }
+    .dashboard-sss {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        max-width: 1200px;
+        width: 100%;
+    }
+
+    .box-sss {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 175px; /* Fixed width for each box */
+        margin: 10px;
+    }
+
+        .box-sss h3 {
+            font-size: 16px;
+            margin: 0 0 10px 0;
+            color: #555;
+            font-weight: normal;
+        }
+
+        .box-sss .number-sss {
+            font-size: 36px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+    .clients-sss .number-sss {
+        color: #1e88e5; /* Blue */
+    }
+
+    .post-sites-sss .number-sss {
+        color: #e53935; /* Red */
+    }
+
+    .guards-sss .number-sss {
+        color: #fbc02d; /* Yellow */
+    }
+
+        .back-office .number {
+            color: #757575; /* Grey */
+        }
+
+    .check-ins-sss .number-sss,
+    .clock-ins-sss .number-sss {
+        color: #42a5f5; /* Light Blue */
+    }
+
+    .box-sss p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #777;
+    }
+
+        /* Responsive adjustments */
+        @@media (max-width: 768px) {
+            .dashboard-sss {
+                justify-content: space-around;
+            }
+        }
+
+        @@media (max-width: 500px) {
+            .box-sss {
+                width: 100%; /* Boxes take full width of container for very small screens */
+                max-width: 300px; /* Prevent them from becoming too wide */
+            }
+        }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/">Home</a>
+                </li>
+                <li>Dashboard</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Dashboard</h3>
+            </div>
+            <div class="description">Overview, Statistics and more</div>
+        </div>
+    </div>
+</div>
+@*<div class="row">
+    <div class="dashboard-sss">
+        <div class="box-sss clients-sss">
+            <h3>Clients</h3>
+            <p class="number-sss">2</p>
+            <p>Clients</p>
+        </div>
+        <div class="box-sss post-sites-sss">
+            <h3>Post Sites</h3>
+            <p class="number-sss">4</p>
+            <p>Post Sites</p>
+        </div>
+        <div class="box-sss guards-sss">
+            <h3>Security Guards</h3>
+            <p class="number-sss">1</p>
+            <p>Security Guards</p>
+        </div>
+        <div class="box-sss back-office-sss">
+            <h3>Back Office Team</h3>
+            <p class="number-sss">1</p>
+            <p>Back Office Team</p>
+        </div>
+        <div class="box-sss check-ins-sss">
+            <h3>Checked-Ins</h3>
+            <p class="number-sss">0</p>
+            <p>Today</p>
+        </div>
+    </div>
+</div>*@
+
+<!-- /PAGE HEADER -->
+<div id="box">
+    
+    <div class="row" style="margin-top: 20px;">
+        @{ Html.RenderAction("WebInquiry", "ManageDashboard");
+        }
+     
+    </div>
+
+    <div class="row">
+        <br />
+
+        @{ Html.RenderAction("ScheduleDetailList", "ManageDashboard");
+        }
+
+
+    </div>
+    <div class="row">
+        <br />
+        @*@{
+            Html.RenderAction("ContractedGuards", "ManageDashboard");
+        }*@
+        @{ Html.RenderAction("GuardsOnDuty", "ManageDashboard");
+        }
+        @{ Html.RenderAction("QuotesRequest", "ManageDashboard");
+        }
+        @*@{ Html.RenderAction("StockItemReport", "ManageDashboard");
+        }*@
+    </div>
+
+
+
+</div>

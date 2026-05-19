@@ -1,0 +1,203 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.ClientsLocations
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Clients Location</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Create Clients Location</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Locations</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            <div class="alert alert-block alert-info fade in">
+                <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                Using this page, you can create more than one location for the clients. one the basis of latitude and longitude client  premises will be decided,  Radius will be calculated using Distance field.
+                <a class="btn-link" style="text-decoration:underline" target="_blank" href="https://maps.google.com/">Find Latitude & Longitude By address </a>
+            </div>
+            @using (Html.BeginForm("Create", "ManageClientsLocation", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.OrganizationID)
+                @Html.HiddenFor(a => a.BranchID)
+                @Html.HiddenFor(a => a.ClientsLocationId)
+                <input type="hidden" value="@ViewBag.Source" name="Source"/>
+                @*<div class="form-group">*@
+
+                <div class="col-sm-4">
+                    <label class="control-label">Clients <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.DropDownListFor(a => a.Clients_ID, (IEnumerable<SelectListItem>)ViewBag.ClientList, "--Select Clients--", new { @class = "form-control selectpicker", @reuired = "required", data_live_search = "true" })
+                </div>
+                if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                {
+                    <div class="col-sm-4">
+                        <label class="control-label">Police Stations <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                        @Html.DropDownListFor(a => a.PoliceStationId, (IEnumerable<SelectListItem>)ViewBag.PoliceStationsList, "--Select Police Stations--", new { @class = "form-control selectpicker", @reuired = "required", data_live_search = "true" })
+                    </div>
+                }
+                else
+                {
+                    @Html.HiddenFor(w => w.PoliceStationId)
+                }
+
+                <div class="col-sm-4">
+                    <label class="control-label">Location Address <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+
+                    @Html.TextBoxFor(a => a.Name, new { @class = "form-control", @type = "text", @placeholder = "Location Address", @required = "required" })
+                </div>
+                @*</div>
+            <div class="form-group">*@
+                <div class="col-sm-4">
+                    <label class="control-label">Email <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "email", @placeholder = "Enter your Email", @required = "required", @maxlength = "100" })
+                </div>
+                <div class="col-sm-4">
+                    <label class="control-label">First Name <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.FirstName, new { @class = "form-control", @placeholder = "First Name", @required = "required", @maxlength = "100" })
+                </div>
+
+                <div class="col-sm-4">
+                    <label class="control-label">Last Name <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.LastName, new { @class = "form-control", @placeholder = "Last Name ", @required = "required", @maxlength = "100" })
+                </div>
+
+
+
+                @*</div>
+            <div class="form-group">*@
+
+                <div class="col-sm-4">
+                    <label class="control-label">Phone </label>
+                    @Html.TextBoxFor(a => a.Phone, new { @class = "form-control", @type = "text", @placeholder = "Phone" })
+                </div>
+
+                <div class="col-sm-4">
+                    <label class="control-label">Whatsapp </label>
+                    @Html.TextBoxFor(a => a.Whatsapp, new { @class = "form-control", @type = "text", @placeholder = "Whatsapp" })
+                </div>
+
+
+                <div class="col-sm-4">
+                    <label class="control-label">Cell  </label>
+                    @Html.TextBoxFor(a => a.MobileNumber, new { @class = "form-control", @type = "text", @placeholder = "Mobile" })
+                </div>
+                @*</div>
+            <div class="form-group">*@
+
+                <div class="col-sm-4">
+                    <label class="control-label">Longitude <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.Longitude, new { @class = "form-control", @placeholder = "Longitude", @required = "required", @id = "longitude" })
+                    <span id="longitude-error" class="text-danger"></span>
+                </div>
+
+                <div class="col-sm-4">
+                    <label class="control-label">Latitude <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.Latitude, new { @class = "form-control", @placeholder = "Latitude ", @required = "required", @id = "latitude" })
+                    <span id="latitude-error" class="text-danger"></span>
+                </div>
+
+
+                <div class="col-sm-4">
+                    <label class="control-label"> Premises Radius (In Meter) <sup><i class="text-danger fa fa-asterisk"></i></sup></label>
+                    @Html.TextBoxFor(a => a.DistanceInMeters, new { @class = "form-control", @type = "number", @placeholder = "Distance in Meters", @required = "required" })
+                </div>
+                @*</div>*@
+
+
+
+                <br />
+                <br />
+
+                <div class="form-group pull-right" style="margin-top:22px;">
+                    <div class="col-sm-12">
+                        <input type="submit" class="btn btn-success" value="Submit" />
+                        @if (ViewBag.Source == "client")
+                        {
+
+
+                            <a href="~/ClientDashboard/ClientLocationsForClient" class="btn btn-danger">Cancel</a>
+                        }
+                        else
+                        {
+                            <a href="~/ManageClientsLocation/Index" class="btn btn-danger">Cancel</a>
+
+                        }
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<script>
+    $(document).ready(function () {
+        $('#longitude, #latitude').on('input', function () {
+            validateCoordinates();
+        });
+
+        function validateCoordinates() {
+            var longitude = parseFloat($('#longitude').val());
+            var latitude = parseFloat($('#latitude').val());
+            var valid = true;
+
+            // Clear previous error messages
+            $('#longitude-error').text('');
+            $('#latitude-error').text('');
+
+            // Longitude validation
+            if (isNaN(longitude) || longitude < -180 || longitude > 180) {
+                $('#longitude-error').text('Longitude must be between -180 and 180.');
+                valid = false;
+            }
+
+            // Latitude validation
+            if (isNaN(latitude) || latitude < -90 || latitude > 90) {
+                $('#latitude-error').text('Latitude must be between -90 and 90.');
+                valid = false;
+            }
+
+            // Optionally, prevent form submission if validation fails
+            //$('form').on('submit', function (e) {
+            //    if (!valid) {
+            //        e.preventDefault(); 
+            //    }
+            //});
+        }
+    });
+</script>

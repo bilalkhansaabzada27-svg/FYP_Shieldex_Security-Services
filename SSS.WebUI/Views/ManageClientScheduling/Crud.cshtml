@@ -1,0 +1,152 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.ScheduleDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<!-- DATE PICKER -->
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 10);
+        });
+    });
+
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Scheduling</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageScheduling", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.ScheduleMasterID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.BranchID)
+                @Html.HiddenFor(a => a.OrganizationID)
+                @Html.HiddenFor(a => a.CreatedDate)
+                if (Model.ScheduleMasterID > 0)
+                {
+                    @Html.HiddenFor(a => a.Clients_ID)
+                    @Html.HiddenFor(a => a.ClientsLocationId)
+
+                }
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Client<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ClientsLocationId, (IEnumerable<SelectListItem>)ViewBag.Client, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                        @Html.ValidationMessageFor(a => a.ClientsLocationId, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ClientShiftsTypeId, (IEnumerable<SelectListItem>)ViewBag.ShiftTypes, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.ClientShiftsTypeId, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Date From<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ClientDateFrom, new { @class = "form-control datepicker", @type = "text" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Date To<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ClientDateTo, new { @class = "form-control datepicker", @type = "text" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Detail</label>
+                    <div class="col-sm-8">
+                        @Html.TextAreaFor(a => a.Remarks, new { @class = "form-control", @type = "text", @id = "Remarks" })
+                        @Html.ValidationMessageFor(a => a.Remarks, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<div id="scheduleGuard">
+
+</div>
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Find Guard</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("BindFindGuard", "ManageScheduling", FormMethod.Post, new { @name = "BindFindGuard", @id = "BindFindGuard", @class = "form-horizontal" }))
+            {
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Date From<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.GuardDateFrom, new { @class = "form-control datepicker", @type = "text" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Date To<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.GuardDateTo, new { @class = "form-control datepicker", @type = "text" })
+                    </div>
+                    <label class="col-sm-1 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.DropDownListFor(a => a.GuardShiftsTypeId, (IEnumerable<SelectListItem>)ViewBag.ShiftTypes, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.GuardShiftsTypeId, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-1">
+                        <button type="submit" class="btn btn-success">Find</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<div id="findGuard">
+
+</div>
+
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Schedule.js"></script>
+<!-- DATE PICKER -->
+<script>
+    $(document).ready(function () {
+        $.get("/ManageScheduling/BindScheduleGuard", { id: 0, val: 'nothing' }, function (data) {
+            $("#scheduleGuard").html(data);
+        });
+    })
+</script>

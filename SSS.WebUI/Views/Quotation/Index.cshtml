@@ -1,0 +1,406 @@
+﻿@model SSS.Repo.Model.Quotations
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+    Layout = null;
+}
+
+<style>
+    .page-header {
+        margin-top: 10px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .checkout-form-area .submit-btn {
+        margin-block: 15px !important;
+    }
+
+    .quote-l-side img {
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .captcha-container {
+        display: flex !important;
+        overflow: hidden;
+    }
+
+    .captcha-display {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+
+    #captcha-canvas {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #f8f9fa;
+        display: block;
+        height: 45px;
+        width: 300px;
+        object-fit: none;
+    }
+
+    #refresh-captcha {
+        background: #f36d1a;
+        border: none;
+        cursor: pointer;
+        color: white;
+        padding: 12px 8px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 10px !important;
+    }
+
+        #refresh-captcha:hover {
+            background: #f36d1a;
+        }
+
+    #captcha-answer {
+        padding: 8px 16px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        width: 270px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        text-align: center;
+        font-family: monospace;
+    }
+
+        #captcha-answer:focus {
+            outline: none;
+            border-color: #f36d1a;
+        }
+
+    .error-message {
+        display: none;
+    }
+
+        .error-message.show {
+            display: block;
+        }
+
+    .request-btn {
+        text-align: center !important;
+    }
+
+    .checkout-form-area .submit-btn {
+        width: 30% !important;
+    }
+
+    @@media (max-width:480px) {
+        #captcha-canvas {
+            width: 290px !important;
+        }
+
+        .captcha-container {
+            display: block !important;
+        }
+
+        #captcha-answer {
+            width: 340px !important;
+        }
+        .checkout-form-area .submit-btn
+{
+            width:52% !important;
+        }
+    }
+</style>
+
+<section class="cleaning-content-block checkout-form-area quotation-sec" id="quotation">
+    <div class="section-title text-center">
+        <h2>
+            GET A FREE QUOTE
+        </h2>
+        <p>
+            Get a Free Quote for Expert Security Guard Services Ensuring Your Peace of Mind.
+        </p>
+    </div>
+    <div class="row quote-container">
+        <div class="col-lg-6 quote-l-side">
+            <img src="~/Uploads/GuardPhoto/quote_Section_new.jpg" alt="Qoute image" @*style="height:695px !important"*@ />
+
+            @*<img src="~/Content/ssg_img/req-quote.jpg" alt="Qoute image" />*@
+            @*<img src="~/SysTheme/fetheme/assets/img/Quotiones.png" alt="Qoute image" />*@
+        </div>
+        <div class="container col-lg-6 quote-r-side">
+            <h3 class="page-header">Request a Quote</h3>
+            @using (Html.BeginForm("Create", "Quotation", FormMethod.Post, new { @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Your Name <sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control inp", Type = "text", @placeholder = "Name", @maxlength = "250", required = "required" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email <sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control inp", Type = "email", @placeholder = "Email", @maxlength = "200", required = "required" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Service <sup class="text-danger">*</sup></label>
+                            @Html.DropDownListFor(a => a.ServiceId, (IEnumerable<SelectListItem>)ViewBag.ServiceParentCategory, "Select Service", new { @class = "form-control inp", @required = "required", style = "text-transform:capitalize;" })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weekly Schedule <sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(m => m.WeeklySchedule, new { @class = "form-control inp", @maxlength = "260", required = "required" })
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label>Company Name </label>
+                            @Html.TextBoxFor(m => m.CompanyName, new
+                            {
+                                @class = "form-control inp",
+                                Type = "text",
+                                @placeholder = "Company Name",
+                                @maxlength = "250"
+                            })
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number <sup class="text-danger">*</sup></label>
+
+                            @Html.TextBoxFor(m => m.Phone, new
+                            {
+                                @class = "form-control inp",
+                                type = "tel",
+                                placeholder = "(555) 555-1234",
+                                maxlength = "14",
+                                required = "required",
+                                oninput = "formatPhone(this)"
+                            })
+
+                            <span id="phoneError" class="text-danger"></span>
+
+                            @*@Html.TextBoxFor(m => m.Phone, new { @class = "form-control inp", Type = "text", @placeholder = "Phone Number", @maxlength = "30", required = "required" })*@
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type of Facility <sup class="text-danger">*</sup></label>
+                            <select class="form-control inp" name="FacilityType">
+                                <option value="">Type of Facility</option>
+                                <option value="high_rise_security">High Rise Building </option>
+                                <option value="business_parks">Parks</option>
+                                <option value="business_parks">Shelter</option>
+                                <option value="construction_site_security">Construction Site </option>
+                                <option value="transportation_hubs">Transportation Hubs</option>
+                                <option value="residential_security">Residential </option>
+                                <option value="event_security">Event </option>
+                                <option value="hospitality_security">Hospitality </option>
+                                <option value="industrial_security">Industrial </option>
+                                <option value="retail_security">Retail </option>
+                                <option value="office_building_security">Office Building </option>
+                                <option value="theater_security">Theater </option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Duration of Service <sup class="text-danger">*</sup></label>
+                            <select class="form-control inp" name="ServiceDuration">
+                                <option value="">Duration of Service</option>
+                                <option value="Less than One Month">Less than One Month</option>
+                                <option value="One to Six Months">One to Six Months</option>
+                                <option value="Six Months to a Year">Six Months to a Year</option>
+                                <option value="Permanent On Going">One to Three Years</option>
+                                <option value="Permanent On Going">Permanent On Going</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            <label>Property Address <sup class="text-danger">*</sup></label>
+                            @Html.TextBoxFor(m => m.PropertyAddress, new { @class = "form-control inp", @placeholder = "Property Address", @maxlength = "450", required = "required" })
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="input-group captcha-group">
+                            <label for="captcha-answer" class="captcha-label">Security Verification:</label>
+                            <div class="captcha-container">
+                                <div class="captcha-display">
+                                    <canvas id="captcha-canvas" width="" height="60"></canvas>
+                                    <button type="button" id="refresh-captcha" title="Refresh CAPTCHA">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <input type="text" id="captcha-answer" name="CaptchaAnswer" placeholder="Enter characters" maxlength="6" required>
+                                <input type="hidden" name="CaptchaToken" value="@ViewBag.CaptchaToken">
+                            </div>
+                            <div id="captchaError" class="error-message"></div>
+                        </div>
+
+                        <div class="request-btn">
+                            <button type="submit" class="btn submit-btn">Request a Quote</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            }
+        </div>
+
+    </div>
+</section>
+<!-- End checkout form area -->
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+
+<script>
+    let currentCaptchaCode = '@ViewBag.CaptchaCode';
+
+    function drawCaptcha(code) {
+        const canvas = document.getElementById('captcha-canvas');
+        const ctx = canvas.getContext('2d');
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#f8f9fa';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const chars = code.split('');
+        const spacing = canvas.width / (chars.length + 1);
+
+        chars.forEach((char, index) => {
+            const colors = ['#007bff', '#28a745', '#ffc107', '#17a2b8', '#6f42c1'];
+            ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+            const fontSize = 18 + Math.random() * 8;
+            const rotation = (Math.random() - 0.5) * 0.4;
+
+            ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+            ctx.textAlign = 'center';
+
+            const x = spacing * (index + 1);
+            const y = canvas.height / 2 + 8;
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillText(char, 0, 0);
+            ctx.restore();
+        });
+
+        for (let i = 0; i < 70; i++) {
+            ctx.fillStyle = `rgba(${Math.random() * 255}, ${Math.random() * 255}, ${Math.random() * 255}, 0.4)`;
+            ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+        }
+    }
+
+    if (currentCaptchaCode) {
+        drawCaptcha(currentCaptchaCode);
+    }
+
+    $('#refresh-captcha').on('click', function () {
+        debugger;
+        $.ajax({
+            url: '/Quotation/RefreshCaptcha',
+            type: 'POST',
+            //headers: {
+            //    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+            //},
+            success: function (data) {
+                currentCaptchaCode = data.code;
+                drawCaptcha(data.code);
+                $('input[name="CaptchaToken"]').val(data.token);
+                $('#captcha-answer').val('');
+                $('#captchaError').removeClass('show');
+            },
+            error: function () {
+                console.error('Error refreshing CAPTCHA');
+            }
+        });
+    });
+
+    // CAPTCHA validation using jQuery
+    $('#Create').on('submit', function (e) {
+        let captchaAnswer = $('#captcha-answer').val().trim().toUpperCase();
+        let captchaError = $('#captchaError');
+
+        if (captchaAnswer === '') {
+            e.preventDefault();
+            captchaError
+                .text('Please enter the characters shown in the image.')
+                .css('color', 'red') // Make text red
+                .addClass('show');
+            return false;
+        }
+
+        if (captchaAnswer !== currentCaptchaCode.toUpperCase()) {
+            e.preventDefault();
+            captchaError
+                .text('Please enter the correct captcha.')
+                .css('color', 'red') // Make text red
+                .addClass('show');
+            return false;
+        }
+
+        captchaError.removeClass('show');
+    });
+
+
+    $('#captcha-answer').on('input', function () {
+        $('#captchaError').removeClass('show');
+        $(this).val($(this).val().toUpperCase());
+    });
+
+    $(document).ready(function () {
+        if (currentCaptchaCode) {
+            drawCaptcha(currentCaptchaCode);
+        }
+    });
+</script>
+<script>
+    function formatPhone(input) {
+        // Remove all non-digits
+        let numbers = input.value.replace(/\D/g, '');
+
+        // Limit to 10 digits
+        numbers = numbers.substring(0, 10);
+
+        // Apply format (XXX) XXX-XXXX
+        if (numbers.length > 6) {
+            input.value = `(${numbers.substring(0, 3)}) ${numbers.substring(3, 6)}-${numbers.substring(6)}`;
+        } else if (numbers.length > 3) {
+            input.value = `(${numbers.substring(0, 3)}) ${numbers.substring(3)}`;
+        } else if (numbers.length > 0) {
+            input.value = `(${numbers}`;
+        } else {
+            input.value = "";
+        }
+    }
+
+    function validatePhone(input) {
+        let numbers = input.value.replace(/\D/g, ''); // extract only digits
+        let errorSpan = document.getElementById("phoneError");
+
+        if (numbers.length !== 10) {
+            errorSpan.textContent = "Enter a valid 10-digit US phone number in format (555) 555-1234.";
+            input.style.borderColor = "red";
+            return false;
+        } else {
+            errorSpan.textContent = "";
+            input.style.borderColor = "";
+            return true;
+        }
+    }
+</script>
+
+

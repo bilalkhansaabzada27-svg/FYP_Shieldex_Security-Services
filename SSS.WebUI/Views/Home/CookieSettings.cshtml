@@ -1,0 +1,82 @@
+﻿@{
+    ViewBag.Title = "CookieSettings";
+}
+
+<style>
+    .cookie-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+        .cookie-container h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .cookie-container p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+    .cookie-icon {
+        font-size: 60px;
+        color: #f0ad4e;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 8px;
+        margin: 10px;
+        transition: all 0.3s ease-in-out;
+    }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+        }
+
+    .message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: green;
+        font-weight: 500;
+    }
+</style>
+
+<div class="cookie-container">
+    <div class="cookie-icon">
+        <i class="fa fa-cookie-bite"></i>
+    </div>
+
+    <h2>Manage Your Cookie Preferences</h2>
+    <p>
+        We use cookies to enhance your browsing experience and analyze our traffic.
+        Please choose whether you would like to allow cookies. Your choice will be remembered.
+    </p>
+
+    <form method="post" action="@Url.Action("SetCookieForpage", "Home")">
+        <button type="submit" name="decision" value="allow" class="btn btn-success btn-custom">
+            <i class="fa fa-check-circle"></i> Allow Cookies
+        </button>
+        <button type="submit" name="decision" value="deny" class="btn btn-danger btn-custom">
+            <i class="fa fa-times-circle"></i> Deny Cookies
+        </button>
+    </form>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="message">@ViewBag.Message</div>
+    }
+</div>
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

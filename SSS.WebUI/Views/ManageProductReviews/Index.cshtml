@@ -1,0 +1,89 @@
+﻿@using SSS.Common
+@model IEnumerable < SSS.Repo.Model.ProductReview>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Product Review</a>
+            </li>
+            <li>Category List</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Product Review</h3>
+        </div>
+        
+    </div>
+</div>
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Product Review</h4>
+            <div class="tools hidden-xs">
+                @*<a href="/ManageProductReviews/Create" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"></i>
+                </a>*@
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        @*<th>Action</th>*@
+                        @*<th>ID</th>*@
+                        <th>Name</th>
+                        <th>Product Reviews</th>
+                        @*<th>Price</th>
+                        <th>Nick Name</th>
+                        <th>Summary Of Review</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            @*<td>
+                                <a href="/ManageProductReviews/Create/@item.ProductReviewId" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                                <button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>
+                            </td>*@
+                          
+                            <td>@item.Name</td>
+                            <td>@item.ProductReviews</td>
+                            @*<td>@item.Price</td>
+                                <td>@item.NickName</td>
+                            <td>@item.SummaryOfReview</td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->

@@ -1,0 +1,153 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.SP_vehicleInspectionList>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@using SSS.WebUI.Security
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Vehicle Inspection Report</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Vehicle Inspection Reports</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Vehicle Inspection Reports</h4>
+            <div class="tools hidden-xs">
+                @if (CookieHandler.GuardsTypeID != (int)EnumguardType.SecurityGuards &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.ArmedSecurityGaurd &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.UnarmedSecurityGuard &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.BodyGuard)
+                {
+
+                    <a href="/ManageVehicleInspection/Create" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Create New Report </i>
+                    </a>
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+
+                }
+                else
+                {
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                }
+
+
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        @*<th>Organization ID</th>
+        <th>Branch ID</th>
+        <th>Created By User Profile ID</th>*@
+                        @*<th>Created Date</th>*@
+                        <th>Employee Name</th>
+                        <th>Driver Name</th>
+                        <th>Supervisor Name</th>
+                        <th>Date</th>
+                        <th>Tour</th>
+                        <th>Plate No</th>
+                        <th>Beginning Mileage</th>
+                        <th>Ending Mileage</th>
+                        @*<th>Driver Signature</th>*@
+
+                        @*<th>Supervisor Signature</th>*@
+
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr class="gradeX">
+                        <td>
+                            @*<a href="/ManageVehicleInspection/create/@item.VehicleInspectionReportID" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                            <a href="/ManageVehicleInspection/VehicleInspectionItemCreate/@item.VehicleInspectionReportID" class="btn btn-success"><i class="fa fa-plus"></i></a>*@
+                            @*@if (Session[SessionKeyItems.GuardsTypeID] != null && (int)Session[SessionKeyItems.GuardsTypeID] != (int)EnumguardType.SecurityGuards)
+                            {
+                                <a href="/ManageVehicleInspection/create/@item.VehicleInspectionReportID" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                           
+                            }*@
+                             <a href="/ManageVehicleInspection/PrintVehicleInspectionItemList/@item.VehicleInspectionReportID" target="_blank" class="btn btn-success"><i class="fa fa-print"></i></a>
+                            @*<a href="/ManageVehicleInspection/create" class="btn btn-success"><i class="fa fa-edit"></i></a>*@
+                            @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                        </td>
+                           
+
+                            @*<td>@item.OrganizationID</td>
+                        <td>@item.BranchID</td>
+                        <td>@item.CreatedByUserProfileID</td>
+                        <td>@item.CreatedDate</td>*@
+                        <td>@item.EmployeeName</td>
+                        <td>@item.DriverName</td>
+                        <td>@item.SupervisorName</td>
+                        <td>@item.Date.ToShortDateString()</td>
+                        <td>@item.Tour</td>
+                        <td>@item.PlateNo</td>
+                        <td>@item.BeginningMileage</td>
+                        <td>@item.EndingMileage</td>
+                        @*<td>@item.DriverSignature</td>*@
+
+                        @*<td>@item.SupervisorSignature</td>*@
+
+
+
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

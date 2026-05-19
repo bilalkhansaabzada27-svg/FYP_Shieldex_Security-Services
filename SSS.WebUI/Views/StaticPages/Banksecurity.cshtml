@@ -1,0 +1,325 @@
+﻿
+@{
+    ViewBag.Title = "Banksecurity";
+}
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bank Security Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /*      body {
+                            margin: 0;
+                            font-family: Arial, sans-serif;
+                            color: #1a1a1a;
+                        }
+                */
+        section {
+            padding: 60px 20px;
+        }
+
+        .hero {
+            background: #111;
+            color: #fff;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+            }
+
+            .hero p {
+                max-width: 700px;
+                margin: 0 auto 30px;
+                font-size: 1.2rem;
+            }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-red {
+            background: white;
+            color: #f8b604;
+        }
+
+            .btn-red:hover {
+                background: black;
+            }
+
+        .btn-light {
+            background: #fff;
+            color: #111;
+            border: 1px solid #ddd;
+        }
+
+            .btn-light:hover {
+                background: #f3f3f3;
+            }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+            .card i {
+                font-size: 2rem;
+                margin-bottom: 10px;
+            }
+
+
+        /*            ul li {
+                        margin: 10px 0;
+                    }
+
+        */
+        .bg-light {
+            background: #f9f9f9;
+        }
+
+        .bg-yellow {
+            background: #f8b604 !important;
+            color: #fff;
+        }
+    </style>
+
+
+    <style>
+        .row-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            /*            max-width: 1000px;
+        */ margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card-seconds {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+            .card-seconds:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+            }
+
+            .card-seconds .Heads p {
+                font-size: 16px;
+                color: #374151;
+                font-weight: 500;
+                line-height: 1.5;
+                margin: 0;
+            }
+        .Securebank {
+            border: 1px solid #f8b604;
+            border-radius: 15px;
+            color: #f8b604;
+            border-left-width: 10px;
+            border-left-color: #f8b604;
+            padding: 15px 10px;
+        }
+        @@media only screen and (max-width: 768px) {
+            .Security_Expert{
+                margin-top:10px !important;
+            }
+        }
+    </style>
+
+
+
+
+</head>
+@*<body>*@
+<!-- Hero Section -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Bank Security</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">Home</a> / Bank Security
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<section class="hero">
+        <h1>Secure Banking Environments with Trusted Shieldex Security Professionals</h1>
+        <p>Delivering vigilance, professionalism, and peace of mind for banks, ATMs, and financial institutions.</p>
+        <a href="~/Home/Index#quotation" class="btn btn-red">Request a Free Security Assessment</a>
+        <a href="~/contact-us" class="btn btn-light">Contact Us Today</a>
+    </section>*@
+
+<!-- Why Bank Security Matters -->
+
+<div class="col-md-12">
+    <div class="row">
+        <div class="col-md-6">
+            <section class="text-center">
+                <h2>Why Bank Security Matters</h2>
+                <p>
+                    While advanced technology, such as CCTV cameras, plays a crucial role in surveillance, it may not serve as a deterrent as would a physical security presence or prevent a crime in progress. Visible, well-trained security officers remain the strongest deterrent against theft, fraud, and violent incidents in banks and ATM locations across New York City.
+                </p>
+                <p>
+
+                    Shieldex Security officers go beyond being just a “presence.” They serve as vigilant protectors—trained to detect suspicious behavior, respond to threats, and maintain order while enhancing customer confidence inside your branch and ATM location.
+                </p>
+                <div class="Securebank">
+                    <h3 style="color: #f8b604;">
+                        Secure Your Bank with Shieldex Security
+                    </h3>
+                    <p>Protect your reputation, assets, and community trust with a security team that understands the high stakes of banking security.</p>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-6">
+            <img src="~/Uploads/GuardPhoto/bankSecurity.jpg" style="width:100%;" alt="Bank Image" />
+        </div>
+    </div>
+</div>
+<!-- Service Highlights -->
+<section class="bg-light">
+    <div class="grid grid-4">
+        <div class="card">
+            <i class="fa-solid fa-lock" style="color: #f8b604;"></i>
+            <h3>Professional Deterrence & Vigilance</h3>
+            <p>Visible, uniformed Swiftex officers deter theft, robbery, and fraud by maintaining constant vigilance in lobbies, vault areas, and ATM zones.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-shield" style="color: #f8b604;"></i>
+            <h3>Customer-Focused Security Guards</h3>
+            <p>Our guards are trained in customer service—welcoming clients, guiding visitors, and ensuring the banking hall remains orderly and safe.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-bolt" style="color: #f8b604;"></i>
+            <h3>Emergency Response & Crisis Management</h3>
+            <p>From de-escalating hostile situations to handling emergencies, our trained guards respond swiftly to protect staff, customers, and assets.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-university" style="color: #f8b604;"></i>
+            <h3>ATM Protection & Monitoring</h3>
+            <p>We provide 24/7 ATM security—ensuring machines remain safe, reporting outages, deterring loitering, and protecting customers after hours.</p>
+        </div>
+    </div>
+</section>
+
+<section class="text-center">
+    <h2>Professional and Customer-Focused Guards</h2>
+    <p>
+        At Shieldex Security, we believe every interaction matters. Our guards are trained not only in safety and crisis response but also in customer service excellence.
+    </p>
+    <div class="row-cards">
+        <div class="card-seconds">
+            <div class="Heads">
+                <p>Greeting and assisting customers with directions</p>
+            </div>
+        </div>
+        <div class="card-seconds">
+            <div class="Heads">
+                <p>Guiding first-time visitors to the right counters or service desks</p>
+            </div>
+        </div><div class="card-seconds">
+            <div class="Heads">
+                <p>Answering basic questions and helping streamline queues</p>
+            </div>
+        </div><div class="card-seconds">
+            <div class="Heads">
+                <p>Maintaining a professional, approachable demeanor at all times</p>
+            </div>
+        </div>
+    </div>
+    <p>By combining <strong>security expertise with customer service skills</strong>, our guards enhance the banking experience while ensuring the safety of your staff and clients.</p>
+</section>
+
+@*<div class="col-md-12">
+    <div class="row">
+        <div class="col-md-6">
+            <section class="text-center">
+                <h2>
+                    ATM Security & Customer Protection
+
+                </h2>
+                <p>
+                    ATMs are often the most vulnerable areas of a bank, especially after hours. Shieldex Security ensures safety and order around ATM facilities by:
+                </p>  <ul>
+    <li>Monitoring for power outages or cash shortages and alerting authorities</li>
+    <li>		Deterring theft, vandalism, or attempted robberies</li>
+    <li>		Preventing loitering or misuse of ATM spaces as sleeping areas</li>
+    <li>		Providing customers peace of mind during late-night or off-hour transactions</li>
+</ul>
+                <p>
+                    With Swiftex on-site, customers can access their money securely at any time of day.
+                </p>
+            </section>
+        </div>
+        <div class="col-md-6">
+            <img src="~/Uploads/GuardPhoto/banksecurity7.jpg" style="width:100%;" alt="Bank Image" />
+        </div>
+    </div>
+</div>*@
+
+
+<section class="text-center">
+    <h2>Why Choose Shieldex Security for Banks?</h2>
+    <ul>
+        <li><i class="fa fa-check" style="color: #00c553"></i> Trained guards specializing in financial institution security</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i> Strong emphasis on customer service and professionalism</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i> Vigilant monitoring and rapid response to incidents</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i> Proven strategies to deter theft, fraud, and disruption</li>
+        @*<li><i class="fa fa-check" style="color: #00c553"></i> Work seamlessly with law enforcement when required</li>*@
+    </ul>
+</section>
+
+
+<!-- How Guards Support -->
+@*<section class="text-center">
+        <h2>How Shieldex Security Guards Support Your Bank</h2>
+        <ul>
+            <li><i class="fa fa-check" style="color: #00c553"></i> Maintain order in banking halls</li>
+            <li><i class="fa fa-check" style="color: #00c553"></i> Deter and prevent theft, fraud, and robbery</li>
+            <li><i class="fa fa-check" style="color: #00c553"></i> Provide exceptional first impressions through professional interaction</li>
+            <li><i class="fa fa-check" style="color: #00c553"></i> Monitor ATMs and assist customers during off-hours</li>
+            <li><i class="fa fa-check" style="color: #00c553"></i> Work seamlessly with law enforcement when required</li>
+        </ul>
+    </section>*@
+
+<!-- Call to Action -->
+<section class="bg-yellow text-center">
+    <h2>Ready to Strengthen Your Bank’s Security?</h2>
+    <p>Protect your financial institution with Swiftex’s professional banking security solutions.</p>
+    <a href="~/Home/Index#quotation" class="btn btn-red">Request a Free Security Assessment</a>
+    <a href="~/contact-us" class="btn btn-light Security_Expert">Talk to a Security Expert</a>
+</section>
+

@@ -1,0 +1,480 @@
+﻿@using SSS.Common
+@using System.Configuration
+@using SSS.WebUI.Security
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title>@ViewBag.Title | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    @*<link rel="icon" src="@Url.Content("~/Content/sss_img/FAV-Icon.png")" />*@
+    @*<link rel="icon" href="~/FAV-Icon.png" />*@
+    <link rel="icon" href="@ConfigurationManager.AppSettings["favicon"]" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/css/cloud-admin.css")">
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/css/themes/default.css")" id="skin-switcher">
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/css/responsive.css")">
+    <link href="@Url.Content("~/Content/font-awesome.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Common/css/themes/default.css")" rel="stylesheet" />
+    <!-- DATE RANGE PICKER -->
+    <!-- JQUERY UI-->
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/jquery-ui-1.10.3.custom/css/custom-theme/jquery-ui-1.10.3.custom.min.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/bootstrap-daterangepicker/daterangepicker-bs3.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/select2/select2.min.css")" />
+    <!-- UNIFORM -->
+
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/uniform/css/uniform.default.min.css")" />
+    <!-- DATE PICKER -->
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/datepicker/themes/default.min.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/datepicker/themes/default.date.min.css")" />
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/Common/js/datepicker/themes/default.time.min.css")" />
+    <!-- DATA TABLES -->
+    <link href="@Url.Content("~/LiveCDN/jquery.dataTables.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/LiveCDN/buttons.dataTables.min.css")" rel="stylesheet" />
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel='stylesheet' type='text/css'>
+
+    <!-- JQUERY -->
+    <script src="@Url.Content("~/Common/js/jquery/jquery-2.0.3.min.js")"></script>
+    <!-- JQUERY UI-->
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+    <link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+    <script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+    <script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+    <script src="@Url.Content("~/Common/js/jquery-ui-1.10.3.custom/js/jquery-ui-1.10.3.custom.min.js")"></script>
+    <script src="~/Scripts/jquery.blockUI.min.js"></script>
+    <script src="@Url.Content("~/LiveCDN/bootstrap-select.min.js")"></script>
+    <link href="@Url.Content("~/LiveCDN/bootstrap-select.min.css")" rel="stylesheet" />
+    <script src="@Url.Content("~/LiveCDN/jquery.canvasjs.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/LiveCDN/toastr.min.js")"></script>
+    <link href="@Url.Content("~/LiveCDN/toastr.min.css")" rel="stylesheet">
+
+    <script>
+        $(document).ajaxStart($.blockUI).ajaxStop($.unblockUI);
+    </script>
+    <link href="@Url.Content("~/Content/colourScheme.css")" rel="stylesheet" />
+    @{
+        //int userType = 0;
+        //if (Session[SessionKeyItems.LoginUserTypeID] != null)
+        //{
+        //    userType = Convert.ToInt32(Session[SessionKeyItems.LoginUserTypeID]);
+        //}
+        //int GuardsTypeID = 0;
+        //if (Session[SessionKeyItems.GuardsTypeID] != null)
+        //{
+        //    GuardsTypeID = Convert.ToInt32(Session[SessionKeyItems.GuardsTypeID]);
+        //}
+
+        int userType = CookieHandler.LoginUserTypeID;
+        int GuardsTypeID = CookieHandler.GuardsTypeID;
+
+    }
+    @*//important*@
+    @*<script type="text/javascript">
+            $(document).ready(function () {
+                var branch = '@Convert.ToString(HttpContext.Current.Session[SessionKeyItems.BranchID])';
+                if (branch > 0) {
+                    //toastr.success('Welcome', 'Thanks!', { timeOut: 5000 })
+                } else {
+                    toastr.error('Please Select Branch, Thanks.', 'Branch!', { timeOut: 5000 })
+                }
+             });
+        </script>*@
+
+
+    <style>
+        .sidebar-menu > ul {
+            margin-top: -20px !important;
+        }
+
+        .box.border .box-body.big, .box.solid .box-body.big {
+            padding: 15px 25px;
+        }
+
+        .form-control:focus {
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 6px rgb(203 203 203 / 60%) !important;
+        }
+
+        button.dt-button {
+            background: none !important;
+            color: black !important;
+            font-size: 0.8em !important;
+        }
+
+        .buttons-copy::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f0c5";
+            font-weight: 900;
+            margin-right: 5px;
+        }
+
+        .buttons-csv::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f6dd"; /* Unicode for CSV icon */
+            font-weight: 900;
+            color: #3b83bd; /* Blue color for CSV */
+            margin-right: 5px;
+        }
+
+        .buttons-excel::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f1c3"; /* Unicode for Excel icon */
+            font-weight: 900;
+            color: #217346; /* Green color for Excel */
+            margin-right: 5px;
+        }
+
+        .buttons-pdf::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f1c1"; /* Unicode for PDF icon */
+            font-weight: 900;
+            color: #d9534f; /* Red color for PDF */
+            margin-right: 5px;
+        }
+
+        .buttons-print::before {
+            font-family: "Font Awesome 5 Free";
+            content: "\f02f"; /* Unicode for Print icon */
+            font-weight: 900;
+            color: #5a5a5a; /* Grey color for Print */
+            margin-right: 5px;
+        }
+
+
+        button.dt-button:hover:not(.disabled), div.dt-button:hover:not(.disabled), a.dt-button:hover:not(.disabled) {
+            color: black !important;
+        }
+
+        #page {
+            overflow-x: clip
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="navbar clearfix" id="header">
+        <div class="container">
+            <div class="navbar-brand" style="text-align:center;">
+                <!-- COMPANY LOGO -->
+
+
+                @if (GuardsTypeID == (int)EnumguardType.SecurityGuards)
+                {
+                    <a href="/ManageGuardsLeave/LoadScheduleDetailGuardAndClient" style="color:white !important;">
+                        Dashboard
+                        @*<img src="~/logo.png" alt="Logo" class="img-responsive" height="30">*@
+                    </a>
+                }
+                else if (GuardsTypeID == (int)EnumguardType.DispatchersOrDispatchManger)
+                {
+                    <a href="/ManageDashboard/Dispatchers" style="color:white !important;">
+                        Dashboard
+
+                    </a>
+                }
+                else if (GuardsTypeID == (int)EnumguardType.ShiftSupervisors)
+                {
+                    <a href="/ManageDashboard/ShiftSupervisors" style="color:white !important;">
+                        Dashboard
+
+                    </a>
+                }
+                else if (GuardsTypeID == (int)EnumguardType.FieldSupervisors)
+                {
+                    <a href="/ManageDashboard/FieldSupervisors" style="color:white !important;">
+                        Dashboard
+
+                    </a>
+                }
+                else if (userType == (int)EnumUserTypes.Client)
+                {
+                    <a href="/ClientDashboard/Index" style="color:white !important;">
+                        Dashboard
+
+                    </a>
+                }
+                else
+                {
+                    <a href="/ManageDashboard/Index" style="color:white !important;">
+                        Dashboard
+
+                    </a>
+                }
+                <!-- /COMPANY LOGO -->
+                <!-- TEAM STATUS FOR MOBILE -->
+                <div class="visible-xs">
+                    <a href="#" class="team-status-toggle switcher btn dropdown-toggle">
+                        <i class="fa fa-users"></i>
+                    </a>
+                </div>
+                <!-- /TEAM STATUS FOR MOBILE -->
+                <!-- SIDEBAR COLLAPSE -->
+
+                <div id="sidebar-collapse" class="sidebar-collapse btn">
+                    <i class="fa fa-bars"
+                       data-icon1="fa fa-bars"
+                       data-icon2="fa fa-bars"></i>
+                </div>
+                <!-- /SIDEBAR COLLAPSE -->
+            </div>
+            <!-- NAVBAR LEFT -->
+            @if (userType == (int)EnumUserTypes.Organization || userType == (int)EnumUserTypes.SuperAdmin)
+            {
+                <ul class="nav navbar-nav pull-left hidden-xs" id="navbar-left">
+
+
+                    @{
+                        //Important
+                        if (ConfigurationManager.AppSettings["IsAllMenusEnable"].ToString() == "1")
+                        {
+                            Html.RenderAction("OrganizationList", "ManageOrganization");
+                        }
+                    }
+
+                </ul>
+            }
+
+            <!-- /NAVBAR LEFT -->
+            <!-- BEGIN TOP NAVIGATION MENU -->
+            <ul class="nav navbar-nav pull-right">
+
+                <!-- BEGIN INBOX DROPDOWN -->
+                <!--NOTIFICATIONS-->
+                @{
+                    Html.RenderAction("Notification", "ManageDashboard");
+                }
+                <!--MESSAGES-->
+                @{
+                    Html.RenderAction("SystemMessages", "ManageDashboard");
+                }
+                <!--OLD REMINDER CODES-->
+                @*@{
+                        //Important
+                        if (Session[SessionKeyItems.LoginUserID] != null && ConfigurationManager.AppSettings["IsAllMenusEnable"].ToString() == "1")
+                        {
+                            Html.RenderAction("RemindersDueNotification", "ManageReminders");
+                        }
+                    }
+                    @{
+                        //Important
+                        if (Session[SessionKeyItems.LoginUserID] != null && ConfigurationManager.AppSettings["IsAllMenusEnable"].ToString() == "1")
+                        {
+                            Html.RenderAction("RemindersNotification", "ManageReminders");
+                        }
+
+                    }*@
+                <!-- END INBOX DROPDOWN -->
+                <!-- BEGIN USER LOGIN DROPDOWN -->
+                <li class="dropdown user" id="header-user">
+
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        @*@if (Session[SessionKeyItems.LoginUserPhoto] != null)
+                            {
+                                string image = Session[SessionKeyItems.LoginUserPhoto].ToString();
+                                if (File.Exists(Server.MapPath("~/Uploads/UserProfile/" + image)))
+                                {
+                                    <img alt="" src="~/Uploads/UserProfile/@image" />
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" />
+                                }
+                            }
+                            else
+                            {
+                                <img alt="" src="~/Images/noImage.jpg" />
+                            }
+                            @if (Session[SessionKeyItems.LoginUserID] != null)
+                            {
+                                string name = Session[SessionKeyItems.LoginUserName] as string;
+                                <span class="username">@name</span>
+                            }*@
+                        @if (CookieHandler.LoginUserPhoto != null)
+                        {
+                            string image = CookieHandler.LoginUserPhoto.ToString();
+                            if (File.Exists(Server.MapPath("~/Uploads/UserProfile/" + image)))
+                            {
+                                <img alt="" src="~/Uploads/UserProfile/@image" />
+                            }
+                            else
+                            {
+                                <img alt="" src="~/Images/noImage.jpg" />
+                            }
+                        }
+                        else
+                        {
+                            <img alt="" src="~/Images/noImage.jpg" />
+                        }
+                        @if (CookieHandler.LoginUserId > 0)
+                        {
+                            string name = CookieHandler.LoginUserName as string;
+                            <span class="username">@name</span>
+                        }
+                        <i class="fa fa-angle-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="~/Home/mylocation"><i class="fa fa-cog"></i> Enable my Location</a></li>
+                        @if (userType == (int)EnumUserTypes.SuperAdmin || userType == (int)EnumUserTypes.Organization || userType == (int)EnumUserTypes.Branch)
+                        {
+                            <li><a href="~/ManageUsers/EditProfile"><i class="fa fa-cog"></i> Edit Account</a></li>
+                        }
+                        <li><a href="~/Home/Logout"><i class="fa fa-power-off"></i> Log Out</a></li>
+                    </ul>
+                </li>
+                <!-- END USER LOGIN DROPDOWN -->
+            </ul>
+            <!-- END TOP NAVIGATION MENU -->
+        </div>
+        <!-- TEAM STATUS -->
+        @{
+            Html.RenderAction("LocationsList", "ManageLocations");
+        }
+        <!-- /TEAM STATUS -->
+    </header>
+
+    @if (userType == (int)EnumUserTypes.SuperAdmin)
+    {
+        {
+            Html.RenderAction("Index", "ManageProceedNow");
+        }
+    }
+    @if (userType == (int)EnumUserTypes.Organization)
+    {
+        {
+            Html.RenderAction("Locations", "ManageProceedNow");
+        }
+    }
+
+    <!--/HEADER -->
+    <!-- PAGE -->
+    <section id="page">
+        <!-- SIDEBAR -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-menu nav-collapse">
+                @*<div class="divide-20"></div>*@
+                @{
+                    Html.RenderAction("Menu2", "Home");
+                }
+            </div>
+        </div>
+
+        @*<div id="sidebar" class="sidebar">
+                <div class="sidebar-menu nav-collapse">
+                    <div class="divide-20"></div>
+                    @{
+                        Html.RenderAction("Menu", "Home");
+                    }
+                </div>
+            </div>*@
+        @*@{
+                Html.RenderAction("DesignedMenu", "Home");
+            }*@
+        <!-- /SIDEBAR -->
+        <div id="main-content">
+            <!-- SAMPLE BOX CONFIGURATION MODAL FORM-->
+            @*<div class="modal fade" id="box-config" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                <h4 class="modal-title">Box Settings</h4>
+                            </div>
+                            <div class="modal-body">
+                                Here goes box setting content.
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+            <div class="container">
+                <div class="row">
+                    <div id="content" class="col-lg-12">
+                        @RenderBody()
+                        @*<div class="footer-tools">
+                                <span class="go-top">
+                                    <i class="fa fa-chevron-up"></i> Top
+                                </span>
+                            </div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--/PAGE -->
+    <!-- JAVASCRIPTS -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <!-- BOOTSTRAP -->
+    <script src="@Url.Content("~/Common/bootstrap-dist/js/bootstrap.min.js")"></script>
+    <!-- DATE RANGE PICKER -->
+    <script src="@Url.Content("~/Common/js/bootstrap-daterangepicker/moment.min.js")"></script>
+    <!-- DATE PICKER -->
+    <script type="text/javascript" src="@Url.Content("~/Common/js/datepicker/picker.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Common/js/datepicker/picker.date.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Common/js/datepicker/picker.time.js")"></script>
+    <!-- SLIMSCROLL -->
+    <script type="text/javascript" src="@Url.Content("~/Common/js/jQuery-slimScroll-1.3.0/jquery.slimscroll.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Common/js/jQuery-slimScroll-1.3.0/slimScrollHorizontal.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Common/js/select2/select2.min.js")"></script>
+    <!-- UNIFORM -->
+    <script type="text/javascript" src="@Url.Content("~/Common/js/uniform/jquery.uniform.min.js")"></script>
+
+    <!-- COOKIE -->
+    <script type="text/javascript" src="@Url.Content("~/Common/js/jQuery-Cookie/jquery.cookie.min.js")"></script>
+    <!-- DATA TABLES -->
+    <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
+    <!-- CUSTOM SCRIPT -->
+    <script src="@Url.Content("~/Common/js/script.js")"></script>
+
+    @*<script src="@Url.Content("~/Scripts/CommonScripts/inactivity-logout.js")"></script>*@
+    <!-- BLOCK UI -->
+    @*<script type="text/javascript" src="@Url.Content("~/Commona/js/jQuery-BlockUI/jquery.blaockUI.min.js")"></script>*@
+    <style>
+        .fa-asterisk {
+            color: #C07270;
+            font-size: 6px
+        }
+    </style>
+    <script>
+        jQuery(document).ready(function () {
+            App.setPage("widgets_box");  //Set current page
+            App.init(); //Initialise plugins and elements
+        });
+    </script>
+
+    <!-- /JAVASCRIPTS -->
+
+    <script>
+    $(document).ready(function() {
+        var timeout;
+
+        function resetTimer() {
+            clearTimeout(timeout);
+            timeout = setTimeout(function() {
+                window.location.href = '@Url.Action("Logout", "Home" , new { msg = "You've been logged out because of inactivity." })';
+            }, 3600000); // 1 hours in milliseconds
+        }
+
+        // Reset the timer on user interaction
+        $(document).on('mousemove keypress click', resetTimer);
+
+        // Initialize the timer when the page loads
+        resetTimer();
+    });
+    </script>
+
+
+
+</body>
+</html>

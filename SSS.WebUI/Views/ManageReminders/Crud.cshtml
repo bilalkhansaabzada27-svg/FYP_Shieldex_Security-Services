@@ -1,0 +1,140 @@
+﻿@using  SSS.Common
+@model SSS.Common.DTO.ReminderDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+    <!-- DATE PICKER -->
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+        <!-- BASIC -->
+        <div class="box border orange">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Reminder</h4>
+                <div class="tools hidden-xs">
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body big">
+                @using (Html.BeginForm("Crud", "ManageReminders", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+                {
+                    @Html.HiddenFor(a => a.ReminderId)
+                    @Html.HiddenFor(a => a.IsDeleted)
+                    @Html.HiddenFor(a => a.ProfileId)
+                    @Html.HiddenFor(a => a.CreatedDate)
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Reminder<i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-4">
+                                @Html.TextBoxFor(a => a.EventName, new { @class = "form-control", @type = "text", @placeholder = "Title" })
+                                @Html.ValidationMessageFor(a => a.EventName, "", new { @class = "text text-danger" })
+                            </div>
+                            <label class="col-sm-1 control-label">Status<i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-2">
+                                @Html.DropDownListFor(a => a.ReminderStatusID, (IEnumerable<SelectListItem>)ViewBag.ReminderStatus,  new { @class = "form-control" })
+                            </div>
+                            <label class="col-sm-1 control-label">Amount</label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.Amount, new { @class = "form-control", @type = "number" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Start Date<i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.StartDate, new { @class = "form-control datepicker", @type = "text" })
+                            </div>
+                        
+                            <label class="col-sm-2 control-label">End Date<i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.EndDate, new { @class = "form-control datepicker", @type = "text" })
+                            </div>
+                            <label class="col-sm-2 control-label">Scanned</label>
+                            <div class="col-sm-2">
+                               @Html.TextBoxFor(a => a.ScannedCopyPosted, new { @class = "form-control", @type = "file" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Detail</label>
+                            <div class="col-sm-8">
+                                @Html.TextAreaFor(a => a.EventDetail, new { @class = "form-control", @rows = "3", @type = "text" })
+                                @Html.ValidationMessageFor(a => a.EventDetail, "", new { @class = "text text-danger" })
+                            </div>
+                        
+
+                            <div class="col-md-2">
+                                <div class="form-group pull-right">
+                                    <div class="col-sm-12">
+                                        @if (Model.ReminderId > 0)
+                {
+                                            <img src="~/Uploads/Reminders/@Model.ScannedCopy" id="blah" style="width:100px;height:100px" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                                        }
+                                        <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group pull-right">
+
+                                    <div class="col-sm-12">
+                                        <button type="submit" class="btn btn-success">Save</button>
+                                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        }
+                    </div>
+        </div>
+        <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Reminder.js"></script>
+    <!-- DATE PICKER -->
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#ScannedCopyPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>

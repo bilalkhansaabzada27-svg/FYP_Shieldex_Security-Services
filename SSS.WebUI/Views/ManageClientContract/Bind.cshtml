@@ -1,0 +1,132 @@
+﻿@using  SSS.Common
+@model IEnumerable<SSS.EF.ClientsContractList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/ClientContract.js"></script>
+<!-- EXPORT TABLES -->
+
+<div class="row">
+        <!-- BOX -->
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-table"></i>Client Contract</h4>
+                <div class="tools hidden-xs">
+                    <a  onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Create New Client Contract</i>
+                    </a>
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"> Reload</i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body">
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Code</th>
+                            <th>Client</th>
+                            <th>Contact_Person</th>
+                            <th>Mobile</th>
+                            <th>Phone</th>
+                            @*<th>Hours</th>
+                            <th>Guards Day</th>
+                            <th>Guards Night</th>
+                            <th>Total Guards</th>
+                            <th>GST</th>
+                            <th>With_Hold_Tax</th>
+                            <th>Tax Type</th>*@
+                            <th>Contract_Start</th>
+                            <th>Contract_End</th>
+                            <th>Contract_Status</th>
+                            <th>Remarks</th>
+                            @*<th>Copy</th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                            @foreach (var item in Model)
+                            {
+                                int NumberOfGuardsInDay = 0;
+                                int NumberOfGuardsInNight = 0;
+                                if (item.NumberOfGuardsInDay!=null)
+                                {
+                                    int.TryParse(item.NumberOfGuardsInDay.Value.ToString(), out NumberOfGuardsInDay);
+
+                                }
+
+                                if (item.NumberOfGuardsInNight != null)
+                                {
+                                    int.TryParse(item.NumberOfGuardsInNight.Value.ToString(), out NumberOfGuardsInNight);
+
+                                }
+
+
+                                int totalGuard = 0;// item.NumberOfGuardsInDay.Value + item.NumberOfGuardsInNight.Value;
+
+
+                                totalGuard = NumberOfGuardsInDay + NumberOfGuardsInNight;
+
+                                <tr class="gradeX">
+                                    <td>
+                                        <button onclick="Crud(@item.Clients_Contract_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                                    </td>
+                                    <td>@item.ClientCode</td>
+                                    <td>@item.Title</td>
+                                    <td>@item.ContactPerson</td>
+                                    <td>@item.ContactPersonMobile</td>
+                                    <td>@item.Phone</td>
+                                    @*<td>@item.HoursRequired</td>
+                                    <td>@item.NumberOfGuardsInDay</td>
+                                    <td>@item.NumberOfGuardsInNight</td>
+                                    <td>@totalGuard</td>
+                                    <td>@item.GST</td>
+                                    <td>@item.WithHoldTax</td>
+                                    <td>@item.TaxType</td>*@
+                                    <td>@item.StartingDate.ToString(BusinessManager.GenralDateForamt())</td>
+                                    <td>@item.EndingDate.ToString(BusinessManager.GenralDateForamt())</td>
+                                    <td>@item.Contract_Status_Title</td>
+                                    <td>@item.Remarks</td>
+                                    @*<td>
+                                        @if (item.UploadCopy != null)
+                                        {
+                                            string image = item.UploadCopy;
+                                            if (File.Exists(Server.MapPath("~/Uploads/ClientContract/" + image)))
+                                            {
+                                                <img alt="" src="~/Uploads/ClientContract/@image" width="70" />
+                                            }
+                                            else
+                                            {
+                                                <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                        }
+                                    </td>*@
+
+                                </tr>
+                            }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

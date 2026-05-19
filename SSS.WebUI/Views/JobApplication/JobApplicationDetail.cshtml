@@ -1,0 +1,283 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.JobApplication
+@{
+    ViewBag.Title = "Form Details";
+}
+
+<style>
+    /* Center the form */
+    .container {
+       padding:10px;
+    }
+
+    h2,legend{
+        font-weight:bold;
+    }
+
+    /* Style for the form details */
+    .detail-box {
+        margin-bottom: 10px;
+        background-color: #f9f9f9;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    
+
+    /* Style for detail labels */
+    .detail-label {
+        font-weight: 600;
+        font-size:18px;
+    }
+
+    /* Style for detail values */
+    .detail-value {
+        margin-bottom: 10px;
+    }
+    .view-btn {
+        
+        display:flex;
+        justify-content:end;
+    }
+   
+    button {
+        background: #fca713;
+        border: none;
+        padding: 5px 13px;
+        border-radius: 5px;
+
+    }
+    button:hover{
+
+    }
+   
+</style>
+
+<section class="cleaning-content-block checkout-form-area quotation-sec" id="quotation">
+
+    <div class="container detail-box">
+        <div class="text-center">
+            <h2>Job Application</h2>
+        </div>
+        <hr />
+        <div class="view-btn">
+            @if (!string.IsNullOrEmpty(Model.ImageUpload))
+            {
+                <div class="text-end">
+                    <button>
+                        <a href="@Url.Content("~/Uploads/GuardPhoto/" + Model.ImageUpload)" target="_blank">View Attachment</a>
+                    </button> &emsp;
+
+                </div>
+
+            }
+
+        </div>
+        <div class="row">
+
+
+            <fieldset>
+                <legend>Contact Details:</legend>
+                <div class="col-md-6">
+                    <div class="detail-label">First Name: </div>
+                    <div class="detail-value">@Model.FirstName</div>
+
+                    <div class="detail-label">Phone Number: </div>
+                    <div class="detail-value">@Model.PhoneNumber</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-label">Last Name: </div>
+                    <div class="detail-value">@Model.LastName</div>
+                    <div class="detail-label">Email Address: </div>
+                    <div class="detail-value">@Model.EmailAddress</div>
+                </div>
+
+            </fieldset>
+        </div>
+        <div class="row">
+            <fieldset>
+                <legend>Other Details:</legend>
+                <div class="col-md-6">
+                    <div class="detail-label">Eligible to work in the United States:</div>
+                    <div class="detail-value">@Model.EligibleToWorkInUS</div>
+                    <div class="detail-label">Preferred shifts:</div>
+                    <div class="detail-value">@Model.PreferredShifts</div>
+                    <div class="detail-label">Fired from a job:</div>
+                    <div class="detail-value">@Model.FiredFromJob</div>
+                    <div class="detail-label">Fired details:</div>
+                    <div class="detail-value">@Model.FiredDetails</div>
+                    <div class="detail-label">Work experience:</div>
+                    <div class="detail-value">@Model.WorkExperience</div>
+                    <div class="detail-label">Felony record:</div>
+                    <div class="detail-value">@Model.FelonyRecord</div>
+                </div>
+                <div col-md-6>
+                    <div class="detail-label">Current address:</div>
+                    <div class="detail-value">@Model.CurrentAddress</div>
+                    <div class="detail-label">Security guard license:</div>
+                    <div class="detail-value">@Model.SecurityGuardLicense</div>
+                    <div class="detail-label">Willing to work night shift:</div>
+                    <div class="detail-value">@Model.WillingToWorkNightShift</div>
+                    <div class="detail-label">Reason for wanting to work as a security guard:</div>
+                    <div class="detail-value">@Model.ReasonForSecurityGuardJob</div>
+                    <div class="detail-label">Security skills:</div>
+                    <div class="detail-value">@Model.SecuritySkills</div>
+                    <div class="detail-label">Licenses owned:</div>
+                    <div class="detail-value">@Model.LicensesOwned</div>
+                </div>
+
+
+            </fieldset>
+        </div>
+        <div class="form-group pull-right">
+            
+            <a href="/JobApplication/Index" class="btn btn-danger">Back</a>
+        </div>
+    </div>
+
+    @*<div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12 detail-container">
+                <div class="detail-box">
+                    <div class="row page-header">
+                        <div class="col-md-8">
+                            <h2>Application Detail</h2>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="img-div text-center">
+                                @if (!string.IsNullOrEmpty(Model.ImageUpload))
+                                {
+                                    string fileExtension = Path.GetExtension(Model.ImageUpload).ToLower();
+                                    if (fileExtension == ".jpg" || fileExtension == ".jpeg" || fileExtension == ".png" || fileExtension == ".gif")
+                                    {
+                                        // If it's an image file
+                                        <img alt="" src="@Url.Content("~/Uploads/GuardPhoto/" + Model.ImageUpload)" class="ProfileImage" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center">
+                                            <button>
+                                                <a href="@Url.Content("~/Uploads/GuardPhoto/" + Model.ImageUpload)" target="_blank">View</a>
+                                            </button> &emsp;
+                                            <button> <a href="@Url.Content("~/Uploads/GuardPhoto/" + Model.ImageUpload)" download="ImageFileName">Download </a></button>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    // If no file uploaded
+                                    <img alt="" src="~/Images/noImage.jpg" class="ProfileImage" />
+                                }
+                            </div>
+                           
+                        </div>
+
+                    </div>
+                    
+                    <div class="row">
+                        
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">First Name:</div>
+                            <div class="detail-value">@Model.FirstName</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Last Name:</div>
+                            <div class="detail-value">@Model.LastName</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Eligible to work in the United States:</div>
+                            <div class="detail-value">@Model.EligibleToWorkInUS</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Preferred Shifts:</div>
+                            <div class="detail-value">@Model.PreferredShifts</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Fired from a job:</div>
+                            <div class="detail-value">@Model.FiredFromJob</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Fired Details:</div>
+                            <div class="detail-value">@Model.FiredDetails</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Work Experience:</div>
+                            <div class="detail-value">@Model.WorkExperience</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Felony Record:</div>
+                            <div class="detail-value">@Model.FelonyRecord</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Current Address:</div>
+                            <div class="detail-value">@Model.CurrentAddress</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Phone Number:</div>
+                            <div class="detail-value">@Model.PhoneNumber</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Email Address:</div>
+                            <div class="detail-value">@Model.EmailAddress</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Security Guard License:</div>
+                            <div class="detail-value">@Model.SecurityGuardLicense</div>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Willing to work night shift:</div>
+                            <div class="detail-value">@Model.WillingToWorkNightShift</div>
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Reason for wanting to work as a security guard:</div>
+                            <div class="detail-value">@Model.ReasonForSecurityGuardJob</div>
+                        </div>
+                    </div>
+                   
+                    <div class="row">
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Security Skills:</div>
+                            <div class="detail-value">@Model.SecuritySkills</div>
+                            
+                        </div>
+
+                        <div class="col-md-6 detail-item">
+                            <div class="detail-label">Licenses Owned:</div>
+                            <div class="detail-value">@Model.LicensesOwned</div>
+                        </div>
+                    </div>
+                    
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>*@
+   
+</section>

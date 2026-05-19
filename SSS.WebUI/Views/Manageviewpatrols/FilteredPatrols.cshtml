@@ -1,0 +1,24 @@
+﻿@model IEnumerable<SSS.Repo.Model.PatrolListByClientID>
+
+@{
+    ViewBag.Title = "FilteredPatrols";
+    Layout = null;
+}
+
+@foreach (var item in Model)
+{
+    <tr class="gradeX">
+        <td>
+            <a href="/Manageviewpatrols/PatrolMovementView?PatrolID=@item.PatrolID" class="btn btn-primary">
+                <i class="fa fa-eye"></i>
+            </a>
+        </td>
+        <td>@item.GuardName</td>
+        <td>@item.CreatedAt.ToString("d")</td>
+        <td>@(new DateTime().Add(item.PatrolStartTime).ToString("hh:mm tt"))</td>
+        <td>@(new DateTime().Add(item.PatrolEndTime).ToString("hh:mm tt"))</td>
+        <td>@item.Remarks</td>
+        <td>@item.UpdatedAt.ToString("d")</td>
+        <td>@item.PatrolStatus</td>
+    </tr>
+}

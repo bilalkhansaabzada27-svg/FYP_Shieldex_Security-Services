@@ -1,0 +1,71 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.GuardsLeaveBalanceDTO>
+@{
+    ViewBag.Title = "Bind Guard Leave Balance";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Leave Balance</h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="CrudGuardLeaveBalance(0)">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Guard Name</th>
+                        <th>ID Number</th>
+                        <th>Annual Leave Balance</th>
+                        <th>Sick Leave Balance</th>
+                        <th>Funeral Leave Balance</th>
+                        <th>Availed Annual Leaves</th>
+                        <th>Availed Sick Leaves</th>
+                        <th>Availed Funeral Leaves</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="CrudGuardLeaveBalance(@item.LeaveBalance_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+                            </td>
+                            <td>@item.GuardName</td>
+                            <td>@item.GuardCode</td>
+                            <td>@item.AnnualLeaveBalance</td>
+                            <td>@item.SickLeaveBalance</td>
+                            <td>@item.FuneralLeaveBalance</td>
+                            <td>@item.AvailedAnnualLeaves</td>
+                            <td>@item.AvailedSickLeaves</td>
+                            <td>@item.AvailedFuneralLeaves</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true
+        });
+    });
+</script>

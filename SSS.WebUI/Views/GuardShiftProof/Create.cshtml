@@ -1,0 +1,172 @@
+﻿@using SSS.Common
+@using System.Configuration
+@using SSS.WebUI.Security
+@model SSS.Repo.Model.GuardShiftProof
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+<style>
+    .shift-proof-img {
+        max-width: 60% !important;
+        max-height: 60% !important;
+    }
+    .big {
+        padding: 35px 35px 55px !important;
+    }
+    /* Disabled button styles */
+    .custom-button:disabled {
+        background-color: ##9dd9a5 !important; /* Light gray for disabled button */
+        cursor: not-allowed; /* Show not-allowed cursor */
+        opacity: 0.6; /* Slight transparency for visual feedback */
+    }
+</style>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i> Shift Proofs</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Create", "GuardShiftProof", FormMethod.Post, new { @name = "CrudShft", @id = "CrudShft", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.ShiftProofID)
+
+            <div class="form-group">
+                @*<label class="col-sm-2 control-label">Guard<i class="fa fa-asterisk"></i></label>
+        <div class="col-sm-4">
+            @Html.DropDownListFor(a => a.GuardID, (IEnumerable<SelectListItem>)ViewBag.ScheduleGuards, new { @class = "form-control selectpicker", @required = "required", @data_live_search = "true" })
+        </div>*@
+                <label class="col-sm-2 control-label">Shifts<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.clientshiftsdropdown, new { @class = "form-control selectpicker", @required = "required", @data_live_search = "true" })
+                </div>
+                <label class="col-sm-2 control-label">Proof Status<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.ProofStatus, new { @class = "form-control", @type = "text", @required = "required" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Latitude</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.Latitude, new { @class = "form-control", @type = "text", @id = "Latitude" })
+                    <span id="latitude-error" class="text-danger"></span>
+                </div>
+
+                <label class="col-sm-2 control-label">Longitude</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.Longitude, new { @class = "form-control", @type = "text", @id = "Longitude" })
+                    <span id="longitude-error" class="text-danger"></span>
+                </div>
+
+            </div>
+
+                <div class="form-group">
+                    <!-- Picture Upload -->
+                    <label class="col-sm-2 control-label">Picture<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        <input type="file" name="PostedPictureURL" id="pictureUpload" class="form-control" onchange="previewImage(event)" required = "required"/>
+                        @Html.HiddenFor(a => a.PictureURL, new { id = "PictureURL" })
+                    </div>
+
+                    <!-- Picture Preview -->
+                    <label class="col-sm-2 control-label">Preview</label>
+                    <div class="col-sm-4">
+                        <img id="picturePreview" class="shift-proof-img" src="~/Uploads/GuardPhoto/@Model.PictureURL" alt="Preview Image" style="max-width: 100%; height: auto; border: 1px solid #ccc; padding: 5px;" />
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        @*<button type="submit" class="btn btn-success">Save</button>*@
+                        <button type="submit" id="save-button" disabled class="btn btn-success custom-button">Save Changes</button>
+                        <button type="button" onclick="BindShiftProof()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/GuardShiftProof.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".selectpicker").selectpicker({});
+    });
+    // JavaScript to handle image preview
+    function previewImage(event) {
+        const input = event.target;
+        const file = input.files[0];
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                // Set the preview image src
+                document.getElementById('picturePreview').src = e.target.result;
+                // Set the hidden input value
+                document.getElementById('PictureURL').value = file.name; // Store file name (or modify as needed)
+            };
+            reader.readAsDataURL(file); // Read the file as a Data URL
+        }
+    }
+</script>
+<script>
+    $(document).ready(function () {
+        // Attach event handlers to input fields
+        $('#Longitude, #Latitude').on('input', function () {
+            validateCoordinates();
+        });
+
+        function validateCoordinates() {
+            var longitude = $('#Longitude').val().trim();
+            var latitude = $('#Latitude').val().trim();
+            var valid = true;
+
+            // Clear previous error messages
+            $('#longitude-error').text('');
+            $('#latitude-error').text('');
+
+            // Validate Longitude if not empty
+            if (longitude !== '') {
+                var longitudeValue = parseFloat(longitude);
+                if (isNaN(longitudeValue) || longitudeValue < -180 || longitudeValue > 180) {
+                    $('#longitude-error').text('Longitude must be between -180 and 180.');
+                    valid = false;
+                }
+            }
+
+            // Validate Latitude if not empty
+            if (latitude !== '') {
+                var latitudeValue = parseFloat(latitude);
+                if (isNaN(latitudeValue) || latitudeValue < -90 || latitudeValue > 90) {
+                    $('#latitude-error').text('Latitude must be between -90 and 90.');
+                    valid = false;
+                }
+            }
+
+            // Enable or disable the Save Changes button
+            $('#save-button').prop('disabled', !valid);
+        }
+
+        // Initial validation to ensure button state is correct
+        validateCoordinates();
+    });
+</script>

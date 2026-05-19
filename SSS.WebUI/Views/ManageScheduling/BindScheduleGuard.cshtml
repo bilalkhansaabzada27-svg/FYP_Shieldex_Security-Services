@@ -1,0 +1,129 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Common.DTO.ScheduleGuardDTO>
+@{
+    ViewBag.Title = "BindScheduleGuard";
+    Layout = null;
+}
+
+@*<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>*@
+
+<script src="~/Scripts/CommonScripts/Schedule.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Schedule Guard List</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Un Schedule" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" style="margin-top:4px;" onclick="SaveUnScheduleGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>ID Number</th>
+                        <th>Guard Name</th>
+                        @*<th>Father Name</th>*@
+                        @*<th>Phone</th>
+                        <th>Shift</th>*@
+                        @*<th>Assignment</th>*@
+                        <th>Date From</th>
+                        <th>Date To</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                @if (item.Photo != null)
+                                {
+                                    string image = item.Photo;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" style="width:70px;height:70px !important;" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;"/>
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;" />
+                                }
+                            </td>
+                            <td>@item.GuardCode</td>
+                            <td>@item.GuardName</td>
+                            @*<td>@item.FatherName</td>
+                            <td>@item.Phone</td>*@
+                            @*@if (item.GuardShiftsTypeId == Convert.ToInt32(EnumShiftTypes.MORNING))
+                            {
+                                <td>MORNING</td>
+                            }
+                            else if (item.GuardShiftsTypeId == Convert.ToInt32(EnumShiftTypes.AFTERNOON))
+                            {
+                                <td>AFTERNOON</td>
+                            }
+                            else if (item.GuardShiftsTypeId == Convert.ToInt32(EnumShiftTypes.OVERNIGHT))
+                            {
+                                <td>OVERNIGHT</td>
+                            }
+
+                            @if (item.AssignmentTypeId == Convert.ToInt32(EnumAssignmentTypes.Regular))
+                            {
+                                <td>Regular</td>
+                            }
+                            else if (item.AssignmentTypeId == Convert.ToInt32(EnumAssignmentTypes.Replacement))
+                            {
+                                <td>Replacement</td>
+                            }*@
+                            <td>@item.DateFrom.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>
+                                @item.DateTo.ToString(BusinessManager.GenralDateForamt())
+
+                            </td>
+                            <td>
+                                <button name="rmv" id="rmv" value="rmv" onclick="BindScheduleGuardRmv(@item.Guard_Id)" class="btn btn-danger rmv"><i class="fa fa-trash"></i></button>
+                                <button onclick="UnScheduleGuard(@item.Guard_Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+    "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+        var exist = '@TempData["Exist"]';
+    if (exist =='Already Added') {
+        debugger;
+        alert(exist);
+        }
+</script>

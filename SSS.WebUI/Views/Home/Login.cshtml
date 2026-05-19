@@ -1,0 +1,438 @@
+﻿@*Publish 23-may,2:30PM*@
+
+@model SSS.Common.DTO.LoginDTO
+@using System.Configuration;
+@{
+
+    string p = "";
+    if (ConfigurationManager.AppSettings["CompnayName"] != null)
+    {
+        p = ConfigurationManager.AppSettings["CompnayName"].ToString();
+    }
+
+    Layout = null;
+    string loginClass = string.Empty;
+    string forgotClass = string.Empty;
+    if (TempData["VisibleClassForgot"] == null)
+    {
+        loginClass = "visible";
+    }
+    else
+    {
+        forgotClass = TempData["VisibleClassForgot"] as string;
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title> @p| Login - Last update Nov 08 2024 AT 08 : 50 PM </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- STYLESHEETS --><!--[if lt IE 9]><script src="js/flot/excanvas.min.js"> </script><script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><script src="http://css3-mediaqueries-js.googlecode.com/svn/trunk/css3-mediaqueries.js"></script><![endif]-->
+    <link rel="stylesheet" type="text/css" href="~/Common/css/cloud-admin.css">
+
+    <link href="~/Common/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!-- DATE RANGE PICKER -->
+    <link rel="stylesheet" type="text/css" href="~/Common/js/bootstrap-daterangepicker/daterangepicker-bs3.css" />
+    <!-- UNIFORM -->
+    <link rel="stylesheet" type="text/css" href="~/Common/js/uniform/css/uniform.default.min.css" />
+    <!-- ANIMATE -->
+    <link rel="stylesheet" type="text/css" href="~/Common/css/animatecss/animate.min.css" />
+    <!-- FONTS -->
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+    <link rel="icon" href="~/FAV-Icon.png" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        });
+
+        function showPosition(position) {
+            var lat = position.coords.latitude;
+            var lon = position.coords.longitude;
+            // alert(lon);
+            document.getElementsByName('txtlat')[0].value = lat;
+            document.getElementsByName('txtlon')[0].value = lon;
+
+            //// Send the latitude and longitude to the server
+            //var xhr = new XMLHttpRequest();
+            //xhr.open('GET', '/Home/SaveLocation?latitude=' + lat + '&longitude=' + lon, true);
+            //xhr.setRequestHeader('Content-Type', 'application/json');
+            //xhr.setRequestHeader('RequestVerificationToken', getAntiForgeryToken());
+            //xhr.onload = function () {
+            //    if (xhr.status === 200) {
+            //        console.log('Location saved successfully');
+            //    } else {
+            //        console.log('Failed to save location');
+            //    }
+            //};
+            //xhr.send();
+        }
+
+        function showError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    alert("User denied the request for Geolocation.");
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    alert("Location information is unavailable.");
+                    break;
+                case error.TIMEOUT:
+                    alert("The request to get user location timed out.");
+                    break;
+                case error.UNKNOWN_ERROR:
+                    alert("An unknown error occurred.");
+                    break;
+            }
+        }
+
+        function getAntiForgeryToken() {
+            return document.querySelector('input[name="__RequestVerificationToken"]').value;
+        }
+    </script>
+
+    <style>
+        #logo a img {
+            width: 50%;
+        }
+
+        .login-text {
+            color: black !important;
+        }
+
+        .login-box {
+            margin: 0px !important;
+            padding-top: 43px !important;
+            border: 1px solid #f3efe6 !important;
+            background: #f3efe6;
+        }
+
+        #logo {
+            margin-top: 0 !important;
+        }
+
+        .remember-div {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-inp {
+            display: inline-block;
+            margin-right: 2px !important;
+        }
+
+        .btn-signIn {
+            background: #EFA832;
+        }
+
+        .login-helpers a {
+            color: black !important;
+        }
+
+        .bigintro {
+            color: black !important;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .btn-info {
+            background: #e69d37;
+        }
+
+        .remember-forget-div {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .login-helpers {
+            margin-top: 0 !important;
+            font-size: 12px;
+            margin-bottom: 10px !important;
+        }
+
+        .needhelp {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .pass-manage {
+            display: flex;
+            align-items: center
+        }
+        .login-box form span, .login-box-plain form span {
+            color: #CCCCCC;
+            display: block !important;
+            font-size: 16px;
+            height: 16px;
+            margin: 9px 2px 4px 10px;
+            position: absolute !important;
+            text-align: center;
+            width: 16px;
+            z-index: 1;
+            right: 70px;
+            cursor:pointer;
+        }
+    </style>
+
+    @if (ConfigurationManager.AppSettings["ShowWhatsappChatOnLogin"] != null && ConfigurationManager.AppSettings["ShowWhatsappChatOnLogin"].ToString() == "1")
+    {
+        <script>
+
+            var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?62326';
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = url;
+            var options = {
+          "enabled":true,
+          "chatButtonSetting":{
+              "backgroundColor":"#4dc247",
+              "ctaText":"",
+              "borderRadius":"25",
+              "marginLeft":"0",
+              "marginBottom":"50",
+              "marginRight":"50",
+              "position":"right"
+          },
+          "brandSetting":{
+              "brandName":"@ConfigurationManager.AppSettings["CompnayName"]",
+              "brandSubTitle":"Team Spirit - Building the safest society client by client.",
+              "brandImg": "@ConfigurationManager.AppSettings["LogoWhite"]",
+              "welcomeText":"Hi there!\nHow can I help you?",
+              "messageText":"Hello, I have a question about Security Guard Management Software",
+              "backgroundColor":"#0a5f54",
+              "ctaText":"Start Chat",
+              "borderRadius":"25",
+              "autoShow":false,
+              "phoneNumber": "@ConfigurationManager.AppSettings["WhatsappNumber"]"
+
+                }
+
+        };
+            s.onload = function() {
+                CreateWhatsappChatWidget(options);
+            };
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+        </script>
+    }
+</head>
+<body class="login" style="background:white; ">
+    <!-- PAGE -->
+    <section id="page">
+        <!-- HEADER -->
+        <header>
+            <!-- NAV-BAR -->
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div id="logo">
+                            <a href="/"><img src="@ConfigurationManager.AppSettings["LogoBlack"] " alt="logo name" /></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/NAV-BAR -->
+        </header>
+        <!--/HEADER -->
+        <!-- LOGIN -->
+        <section id="login_bg" class="@loginClass">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="login-box">
+                            @*<h2 class="bigintro login-text">Sign In</h2>*@
+                            @if (ViewBag.LoginMessage != null)
+                            {
+                                <div class="alert alert-danger">@ViewBag.LoginMessage</div>
+                            }
+                            @if (ViewBag.Message != null)
+                            {
+                                <div class="alert alert-danger">@ViewBag.Message</div>
+                            }
+                            @using (Html.BeginForm("Login", "Home", FormMethod.Post))
+                            {
+                                <input type="hidden" value="0" id="txtlat" name="txtlat" />
+                                <input type="hidden" value="0" id="txtlon" name="txtlon" />
+                                <input type="hidden" name="ip" id="ip">
+                                <input type="hidden" name="location" id="location">
+                                <input type="hidden" name="browser" id="browser">
+                                <input type="hidden" name="os" id="os">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1" class="login-text">Email address</label>
+                                    <i class="fa fa-envelope"></i>
+                                    @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "email",required="required" })
+                                    @Html.ValidationMessageFor(a => a.Email)
+                                </div>
+                                <div class="form-group">
+                                    <label for="exampleInputPassword1" class="login-text">Password</label>
+                                    <div class="pass-manage">
+                                        <i class="fa fa-lock"></i>
+                                        @Html.TextBoxFor(a => a.Password, new { @class = "form-control", @type = "password", @id = "password", required = "required" })
+                                        <span toggle="#password" class="fa fa-eye-slash toggle-password"></span>
+                                    </div>
+                                    
+                                    @Html.ValidationMessageFor(a => a.Password)
+                                </div>
+                                <div class="remember-forget-div">
+                                    <div class="remember-div">
+                                        <label class=""> <input type="checkbox" class="remember-inp" value="">              </label>
+                                        <p class="login-text">&nbsp; Remember me</p>
+                                    </div>
+                                    <div class="login-helpers">
+                                        <a href="#" onclick="swapScreen('forgot_bg');return false;" class="login-text">Forgot Password?</a>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-signIn">Sign In</button>
+
+                                @*<a href="#" class="login-text needhelp">Need Help</a>*@
+                            }
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--/LOGIN -->
+        <!-- FORGOT PASSWORD -->
+        <section id="forgot_bg" class="@forgotClass">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="login-box">
+                            <h3 class="bigintro">Reset Password</h3>
+                            @if (TempData["LoginMessage"] != null)
+                            {
+                                <div class="alert alert-danger">@TempData["LoginMessage"]</div>
+                            }
+                         
+                            @using (Html.BeginForm("Forgot", "Home", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <div class="form-group">
+                                    <label for="exampleInputEmail1 " class="text-dark">Enter your Email address</label>
+                                    <i class="fa fa-envelope"></i>
+                                    @Html.TextBoxFor(a => a.ForgotEmail, new { @class = "form-control border-dark", @type = "email" })
+                                </div>
+                                <div>
+                                    <button type="submit" class="btn btn-signIn">Send Me Reset Instructions</button>
+                                </div>
+                            }
+
+                            <div class="login-helpers" style=" margin-top: 10px !important;">
+                                <a href="#" onclick="swapScreen('login_bg');return false;">Back to Login</a> <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FORGOT PASSWORD -->
+    </section>
+    <!--/PAGE -->
+    <!-- JAVASCRIPTS -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <!-- JQUERY -->
+    <script src="~/Common/js/jquery/jquery-2.0.3.min.js"></script>
+    <!-- JQUERY UI-->
+    <script src="~/Common/js/jquery-ui-1.10.3.custom/js/jquery-ui-1.10.3.custom.min.js"></script>
+    <!-- BOOTSTRAP -->
+    <script src="~/Common/bootstrap-dist/js/bootstrap.min.js"></script>
+
+
+    <!-- UNIFORM -->
+    <script type="text/javascript" src="~/Common/js/uniform/jquery.uniform.min.js"></script>
+    <!-- BACKSTRETCH -->
+    <script type="text/javascript" src="~/Common/js/backstretch/jquery.backstretch.min.js"></script>
+    <!-- CUSTOM SCRIPT -->
+    <script src="~/Common/js/script.js"></script>
+    <script>
+        //jQuery(document).ready(function() {
+        //	App.setPage("login_bg");  //Set current page
+        //	App.init(); //Initialise plugins and elements
+        //});
+    </script>
+    <script type="text/javascript">
+        function swapScreen(id) {
+            jQuery('.visible').removeClass('visible animated fadeInUp');
+            jQuery('#' + id).addClass('visible animated fadeInUp');
+        }
+    </script>
+    <!-- /JAVASCRIPTS -->
+    <script>
+        document.querySelector('.toggle-password').addEventListener('click', function () {
+            const passwordField = document.getElementById('password');
+            const passwordFieldType = passwordField.getAttribute('type');
+            if (passwordFieldType === 'password') {
+                passwordField.setAttribute('type', 'text');
+                this.classList.remove('fa-eye-slash');
+                this.classList.add('fa-eye');
+            } else {
+                passwordField.setAttribute('type', 'password');
+                this.classList.remove('fa-eye');
+                this.classList.add('fa-eye-slash');
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            // Get IP address and location
+            $.getJSON('https://api.ipify.org?format=json', function (data) {
+                $('#ip').val(data.ip);
+                $.getJSON('https://ipinfo.io/' + data.ip + '/json', function (locationData) {
+                    $('#location').val(locationData.city + ", " + locationData.region + ", " + locationData.country);
+                });
+            });
+
+            // Get browser and OS information
+            var userAgent = navigator.userAgent;
+            var browser, os;
+
+            if (userAgent.indexOf("Firefox") > -1) {
+                browser = "Mozilla Firefox";
+            } else if (userAgent.indexOf("SamsungBrowser") > -1) {
+                browser = "Samsung Internet";
+            } else if (userAgent.indexOf("Opera") > -1 || userAgent.indexOf("OPR") > -1) {
+                browser = "Opera";
+            } else if (userAgent.indexOf("Trident") > -1) {
+                browser = "Microsoft Internet Explorer";
+            } else if (userAgent.indexOf("Edge") > -1) {
+                browser = "Microsoft Edge";
+            } else if (userAgent.indexOf("Chrome") > -1) {
+                browser = "Google Chrome";
+            } else if (userAgent.indexOf("Safari") > -1) {
+                browser = "Apple Safari";
+            } else {
+                browser = "Unknown";
+            }
+
+            if (userAgent.indexOf("Win") != -1) {
+                os = "Windows";
+            } else if (userAgent.indexOf("Mac") != -1) {
+                os = "MacOS";
+            } else if (userAgent.indexOf("Linux") != -1) {
+                os = "Linux";
+            } else if (userAgent.indexOf("Android") != -1) {
+                os = "Android";
+            } else if (userAgent.indexOf("like Mac") != -1) {
+                os = "iOS";
+            } else {
+                os = "Unknown";
+            }
+
+            $('#browser').val(browser);
+            $('#os').val(os);
+        });
+    </script>
+</body>
+</html>

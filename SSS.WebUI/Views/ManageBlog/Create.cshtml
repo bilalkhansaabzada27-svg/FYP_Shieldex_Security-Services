@@ -1,0 +1,165 @@
+﻿
+
+@using SSS.Common
+@model SSS.Repo.Model.Blog
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Blog</a>
+            </li>
+            <li>Blog</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Blog</h3>
+        </div>
+       
+    </div>
+</div>
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add Blog</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+    <div class="box-body big">
+
+        @using (Html.BeginForm("Create", "ManageBlog", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.Id)
+
+
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Blog Category</label>
+                    @Html.DropDownListFor(a => a.BlogCategoryId, (IEnumerable<SelectListItem>)ViewBag.BlogParentCategory, "--Select Parent Service--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                    @Html.ValidationMessageFor(a => a.BlogCategoryId, "", new { @class = "text text-danger" })
+                </div>
+
+
+                <div class="col-sm-6">
+                    <label class="control-label">Blog Name</label>
+                    @Html.TextBoxFor(a => a.Title, new { @class = "form-control", @type = "text", @placeholder = "Title ", @maxlength = "180", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.Title, "", new { @class = "text text-danger" })
+                </div>
+
+
+
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-6">
+                    <label class="control-label">SNO</label>
+                    @Html.TextBoxFor(a => a.SNO, new { @class = "form-control", @type = "number", @placeholder = "SNO", @maxlength = "90" })
+                    @Html.ValidationMessageFor(a => a.SNO, "", new { @class = "text text-danger" })
+                </div>
+                <div class="col-sm-6 pull-left">
+                    <label class="control-label">Image<span class="text-danger"> (1200 x 650)</span></label>
+                    <input type="file" name="Image" id="Image" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <label class="control-label">Description</label>
+                    @Html.TextAreaFor(a => a.Description, new { @class = "form-control editor1", @id = "editor1", @name = "editor1", @type = "text", @required = "required" })
+                </div>
+            </div>
+
+
+            // fieldset Start
+            <fieldset class="seo-form">
+                <legend><strong>About SEO</strong></legend>
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Page Title</label>
+                        @Html.TextBoxFor(a => a.PageTitle, new { @class = "form-control", @type = "text", @placeholder = "Title ", @maxlength = "200", })
+                        @Html.ValidationMessageFor(a => a.PageTitle, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Page Keyword</label>
+                        @Html.TextBoxFor(a => a.PageKeyWords, new { @class = "form-control page_key", @type = "text", @placeholder = "Keyword ", @maxlength = "450", })
+                        @Html.ValidationMessageFor(a => a.PageKeyWords, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Page Description</label>
+                        @Html.TextAreaFor(w => w.PageDescription, new { @class = "form-control", @rows = "8", @id = "pageDescriptionInput" })
+                    </div>
+                </div>
+
+
+            </fieldset>
+            // fieldset End
+
+            <div class="form-group pull-right">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="/ManageBlog/Index" class="btn btn-danger">Cancel</a>
+            </div>
+            <div class="form-group">
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+</style>

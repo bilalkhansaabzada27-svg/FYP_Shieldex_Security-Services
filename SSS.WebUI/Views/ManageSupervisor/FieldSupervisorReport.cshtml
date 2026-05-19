@@ -1,0 +1,394 @@
+﻿@model  IEnumerable<SSS.Repo.Model.FieldSupervisorReport>
+@using System.Configuration;
+@{
+    ViewBag.Title = "FieldSupervisorReport";
+    Layout = null;
+
+    var mdl= Model.FirstOrDefault();
+}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+
+<link href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+
+@*<div class="form-group" id="hidediv">
+    <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>*@
+
+<div id="divToPrint">
+    <style>
+        .field-report-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+        }
+
+        .field-report-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .report-headeing {
+            flex: 1;
+            margin-left: -90px;
+        }
+
+        .field-report-header img {
+            max-width: 100px;
+            margin-left: 20px;
+            /* Adds space between the logo and the text */
+        }
+
+        .field-report-header h1,
+        .field-report-header h2 {
+            margin: 0;
+            text-align: center;
+            flex-grow: 1;
+            /* Ensures text takes up the remaining space */
+        }
+
+        .field-report-header h1 {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .field-report-header h2 {
+            font-size: 20px;
+            margin-top: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        input[type=radio], input[type=checkbox]{
+            margin:3px;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .radio-group {
+            display: flex;
+            justify-content: center;
+        }
+            .radio-group label{
+                font-weight:normal;
+                font-size:12px;
+            }
+
+            .radio-group div {
+                text-align: center;
+            }
+
+        .report-date-section {
+            margin-bottom: 10px;
+        }
+
+        .field-date {
+            display: flex;
+            justify-content: end;
+            margin-bottom: 20px;
+        }
+
+        .field-shift {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0px;
+            align-items: end;
+        }
+        .sign-div{
+            display:flex;
+            align-items:end;
+        }
+        .field-input-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            text-wrap: nowrap;
+        }
+
+        .field-input-row label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .field-input-row input {
+            width: 60%;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+
+        @@media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .field-report-container {
+                width: 100%;
+                padding: 0;
+            }
+
+            .field-report-header img {
+                max-width: 70px;
+            }
+        }
+    </style>
+
+
+
+
+
+
+
+    <div class="field-report-container">
+        <div class="field-report-header">
+            <img src="@ConfigurationManager.AppSettings["LogoBlack"]" style="width: 140px; height: 120px; margin-top: -10px;" />
+            <div class="report-headeing">
+                <h1> @ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <h2>Field Supervisor Report</h2>
+            </div>
+        </div>
+
+        <div class="report-date-section">
+            <div class="field-date">
+                <div>
+                    Date: <span style="border-bottom:1px solid;">@mdl.CreatedDate.ToString("dd/MM/yyyy")</span>
+                </div>
+            </div>
+            <div class="field-shift">
+                <div>Supervisor Name: <strong>@mdl.SupervisorName</strong></div>
+                <div class="sign-div">
+                    Signature: <span class="signature">
+                        @if (!string.IsNullOrEmpty(mdl.SupervisorSignature))
+                        {
+                            <img src="~/Uploads/GuardPhoto/@mdl.SupervisorSignature" id="sign" style=" width: 150px; height: 50px;" />
+                        }
+                    </span>
+                </div>
+                <div>
+                    Shift: <strong>
+                        @{
+                            var shiftfrom = mdl.ShiftFrom;
+                            var shiftfromTimings = DateTime.Today.Add(shiftfrom);
+                        }
+                        <span>@shiftfromTimings.ToString("hh:mm tt")</span>
+                    </strong> To <strong>
+                        @{
+                            var shiftto = mdl.ShiftTo;
+                            var shifttoTimings = DateTime.Today.Add(shiftto);
+                        }
+                        <span>@shifttoTimings.ToString("hh:mm tt")</span>
+                    </strong>
+                </div>
+            </div>
+        </div>
+
+        <table class="report-field-report-container">
+            <thead>
+                <tr>
+                    <th>Security Guard Name</th>
+                    <th>Uniform & Appearance</th>
+                    <th>Post Appearance</th>
+                    <th>Equipment Condition</th>
+                    <th>Paper Knowledge</th>
+                    <th>Performs Duty</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Radio #</th>
+                    <th>Guard Signature</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.GuardName</td>
+                        <td style="padding:0;">
+                            <div class="radio-group">
+                                <div>
+                                    <label for="uniform-g-@item.FieldSupervisorReportID">G</label><br>
+                                    <input type="radio" id="uniform-g-@item.FieldSupervisorReportID" name="uniform-@item.FieldSupervisorReportID" value="Good"
+                                           @(item.UniformAppearance == "Good" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="uniform-f-@item.FieldSupervisorReportID">F</label><br>
+                                    <input type="radio" id="uniform-f-@item.FieldSupervisorReportID" name="uniform-@item.FieldSupervisorReportID" value="Fair"
+                                           @(item.UniformAppearance == "Fair" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="uniform-p-@item.FieldSupervisorReportID">P</label><br>
+                                    <input type="radio" id="uniform-p-@item.FieldSupervisorReportID" name="uniform-@item.FieldSupervisorReportID" value="Poor"
+                                           @(item.UniformAppearance == "Poor" ? "checked" : "") disabled>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding:0;">
+                            <div class="radio-group">
+                                <div>
+                                    <label for="post-g-@item.FieldSupervisorReportID">G</label><br>
+                                    <input type="radio" id="post-g-@item.FieldSupervisorReportID" name="post-@item.FieldSupervisorReportID" value="Good"
+                                           @(item.PostAppearance == "Good" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="post-f-@item.FieldSupervisorReportID">F</label><br>
+                                    <input type="radio" id="post-f-@item.FieldSupervisorReportID" name="post-@item.FieldSupervisorReportID" value="Fair"
+                                           @(item.PostAppearance == "Fair" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="post-p-@item.FieldSupervisorReportID">P</label><br>
+                                    <input type="radio" id="post-p-@item.FieldSupervisorReportID" name="post-@item.FieldSupervisorReportID" value="Poor"
+                                           @(item.PostAppearance == "Poor" ? "checked" : "") disabled>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding:0;">
+                            <div class="radio-group">
+                                <div>
+                                    <label for="equip-g-@item.FieldSupervisorReportID">G</label><br>
+                                    <input type="radio" id="equip-g-@item.FieldSupervisorReportID" name="equip-@item.FieldSupervisorReportID" value="Good"
+                                           @(item.EquipmentCondition == "Good" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="equip-f-@item.FieldSupervisorReportID">F</label><br>
+                                    <input type="radio" id="equip-f-@item.FieldSupervisorReportID" name="equip-@item.FieldSupervisorReportID" value="Fair"
+                                           @(item.EquipmentCondition == "Fair" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="equip-p-@item.FieldSupervisorReportID">P</label><br>
+                                    <input type="radio" id="equip-p-@item.FieldSupervisorReportID" name="equip-@item.FieldSupervisorReportID" value="Poor"
+                                           @(item.EquipmentCondition == "Poor" ? "checked" : "") disabled>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding:0;">
+                            <div class="radio-group">
+                                <div>
+                                    <label for="paper-g-@item.FieldSupervisorReportID">G</label><br>
+                                    <input type="radio" id="paper-g-@item.FieldSupervisorReportID" name="paper-@item.FieldSupervisorReportID" value="Good"
+                                           @(item.PaperKnowledge == "Good" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="paper-f-@item.FieldSupervisorReportID">F</label><br>
+                                    <input type="radio" id="paper-f-@item.FieldSupervisorReportID" name="paper-@item.FieldSupervisorReportID" value="Fair"
+                                           @(item.PaperKnowledge == "Fair" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="paper-p-@item.FieldSupervisorReportID">P</label><br>
+                                    <input type="radio" id="paper-p-@item.FieldSupervisorReportID" name="paper-@item.FieldSupervisorReportID" value="Poor"
+                                           @(item.PaperKnowledge == "Poor" ? "checked" : "") disabled>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding:0;">
+                            <div class="radio-group">
+                                <div>
+                                    <label for="duty-g-@item.FieldSupervisorReportID">G</label><br>
+                                    <input type="radio" id="duty-g-@item.FieldSupervisorReportID" name="duty-@item.FieldSupervisorReportID" value="Good"
+                                           @(item.PerformsDuty == "Good" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="duty-f-@item.FieldSupervisorReportID">F</label><br>
+                                    <input type="radio" id="duty-f-@item.FieldSupervisorReportID" name="duty-@item.FieldSupervisorReportID" value="Fair"
+                                           @(item.PerformsDuty == "Fair" ? "checked" : "") disabled>
+                                </div>
+                                <div>
+                                    <label for="duty-p-@item.FieldSupervisorReportID">P</label><br>
+                                    <input type="radio" id="duty-p-@item.FieldSupervisorReportID" name="duty-@item.FieldSupervisorReportID" value="Poor"
+                                           @(item.PerformsDuty == "Poor" ? "checked" : "") disabled>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            @{
+                                var tmin = item.TimeIn;
+                                var TimeIn = DateTime.Today.Add(tmin);
+                            }
+                            @TimeIn.ToString("hh:mm tt")
+                        </td>
+                        <td>
+                            @{
+                                var tmout = item.TimeOut;
+                                var TimeOut = DateTime.Today.Add(tmout);
+                            }
+                            @TimeOut.ToString("hh:mm tt")
+                        </td>
+                        <td>@item.RadioNumber</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.GuardSignature))
+                            {
+                                <img src="~/Uploads/GuardPhoto/@item.GuardSignature" id="sign" style=" width: 150px; height: 50px;" />
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Location:</th>
+                        <td colspan="9">@item.Location</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+        <div class="field-input-row">
+            <div>
+                <label for="comment">Comment:</label>
+                <input style="border:none; border-bottom:1px solid;" name="" id="" value="@mdl.Comments" />
+            </div>
+            <div>
+                <label for="reviewed-by">Reviewed By:</label>
+
+                <input class="input-text" disabled type="text" value="@mdl.ReviewedBy" style="border:none; border-bottom:1px solid;" />
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>

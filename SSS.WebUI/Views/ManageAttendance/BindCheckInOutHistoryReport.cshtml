@@ -1,0 +1,78 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.AttendanceMasterDTO>
+@*@model IEnumerable<SSS.Repo.AdminDTO.usp_AttendanceMastersAndDetails>*@
+@{
+    ViewBag.Title = "Guard Check In/Out History";
+    Layout = null;
+
+    int count = 0;
+}
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+<!-- EXPORT TABLES -->
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Check In/Out History</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Attendance Date</th>
+                        <th>IP Address</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Hours Worked</th>
+                        @*<th>Address</th>*@
+                        @*<th>Latitude</th>
+                            <th>Longitude</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr class="gradeX">
+                        <td>@item.AttendanceDate.ToString(BusinessManager.GenralDateForamt())</td>
+                        <td>@item.AttendanceDetails[count].LocationIP</td>
+                        <td>@Convert.ToDateTime(item.AttendanceDetails[count].CheckInTime).ToString(BusinessManager.InOutTime())</td>   
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.AttendanceDetails[count].CheckOutTime))
+                        {
+                            @Convert.ToDateTime(item.AttendanceDetails[count].CheckOutTime).ToString(BusinessManager.InOutTime())
+                        }
+                    </td>
+                    
+              
+                        <td>@item.AttendanceDetails[count].HoursWorked</td>
+                        @*<td>@item.Address</td>*@
+                        @*<td>@item.AttendanceDetails[count].Latitude</td>
+        <td>@item.AttendanceDetails[count].Longitude</td>*@
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+            "scrollX": true,
+            //dom: 'Bfrtip'
+            //buttons: [
+            //    'copy', 'csv', 'excel', 'pdf', 'print'
+            //]
+
+        });
+    });
+</script>

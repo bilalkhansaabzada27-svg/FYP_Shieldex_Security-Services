@@ -1,0 +1,66 @@
+﻿@*@model IEnumerable<SSS.EF.ClientsList_Result>*@
+@model IEnumerable<SSS.Repo.AdminDTO.PaymentReceiptDTO>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<script src="~/Scripts/CommonScripts/PaymentReceipt.js"></script>
+<!-- EXPORT TABLES -->
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Payment Receipts </h4>
+            <div class="tools hidden-xs">
+                <a onclick="Crud(0)">
+                    <i class="fa fa-user-plus">  New Payment</i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"> Reload</i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                       
+                        <th>Client Name</th>
+                        <th>Collected By </th>
+                        <th>Receipt Amount</th>
+                        <th>Receipt Date</th>
+                        <th>Receipt No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>@item.ClientName</td>
+                            <td>@item.UserName</td>
+                            <td>@item.ReceiptAmount</td>
+                            <td>@item.ReceiptDate</td>
+                            <td>@item.ReceiptNo</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

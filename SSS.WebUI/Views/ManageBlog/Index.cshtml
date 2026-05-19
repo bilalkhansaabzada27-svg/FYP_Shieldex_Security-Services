@@ -1,0 +1,128 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.Blog>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+   
+    .delete-btn {
+        padding: 6px 14px !important;
+    }
+</style>
+
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Blog</a>
+            </li>
+            <li>Blog List</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Blogs</h3>
+        </div>
+       
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Blog</h4>
+            <div class="tools hidden-xs">
+                <a href="/ManageBlog/Create" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New Blog </i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        @*<th>ID</th>*@
+
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Discription</th>
+                        @*<th>ParentId</th>
+                            <th>SNO</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td style="text-wrap: nowrap; vertical-align: middle; ">
+                                <a href="/ManageBlog/Create/@item.Id" class="btn btn-success edit-btn"><i class="fa fa-edit"></i></a>
+                             
+                                <a href="/ManageBlog/Delete/@item.Id" class="btn btn-danger delete-btn" onclick="return confirm('This will permanently delete the selected blog post. Are you sure you want to continue?');" title="Delete">
+                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                </a>
+
+                               
+
+
+                                @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                            </td>
+                            <td>
+                                @if (item.ImageURL != null)
+                                {
+                                    string image = item.ImageURL;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            </td>
+                            <td>@item.Title</td>
+                            @{
+                                var Dec = BusinessManager.Truncate(item.Description, 250);
+                                string plainText = Regex.Replace(Dec, "<.*?>", String.Empty);
+                            }
+                            <td>@Html.Raw(plainText)</td>
+                            @*<td>@item.ParentId</td>
+                                <td>@item.SNO</td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->

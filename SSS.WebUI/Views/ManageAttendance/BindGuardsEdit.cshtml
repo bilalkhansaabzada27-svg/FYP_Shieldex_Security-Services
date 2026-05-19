@@ -1,0 +1,329 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.AttendanceDetailDTO>
+
+@{
+    ViewBag.Title = "BindGuardsEdit";
+    Layout = null;
+    var obj = Model.FirstOrDefault();
+    string shift = string.Empty;
+
+    if (obj.ShiftType_ID == (int)EnumShiftTypes.MORNING)
+    {
+        shift = "MORNING";
+    }
+    else if (obj.ShiftType_ID == (int)EnumShiftTypes.AFTERNOON)
+    {
+        shift = "AFTERNOON";
+    }
+    else
+    {
+        shift = "OVERNIGHT";
+    }
+
+}
+<style>
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+</style>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="col-sm-12" style="margin-bottom: 25px; margin-top: 25px;">
+        <button class="btn btn-danger" type="button" onclick="Bind()" style="float:right">Cancel </button>
+        <button class="btn btn-success" type="button" id="markAll" style="float: right; margin-right: 3px;">Save </button>
+    </div>
+
+    <div class="box border purple">
+        <div class="box-title">
+            <input type="hidden" id="dateOfAtt" value="@obj.AttendanceDate" />
+
+            <h4><i class="fa fa-table"></i>Date: @obj.AttendanceDate.ToString(BusinessManager.GenralDateForamt())   Shift: @shift Attendance List</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <input type="text" class="form-control" id="search" placeholder="Search for names.." title="Type in a name">
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Image</th>
+                        <th rowspan="2">Guard_Code</th>
+                        <th rowspan="2">Guard_Name</th>
+                        <th rowspan="2">Client_Code</th>
+                        <th rowspan="2">Client_Name</th>
+                        <th rowspan="2">Assignment_Type</th>
+                        <th rowspan="2">Checkin Time</th>
+                        <th rowspan="2">Checkout Time</th>
+                        @*<th rowspan="2">Change Shift</th>*@
+                        <th colspan="3" style="text-align:center">Status</th>
+                        @*
+                                Comment these two by Usman due to not using in Salary working
+                                <th rowspan="2">Cash_Daily_Amount</th>
+                            <th rowspan="2">Rate_Daily_Amount</th>*@
+                        <th rowspan="2">Cash_OverTime</th>
+                        <th rowspan="2">Rate_OverTime</th>
+                        <th rowspan="2">OverTime_Hours</th>
+                        <th rowspan="2">Write_Attendance_Remarks</th>
+                        <th rowspan="2">Rate</th>
+                    </tr>
+                    <tr>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>Leave</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int count = 0;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                @if (item.Photo != null)
+                                {
+                                    string image = item.Photo;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            </td>
+                            <td>
+                                <input type="text" value="@item.AttendanceMaster_ID" hidden id="masterId" />
+                                <input type="text" class="attDetailId" hidden attDetailId="@item.AttendanceDetail_ID" />
+                                <input type="text" class="clientId" hidden clientId="@item.Clients_ID" />
+                                <input type="text" class="attDate" hidden value="@item.AttendanceDate" id="attDate" />
+                                <input type="text" value="@item.ShiftType_ID" hidden id="shiftId" />
+
+                                @item.GuardCode
+                            </td>
+                            <td class="guardId" guardId="@item.Guards_ID">@item.GuardName</td>
+                            <td>@item.ClientCode</td>
+                            <td>@item.Title</td>
+                            <td class="assignment" assignment="@item.AssignmentType_ID">@item.AssignmentTypeTitle</td>
+                            <td>
+                                <input type="text" title="CheckIn" value="@Convert.ToDateTime(item.CheckInTime).ToString("hh:mm tt")" name="checkin@(count)" class="form-control CheckIn timepicker-fullscreen">
+                            </td>
+                            <td>
+                                <input type="text" title="CheckOut" value="@Convert.ToDateTime(item.CheckOutTime).ToString("hh:mm tt")" name="checkout@(count)" class="form-control CheckOut timepicker-fullscreen">
+                            </td>
+                            @*<td>
+                                    @Html.DropDownListFor(m => item.ShiftType_ID, (IEnumerable<SelectListItem>)ViewBag.ShiftTypesAll, "Select Shift", new { @class = "form-control ShiftType_ID" })
+                                    @Html.DropDownListFor("ShiftType_ID", (IEnumerable<SelectListItem>)ViewBag.ShiftTypesAll, "Select Shift", new { @class = "form-control ShiftType_ID" })
+                                    @Html.DropDownList(m => item.ShiftType_ID, (IEnumerable<SelectListItem>)ViewBag.ShiftTypesAll, "Select Shift", new { @class = "form-control ShiftType_ID" })
+                                </td>*@
+                            <td>
+                                @if (item.AttendanceStatus_ID == (int)EnumAttendanceStatus.Present)
+                                {
+                                    <input type="radio" name="@count" id="@count" checked="checked" value="1" class="form-control AttendanceTpyeRadio" attid="@item.AttendanceMaster_ID" />
+                                }
+                                else
+                                {
+                                    <input type="radio" value="1" checked name="@count" id="@count" class="form-control AttendanceTpyeRadio" />
+                                }
+                            </td>
+                            <td>
+                                @if (item.AttendanceStatus_ID == (int)EnumAttendanceStatus.Absent)
+                                {
+                                    <input type="radio" name="@count" id="@count" checked="checked" value="2" class="form-control AttendanceTpyeRadio" attid="@item.AttendanceMaster_ID" />
+                                }
+                                else
+                                {<input type="radio" value="2" name="@count" id="@count" class="form-control AttendanceTpyeRadio" />}
+                            </td>
+                            <td>
+                                @if (item.AttendanceStatus_ID == (int)EnumAttendanceStatus.Leave)
+                                {
+                                    <input type="radio" name="@count" id="@count" checked="checked" value="3" class="form-control AttendanceTpyeRadio" attid="@item.AttendanceMaster_ID" />
+                                }
+                                else
+                                {
+                                    <input type="radio" value="3" name="@count" id="@count" class="form-control AttendanceTpyeRadio" />
+                                }
+                            </td>
+
+                            @*
+                                    Comment these two by Usman due to not using in Salary working
+
+                                    <td><input type="number" value="@item.CashDaily" name="CashDaily" id="CashDaily" class="form-control CashDailyBase" /></td>
+                                <td><input type="number" value="@item.RateDaily" name="RateDaily" id="RateDaily" class="form-control RateDailyBase" /></td>*@
+
+                            <td><input type="number" value="@item.CashOT" name="CashOT" id="CashOT" class="form-control CashOTBase" /></td>
+                            <td><input type="number" value="@item.RateOT" name="RateOT" id="RateOT" class="form-control RateOTBase" /></td>
+                            <td><input type="number" value="@item.OTHours" name="OTHours" id="OTHours" class="form-control HoursOTBase" /></td>
+                            <td><input type="text" name="Remarks" value="@item.Remarks" id="Remarks" class="form-control RemarksBase" /></td>
+                            <td>
+                                <button onclick="ViewRate(@item.Guards_ID)" class="btn btn-warning"><i class="fa fa-dollar"></i></button>
+                            </td>
+                        </tr>
+                        count = count + 1;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+
+<script src="~/Common/js/jquery/jquery-2.0.3.min.js"></script>
+<!-- JQUERY UI-->
+<script src="~/Common/js/jquery-ui-1.10.3.custom/js/jquery-ui-1.10.3.custom.min.js"></script>
+<!-- BOOTSTRAP -->
+<!-- MAGIC SUGGEST -->
+<script type="text/javascript" src="~/Common/js/magic-suggest/magicsuggest-1.3.1-min.js"></script>
+<!-- TIMEAGO -->
+<script type="text/javascript" src="~/Common/js/timeago/jquery.timeago.min.js"></script>
+<!-- DATE PICKER -->
+<script type="text/javascript" src="~/Common/js/datepicker/picker.js"></script>
+<script type="text/javascript" src="~/Common/js/datepicker/picker.date.js"></script>
+<script type="text/javascript" src="~/Common/js/datepicker/picker.time.js"></script>
+
+<script>
+    $("#markAll").unbind('click').bind('click', function () {
+        debugger;
+        var id = $("#masterId").val();
+        var AttDate = $("#attDate").val();
+        var Shift = $("#shiftId").val();
+        //var ddlShiftId = $("#ShiftType_ID").val();
+        var attDetailIds = Array();
+        $(".attDetailId").each(function (i, v) {
+
+            attDetailIds.push($(this).attr('attDetailId'));
+        });
+        var guardsId = Array();
+        $(".guardId").each(function (i, v) {
+
+            guardsId.push($(this).attr('guardId'));
+        });
+        var Assignment = Array();
+        $(".assignment").each(function (i, v) {
+
+            Assignment.push($(this).attr('assignment'));
+        });
+
+        var checkIns = Array();
+        $(".CheckIn").each(function (i, v) {
+            checkIns.push($(this).val());
+        });
+
+        var checkOuts = Array();
+        $(".CheckOut").each(function (i, v) {
+            checkOuts.push($(this).val());
+        });
+
+        var clients = Array();
+        $(".clientId").each(function (i, v) {
+            clients.push($(this).attr('clientId'));
+        });
+
+        var Status = Array();
+        $(".AttendanceTpyeRadio").each(function (i, v) {
+            var a = $(this).is(":checked");
+            if (a) {
+                Status.push($(this).val());
+            }
+        });
+
+        //Comment these two by Usman due to not using in Salary working
+
+        //var cashDaily = Array();
+        //$(".CashDailyBase").each(function (i, v) {
+        //    cashDaily.push($(this).val());
+        //});
+
+        //var rateDaily = Array();
+        //$(".RateDailyBase").each(function (i, v) {
+        //    rateDaily.push($(this).val());
+        //});
+
+        var cashOT = Array();
+        $(".CashOTBase").each(function (i, v) {
+            cashOT.push($(this).val());
+
+        });
+
+        
+
+        var rateOT = Array();
+        $(".RateOTBase").each(function (i, v) {
+            rateOT.push($(this).val());
+
+        });
+        var hoursOT = Array();
+        $(".HoursOTBase").each(function (i, v) {
+            hoursOT.push($(this).val());
+
+        });
+        var remarks = Array();
+        $(".RemarksBase").each(function (i, v) {
+            remarks.push($(this).val());
+
+        });
+
+        if (guardsId.length > 0 & Status.length > 0) {
+            // Old call with Cash Daily and Rate Daily Comment by Usman
+            //$.post("../../ManageAttendance/SaveAttendance", { AttDate: AttDate, Shift: Shift, guardsId: guardsId, Assignment: Assignment, clients: clients, Status: Status, cashDaily: cashDaily, cashOT: cashOT, rateDaily: rateDaily, rateOT: rateOT, hoursOT: hoursOT, remarks: remarks, checkIns: checkIns, checkOuts: checkOuts, attDetailIds: attDetailIds, id: id }, function (data) {
+            //    Bind();
+            //});
+
+            // New call without Cash/Rate daily by Usman
+            $.post("../../ManageAttendance/SaveAttendance", { AttDate: AttDate, Shift: Shift, guardsId: guardsId, Assignment: Assignment, clients: clients, Status: Status, cashOT: cashOT, rateOT: rateOT, hoursOT: hoursOT, remarks: remarks, checkIns: checkIns, checkOuts: checkOuts, attDetailIds: attDetailIds, id: id }, function (data) {
+                Bind();
+            });
+        }
+    });
+</script>
+
+<script>
+    $("#search").keyup(function () {
+        var value = this.value.toLowerCase().trim();
+
+        $("table tr").each(function (index) {
+            if (!index) return;
+            $(this).find("td").each(function () {
+                var id = $(this).text().toLowerCase().trim();
+                var not_found = (id.indexOf(value) == -1);
+                $(this).closest('tr').toggle(!not_found);
+                return not_found;
+            });
+        });
+    });
+
+    function ViewRate(id) {
+        debugger;
+        var date = $("#dateOfAtt").val();
+
+        $("#dialog").dialog();
+        $.get("/ManageAttendance/FindRate", { id: id, date: date }, function (data) {
+            $("#RatePerShift").val(data.RatePerShift);
+            $("#RatePerHour").val(data.RatePerHour);
+        });
+    }
+</script>
+
+<script>
+    jQuery(document).ready(function () {
+        App.setPage("elements");  //Set current page
+        App.init(); //Initialise plugins and elements
+    });
+</script>

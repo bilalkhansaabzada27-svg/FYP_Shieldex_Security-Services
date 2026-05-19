@@ -1,0 +1,198 @@
+﻿
+@{
+    ViewBag.Title = "AboutUS_V2";
+}
+
+@model SSS.Repo.Model.Web_StaticPage
+@using System.Configuration;
+
+@section metataqs{
+    @{
+        string pagetitle = "About Shieldex Security Services | NYC’s Smarter, Faster Security Company";
+        string pageURL = Request.Url.ToString();
+        string pageKeyword = "NYC security company, New York City security services, licensed security guards NYC, corporate security Manhattan, event security Queens, retail security Brooklyn, residential security patrol Bronx, innovative security solutions NYC, Shieldex Security Services" /*@ConfigurationManager.AppSettings["PageKeywords"]*/;
+        string pagedescription = "Discover the story behind Shieldex Security Services, New York City’s innovative security company. We provide licensed NYC security guards and customized patrol services—delivering smarter, faster, and more personal protection across Manhattan, Brooklyn, Queens, and the Bronx."/*@ConfigurationManager.AppSettings["PageDescription"]*/;
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+    <meta itemprop="audience" content="Marketers" />
+}
+<style>
+    /* General page text styling */
+    .about-section {
+        line-height: 1.8;
+        text-align: justify;
+        font-size: 16px;
+        color: #333;
+        padding: 20px;
+    }
+
+        .about-section h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .about-section h3 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: #f8b604;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+    /* Table styling */
+    .about-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+        .about-table th,
+        .about-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        .about-table th {
+            background-color: #f8b604;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .about-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .about-table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+</style>
+<!-- Banner Area -->
+@*<div class="cleaning-mini-banner" style="background-image: url(../../Content/sss_img/Universal-banner.jpg)!important;">*@
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>About Us</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / About us
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Banner Area -->
+<!-- Start Team Details Area -->
+<section class="cleaning-content-block">
+    <div class="container">
+        <div class="expert-team">
+            <div class="row">
+            </div>
+            <div class="col-md-8 col-lg-10">
+                <div class="profile-details about-section">
+                    @*<h2>About Us</h2>*@
+
+                    <h3>More Than a Uniform</h3>
+                    <p>
+                        It’s 3 AM in Manhattan. The city isn’t sleeping; it’s just catching its breath. In the quiet lobbies of glass towers and at the gates of silent construction sites, a security guard sits under the hum of a fluorescent light, the city’s pulse reduced to the flicker of a dozen CCTV monitors. We know this scene well because we’ve lived it. In a city of millions, a guard's primary companion is the weight of responsibility—a responsibility often invisible to the world rushing by at dawn.
+                    </p><br />
+                        <p>This is a front-line position in the daily life of New York City. Nearly 82,000 security professionals are tasked with protecting everything from corporate headquarters to special events. Yet, the industry often treats them as little more than a uniform. It’s a field plagued by a staggering 77% annual turnover rate, fueled by low wages and a lack of support.1 That constant churn isn’t just a staffing issue; it’s a genuine security risk for you, the client.</p>
+
+                        <h3>Why We Started Swiftex</h3>
+                        <p>
+                            Our management team didn’t learn about security from a business school textbook. We knew it by walking the beat. With over thirty years of combined experience as security guards and in the US criminal justice system, we’ve stood those lonely posts. We’ve been the first on the scene, dealt with communication breakdowns, and seen firsthand how a lack of attention to the smallest detail can lead to the biggest problems.
+                            We didn’t start Swiftex to be just another security guard company in NYC. We started it because we felt a responsibility to fix what was broken. We saw an industry where contracts were awarded to the lowest bidder, leading to a race to the bottom that compromised both officer well-being and client safety. We saw good people leave the profession because they weren’t respected or supported.
+                            So, we built a different kind of company. We’re not the oldest security firm in New York, and we don’t have a global headquarters. Honestly, that’s our greatest strength. We are the newcomers’ voice, founded on a simple, powerful idea: to provide a security service that is smarter, faster, and more personal.
+                        </p>
+
+                        <h3>Our Philosophy: Smarter, Faster, and More Personal</h3>
+                        <p>
+                            <strong>Smarter Protection</strong>  begins with the human element. While technology is a vital tool, proper security is delivered by a trained professional who can spot the subtle details a camera might miss, the propped-open fire door on the 12th floor, the unfamiliar car circling the block, or the shift in a building’s rhythm that signals something is wrong. Our officers are trained to be thinkers and observers, using technology to enhance their intuition. This focus on human intelligence is the direct remedy to the all-too-common issue of "negligent security," where dysfunctional equipment and poor protocols create massive liabilities.
+                            <strong> Faster Response </strong> means more than just physical speed; it means clear-headed, decisive action. In a crisis, hesitation is the enemy. The tragic stories that make the news often come down to moments of indecision. A Swiftex officer acts with confidence because they are supported, well-trained, and valued. They know the protocols for your specific site, trust their judgment, and are empowered to act. That confidence turns a potential disaster into a managed incident.
+                             None of that is possible without <strong>More Personal Service</strong>. For us, that starts internally. We can’t provide attentive service to our clients if we don’t provide it to our own people. We know our guards by name. We conduct regular site visits. We maintain open lines of communication. By investing in our team, we build a stable, professional force that knows your property, your people, and your procedures—something a company struggling with 77% turnover simply cannot offer.1
+</p>
+
+                    <h3>Our Expertise in Action</h3>
+                    <p>
+                        Our expertise is demonstrated daily across a wide range of environments. Our core services—Guard, Watch, and Patrol- are tailored to the unique demands of each client. This includes providing a reassuring presence for residential communities, managing sophisticated access control for corporate offices, conducting diligent perimeter patrols, and utilizing CCTV monitoring to maintain constant vigilance. For special events, our team ensures smooth and secure crowd control from start to finish. A critical component of our 'Watch' service is our specialized, FDNY-certified fire watch, which is essential for building safety and compliance when fire protection systems are impaired.
+                    </p>
+
+                    <h3>A Real-World Example: The 3 AM Fire Watch Call</h3>
+                    <p>
+                        This is where the Swiftex difference becomes clear. You make one call. A calm, professional, FDNY-certified Fire Guard arrives promptly. An FDNY-certified guard is a professional specifically trained and certified by the FDNY for these exact situations. They know the patrol routes, log-keeping requirements, and emergency protocols the fire marshal will demand to see. They provide the vigilance that keeps your building compliant, your tenants safe, and your insurance valid, preventing a "Coney Island Horror Story" scenario and delivering genuine peace of mind.
+                    </p>
+
+                    <h3>Our Promise to You</h3>
+                    <p>
+                        In an industry of giants, being the "new voice" is our declaration of being better. Our promise is simple: the team protecting your assets is respected, supported, and prepared. They are champions of our mission to bring a new standard of dignity and professionalism to the security industry.
+                        When choosing a security provider in NYC, the choice often comes down to two models. Here’s how we stack up:
+                    </p>
+                    <table class="about-table">
+                        <thead>
+                            <tr>
+                                <th>The Industry Standard (Low-Bid Model)</th>
+                                <th>The Swiftex Standard (Value-Driven Model)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Personnel:</strong>  High Turnover (77% Industry Avg)</td>
+                                <td><strong> Personnel:</strong>  Officer Retention & Consistency</td>
+                            </tr>
+                            <tr>
+                                <td><strong> Management:</strong>  Disconnected from the Field</td>
+                                <td><strong> Management:</strong>  Leadership with 30+ Years of Guard Experience</td>
+                            </tr>
+                            <tr>
+                                <td><strong> Approach:</strong>  Reactive Incident Reporting</td>
+                                <td><strong> Approach:</strong>  Proactive Prevention & Attention to Detail</td>
+                            </tr>
+                            <tr>
+                                <td><strong> Communication:</strong>  Fragmented & Unreliable</td>
+                                <td><strong> Communication:</strong>  Technology-Enabled, Direct & Clear</td>
+                            </tr>
+                            <tr>
+                                <td><strong> Focus:</strong>  Lowest Cost</td>
+                                <td><strong> Focus:</strong>  Highest Value & Peace of Mind</td>
+                            </tr>
+                            <tr>
+                                <td><strong> Result:</strong>  Potential Liability & Unpredictability</td>
+                                <td><strong> Result:</strong>  Reliability, Professionalism & Reduced Risk</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>A Different Kind of Peace of Mind</h3>
+                    <p>
+                        In a city of millions, proper security comes from having the right guard, not just any guard. It's the confidence that comes from knowing the person protecting your world is supported, respected, and prepared for anything. That’s the Swiftex experience—smarter, faster, and more personal protection for your corner of New York City.
+                    </p>
+                </div>
+            </div>
+            @*<div class="col-md-4">
+                <img 
+            </div>*@
+        </div>
+    </div>
+
+</section>

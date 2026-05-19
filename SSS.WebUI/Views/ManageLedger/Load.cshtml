@@ -1,0 +1,142 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.LedgerList_Result>
+@{
+    ViewBag.Title = "Load";
+    Layout = null;
+    var obj = Model.FirstOrDefault();
+}
+
+<script src="~/Scripts/CommonScripts/Ledger.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            @if (obj != null)
+            {
+                <h4>
+                    <i class="fa fa-table"></i>Ledger List
+                    @obj.Account_Name
+                </h4>
+            }
+            
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+
+                        <th>Account Name</th>
+                        <th>Voucher No</th>
+                        <th>Voucher Date</th>
+                        <th>Comments</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                        @*<th>Balance</th>*@
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @{
+                        decimal totalDebit = 0;
+                        decimal totalcredit = 0;
+                        decimal Runningbalane = 0;
+                        int Counter = 0;
+                    }
+
+
+                    @foreach (var item in Model)
+                    {
+                        if (Counter == 0)
+                        {
+                            Runningbalane = ((decimal)item.Debit_Amount - (decimal)item.Credit_Amount);
+
+                        }
+                        else
+                        {
+                            Runningbalane = ((Runningbalane + (decimal)item.Debit_Amount) - (decimal)item.Credit_Amount);
+                        }
+                        Counter++;
+
+                        <tr>
+
+                            @if (item.Debit_Amount != null)
+                            {
+                                totalDebit = totalDebit + (decimal)item.Debit_Amount;
+                            }
+                            @if (item.Credit_Amount != null)
+                            {
+                                totalcredit = totalcredit + (decimal)item.Credit_Amount;
+                            }
+                            <td>@item.OppositeAccountName</td>
+                            <td>@item.Voucher_No</td>
+                            <td>@item.Voucher_Date.ToString(BusinessManager.GenralDateForamt()) </td>
+                            <td>@item.Remarks</td>
+                            <td>@Math.Round(item.Debit_Amount.Value, 0)</td>
+                            <td>@Math.Round(item.Credit_Amount.Value, 0)</td>
+                            @*@if (Runningbalane > 0)
+                            {
+                                <td>@Math.Round(Runningbalane, 0) </td>
+                            }
+                            else
+                            {
+                                decimal remaining = Runningbalane;
+                                remaining = remaining * -1;
+
+                                <td> @Math.Round(Runningbalane, 0)</td>
+
+                            }*@
+
+
+                            <td>@item.EntryStatus</td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td style="color:red"><b>Total</b></td>
+
+                        <td style="color:red">
+                            @Math.Round(totalDebit, 0)
+                        </td>
+                        <td style="color:red">
+                            @Math.Round(totalcredit, 0)
+                        </td>
+
+                        <td style="color:red">@Math.Round(Runningbalane, 0) </td>
+
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

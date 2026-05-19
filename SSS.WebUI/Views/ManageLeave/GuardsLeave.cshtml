@@ -1,0 +1,139 @@
+﻿@model IEnumerable<SSS.Repo.Model.GuardsLeaveWithDetails>
+@{
+    ViewBag.Title = "GuardsLeave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+<style>
+    .bg-warning {
+        background-color: #d2b71a !important;
+    }
+
+    .bg-success {
+        background-color: #a8bc7b !important;
+    }
+
+    .bg-danger {
+        background-color: #d9534f !important;
+    }
+
+    .cursor-not-allowed {
+        cursor: not-allowed !important;
+        pointer-events: fill !important;
+    }
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Manage Leaves</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Manage Leaves</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Leaves</h4>
+            <div class="tools hidden-xs">
+                @*<a href="/ManagePatrol/Create" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Add Patrol </i>
+                    </a>
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>*@
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>FromDate</th>
+                        <th>ToDate</th>
+                        <th>Shift</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var leave in Model)
+                    {
+                        <tr>
+                            <td>@leave.GuardName</td>
+                            <td>
+                                @if (leave.FromDate != null)
+                                {
+                                    @leave.FromDate.ToShortDateString()
+                                }
+                            </td>
+                            <td>
+                                @if (leave.ToDate != null)
+                                {
+                                    @leave.ToDate.ToShortDateString()
+                                }
+                            </td>
+                            <td>@leave.Title</td>
+                            <td>@leave.ReasonOfLeave</td>
+                            <td>
+                                @if (leave.LeaveStatusId == 1)
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                                else if (leave.LeaveStatusId == 2)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (leave.LeaveStatusId == 3)
+                                {
+                                    <span class="badge bg-danger">Declined</span>
+                                }
+                                else if (leave.LeaveStatusId == 4)
+                                {
+                                    <span class="badge bg-danger">Deleted</span>
+                                }
+                            </td>
+                            <td>
+                                @if (leave.LeaveStatusId == 1)
+                                {
+                                    <a href="/ManageLeave/LeaveStatus?leaveId=@leave.GuardsLeave_ID" class="btn btn-success">Response</a>
+                                }
+                                else
+                                {
+                                    <button disabled class="btn btn-success cursor-not-allowed">Response</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->

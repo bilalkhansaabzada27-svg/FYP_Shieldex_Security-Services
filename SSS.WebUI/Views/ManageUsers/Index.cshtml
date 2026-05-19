@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>User</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Manage User</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+<div id="box">
+
+</div>
+
+
+<script src="~/Scripts/CommonScripts/User.js"></script>
+
+
+
+<script>
+    $.get('@Url.Action("Bind", "ManageUsers")', function (data) {
+        $("#box").html(data);
+    });
+
+
+    // Check if URL contains a query string
+    if (window.location.search) {
+        // Get the query string
+        var queryString = window.location.search;
+
+        // Get the value of a specific query parameter (e.g., 'param')
+        var urlParams = new URLSearchParams(queryString);
+        var paramValue = urlParams.get('param');
+        Crud(0);
+        //alert( queryString);
+        //alert( paramValue);
+    } else {
+        //  alert('URL does not contain a query string.');
+    }
+
+
+</script>
+

@@ -1,0 +1,147 @@
+﻿@model SSS.Repo.Model.ClientsLocationShiftType
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Client Location Shifts</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Client Location Shifts</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Add Client Location Shifts</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                @*<a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>*@
+
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Create", "ManageClientLocationShifts", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.ClientsLocationShiftType_ID)
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Clients</label>
+                        @Html.DropDownListFor(a => a.Clients_ID, (IEnumerable<SelectListItem>)ViewBag.ClientList, "--Select Clients--", new { @class = "form-control selectpicker", @required = "required", data_live_search = "true", @id = "Clients_ID" })
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Clients Location</label>
+                        @Html.DropDownListFor(a => a.ClientsLocationId,
+                            Model.ClientsLocationShiftType_ID > 0 ? (IEnumerable<SelectListItem>)ViewBag.ClientLocationList : new List<SelectListItem>(),
+                            "--Select Location--",
+                            new { @class = "form-control selectpicker", @id = "ClientsLocationId",data_live_search = "true" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Shift Name</label>
+                        @Html.TextBoxFor(a => a.Title, new { @class = "form-control", @type = "text", @placeholder = "Shift Name", @maxlength = "200", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Shift Start Time</label>
+                        @Html.TextBoxFor(a => a.ShiftStartTime, new { @class = "form-control", @type = "time", @required = "required" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Shift End Time</label>
+                        @Html.TextBoxFor(a => a.ShiftEndTime, new { @class = "form-control", @type = "time", @required = "required" })
+                    </div>
+                </div>
+
+
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageClientLocationShifts/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
+<script>
+$(document).ready(function() {
+    // Initialize selectpicker
+    $('.selectpicker').selectpicker();
+
+    $('#Clients_ID').change(function () {
+        var clientId = $(this).val();
+        updateClientLocations(clientId);
+    });
+
+    function updateClientLocations(clientId) {
+        if (clientId) {
+            $.ajax({
+                url: '@Url.Action("GetClientLocations", "ManageClientLocationShifts")',
+                type: 'GET',
+                data: { clientId: clientId },
+                success: function (data) {
+                    var $clientsLocationId = $('#ClientsLocationId');
+                    $clientsLocationId.empty();
+                    $clientsLocationId.append('<option value="">--Select Location--</option>');
+                    $.each(data, function (index, item) {
+                        $clientsLocationId.append('<option value="' + item.Value + '">' + item.Text + '</option>');
+                    });
+                    // If editing, select the saved location
+                    if (@Model.ClientsLocationShiftType_ID > 0) {
+                        $clientsLocationId.val('@Model.ClientsLocationId');
+                    }
+                    // Refresh the selectpicker
+                    $clientsLocationId.selectpicker('refresh');
+                },
+                error: function() {
+                    alert('An error occurred while fetching client locations.');
+                }
+            });
+        } else {
+            var $clientsLocationId = $('#ClientsLocationId');
+            $clientsLocationId.empty();
+            $clientsLocationId.append('<option value="">--Select Location--</option>');
+            $clientsLocationId.selectpicker('refresh');
+        }
+    }
+
+    // If editing, trigger the change event to load locations
+    if (@Model.ClientsLocationShiftType_ID > 0) {
+        $('#Clients_ID').trigger('change');
+    }
+});
+</script>

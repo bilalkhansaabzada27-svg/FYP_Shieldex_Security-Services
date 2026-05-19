@@ -1,0 +1,205 @@
+﻿@model SSS.Repo.Model.Demo_Inquiry
+@using System.Configuration;
+@{
+    Layout = null;
+    string p = "";
+    if (ConfigurationManager.AppSettings["CompnayName"] != null)
+    {
+        p = ConfigurationManager.AppSettings["CompnayName"].ToString();
+    }
+
+    Layout = null;
+    string loginClass = string.Empty;
+    string forgotClass = string.Empty;
+    if (TempData["VisibleClassForgot"] == null)
+    {
+        loginClass = "visible";
+    }
+    else
+    {
+        forgotClass = TempData["VisibleClassForgot"] as string;
+    }
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <title> | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- STYLESHEETS --><!--[if lt IE 9]><script src="js/flot/excanvas.min.js"> </script><script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script><script src="http://css3-mediaqueries-js.googlecode.com/svn/trunk/css3-mediaqueries.js"></script><![endif]-->
+    <link rel="stylesheet" type="text/css" href="~/Common/css/cloud-admin.css">
+
+    <link href="~/Common/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!-- DATE RANGE PICKER -->
+    <link rel="stylesheet" type="text/css" href="~/Common/js/bootstrap-daterangepicker/daterangepicker-bs3.css" />
+    <!-- UNIFORM -->
+    <link rel="stylesheet" type="text/css" href="~/Common/js/uniform/css/uniform.default.min.css" />
+    <!-- ANIMATE -->
+    <link rel="stylesheet" type="text/css" href="~/Common/css/animatecss/animate.min.css" />
+    <!-- FONTS -->
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700' rel='stylesheet' type='text/css'>
+    <style>
+        .button_sub {
+            width: 25%;
+            margin-left: 2%;
+        }
+    </style>
+</head>
+
+<body class="login">
+    <!-- PAGE -->
+    <section id="page">
+        <!-- HEADER -->
+        <header>
+            <!-- NAV-BAR -->
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div id="logo">
+                            <a href="/"><img src="~/logo.png" height="100" alt="logo name" /></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/NAV-BAR -->
+        </header>
+        <!--/HEADER -->
+        <!-- LOGIN -->
+        <section id="login_bg" class="@loginClass">
+            <div class="container">
+                <div class="row">
+                   
+                    <div class="col-md-8 col-md-offset-2">
+                        @using (Html.BeginForm("Create", "DemoInquiry", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                            <div class="login-box">
+                                <h2 class="bigintro">Sign In</h2>
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label" })
+
+                                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label" })
+
+                                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-12">
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label" })
+
+                                                @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
+                                               
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Whatsapp_number, htmlAttributes: new { @class = "control-label" })
+
+                                                @Html.EditorFor(model => model.Whatsapp_number, new { htmlAttributes = new { @class = "form-control" } })
+                                               
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label" })
+
+                                        @Html.TextAreaFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                                       
+                                    </div>
+                                </div>
+                                <div class="button_sub">
+                                    <label class="checkbox"> <input type="checkbox" class="uniform" value=""> Remember me</label>
+                                    <button type="submit" class="btn btn-danger">Submit</button>
+                                </div>
+
+                            </div>
+                        }   
+                    </div>
+                   
+                </div>
+            </div>
+        </section>
+        <!--/LOGIN -->
+        <!-- FORGOT PASSWORD -->
+        <section id="forgot_bg" class="@forgotClass">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="login-box">
+                            <h2 class="bigintro">Reset Password</h2>
+
+                            <div class="form-group">
+                                <label for="exampleInputEmail1">Enter your Email address</label>
+                                <i class="fa fa-envelope"></i>
+                                @*@Html.TextBoxFor(a => a.ForgotEmail, new { @class = "form-control", @type = "email" })*@
+                            </div>
+                            <div>
+                                <button type="submit" class="btn btn-info">Send Me Reset Instructions</button>
+                            </div>
+
+
+                            <div class="login-helpers">
+                                <a href="#" onclick="swapScreen('login_bg');return false;">Back to Login</a> <br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- FORGOT PASSWORD -->
+    </section>
+    <!--/PAGE -->
+    <!-- JAVASCRIPTS -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <!-- JQUERY -->
+    <script src="~/Common/js/jquery/jquery-2.0.3.min.js"></script>
+    <!-- JQUERY UI-->
+    <script src="~/Common/js/jquery-ui-1.10.3.custom/js/jquery-ui-1.10.3.custom.min.js"></script>
+    <!-- BOOTSTRAP -->
+    <script src="~/Common/bootstrap-dist/js/bootstrap.min.js"></script>
+
+
+    <!-- UNIFORM -->
+    <script type="text/javascript" src="~/Common/js/uniform/jquery.uniform.min.js"></script>
+    <!-- BACKSTRETCH -->
+    <script type="text/javascript" src="~/Common/js/backstretch/jquery.backstretch.min.js"></script>
+    <!-- CUSTOM SCRIPT -->
+    <script src="~/Common/js/script.js"></script>
+    <script>
+        jQuery(document).ready(function () {
+            App.setPage("login_bg");  //Set current page
+            App.init(); //Initialise plugins and elements
+        });
+    </script>
+    <script type="text/javascript">
+        function swapScreen(id) {
+            jQuery('.visible').removeClass('visible animated fadeInUp');
+            jQuery('#' + id).addClass('visible animated fadeInUp');
+        }
+    </script>
+    <!-- /JAVASCRIPTS -->
+</body>
+</html>

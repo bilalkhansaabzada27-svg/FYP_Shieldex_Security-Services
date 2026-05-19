@@ -1,0 +1,160 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.TaskDTO
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">All Tasks</a>
+            </li>
+            @*<li>Our Testimonial</li>*@
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create Task</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Add Task</h4>
+                <div class="tools hidden-xs">
+
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+
+                    <a href="javascript:;" class="remove">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body">
+
+                @using (Html.BeginForm("Create", "ManageAllTasks", FormMethod.Post, new { @name = "Create", @id = "Create", @class = "form-horizontal", @role = "form" }))
+                {
+                    @Html.HiddenFor(a => a.TaskID)
+
+                    <div class="form-group">
+
+                        <div class="col-sm-6 ">
+                            <label class="control-label">Task Type</label>
+                            @Html.DropDownListFor(a => a.TaskTypeID, (IEnumerable<SelectListItem>)ViewBag.taskType, "--Select Task Type--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                            @Html.ValidationMessageFor(a => a.TaskTypeID, "", new { @class = "text text-danger" })
+
+                        </div>
+
+                        <div class="col-sm-6 ">
+                            <label class="control-label">Task Status</label>
+                            @Html.DropDownListFor(a => a.TaskStatus, (IEnumerable<SelectListItem>)ViewBag.taskStatus, "--Select Task Status--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                            @Html.ValidationMessageFor(a => a.TaskStatus, "", new { @class = "text text-danger" })
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+
+                        <div class="col-sm-6 ">
+                            <label class="control-label">Assign To</label>
+                            @Html.DropDownListFor(a => a.Assigneto, (IEnumerable<SelectListItem>)ViewBag.users, "--Select User--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                            @Html.ValidationMessageFor(a => a.Assigneto, "", new { @class = "text text-danger" })
+
+                        </div>
+
+                        <div class="col-sm-6 ">
+                            @*<label class="control-label">Task Status</label>
+                            @Html.DropDownListFor(a => a.TaskStatus, (IEnumerable<SelectListItem>)ViewBag.taskStatus, "--Select Task Status--", new { @class = "form-control", @required = "required", style = "text-transform:capitalize;" })
+                            @Html.ValidationMessageFor(a => a.TaskStatus, "", new { @class = "text text-danger" })*@
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-6">
+                            <label class="control-label">Created Date <i class="fa fa-asterisk"></i></label>
+                            @Html.TextBoxFor(a => a.CreatedDate, "{0:yyyy-MM-ddTHH:mm:ss}", new { @class = "form-control", @type = "datetime-local", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.CreatedDate, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label class="control-label">DeadLine <i class="fa fa-asterisk"></i></label>
+                            @Html.TextBoxFor(a => a.DeadLine, "{0:yyyy-MM-ddTHH:mm:ss}", new { @class = "form-control", @type = "datetime-local", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.DeadLine, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-6">
+                            <label class="control-label">Time <i class="fa fa-asterisk"></i></label>
+                            @Html.TextBoxFor(a => a.Time, "{0:hh\\:mm}", new { @class = "form-control", @type = "time", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Time, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label class="control-label">Closed Date</label>
+                            @Html.TextBoxFor(a => a.ClosedDate, "{0:yyyy-MM-ddTHH:mm:ss}", new { @class = "form-control", @type = "datetime-local" })
+                            @Html.ValidationMessageFor(a => a.ClosedDate, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-6">
+                            <label class=" control-label">ClosingNote <i class="fa fa-asterisk"></i></label>
+                            @Html.TextBoxFor(a => a.ClosingNote, new { @class = "form-control", @type = "text", @placeholder = "ClosingNote", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.ClosingNote, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-6">
+                            <label class="control-label">Closed By</label>
+                            @Html.TextBoxFor(a => a.ClosedBy, new { @class = "form-control", @type = "text", @placeholder = "Closed By" })
+                            @Html.ValidationMessageFor(a => a.ClosedBy, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        @*<div class="col-sm-6">
+                    <label class=" control-label">CreatedBy <i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.CreatedBy, new { @class = "form-control", @type = "text", @placeholder = "CreatedBy", @required = "required" })
+                    @Html.ValidationMessageFor(a => a.CreatedBy, "", new { @class = "text text-danger" })
+                </div>*@
+
+
+                        <div class="col-sm-12">
+                            <label class="control-label">Description</label>
+                            @Html.TextAreaFor(a => a.Description, new { @class = "form-control", @placeholder = "Description", rows = 3 })
+                            @Html.ValidationMessageFor(a => a.Description, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success pull-right" style="margin-right:10px !important">Save</button>
+                            <a href="/ManageAllTasks/Index" class="btn btn-danger pull-right" style="margin-right:10px !important">Cancel</a>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+

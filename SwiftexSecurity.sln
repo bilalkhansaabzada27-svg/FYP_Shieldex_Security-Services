@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35303.130
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SSS.WebUI", "SSS.WebUI\SSS.WebUI.csproj", "{A5D4AA57-31C9-4C40-B3C5-2608B8494557}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SSS.EF", "SSS.EF\SSS.EF.csproj", "{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SSS.Common", "SSS.Common\SSS.Common.csproj", "{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SSS.Repository", "SSS.Repository\SSS.Repository.csproj", "{21E7A6A1-3CEE-4305-A578-F24025F955BB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SSS.Repo", "SSS.Repo\SSS.Repo.csproj", "{5B8D439D-7371-499D-B5CF-459EE2FD9278}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A5D4AA57-31C9-4C40-B3C5-2608B8494557}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5D4AA57-31C9-4C40-B3C5-2608B8494557}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5D4AA57-31C9-4C40-B3C5-2608B8494557}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5D4AA57-31C9-4C40-B3C5-2608B8494557}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68D8F0B2-D2E5-4863-A3AD-3C043C75EC5B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21E7A6A1-3CEE-4305-A578-F24025F955BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21E7A6A1-3CEE-4305-A578-F24025F955BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21E7A6A1-3CEE-4305-A578-F24025F955BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21E7A6A1-3CEE-4305-A578-F24025F955BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B8D439D-7371-499D-B5CF-459EE2FD9278}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B8D439D-7371-499D-B5CF-459EE2FD9278}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B8D439D-7371-499D-B5CF-459EE2FD9278}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B8D439D-7371-499D-B5CF-459EE2FD9278}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5E61502C-E36E-49BF-9A82-431E9514EDB9}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://serviceprovider.visualstudio.com/
+		SccProjectUniqueName0 = SSS.Common\\SSS.Common.csproj
+		SccProjectName0 = SSS.Common
+		SccLocalPath0 = SSS.Common
+		SccProjectUniqueName1 = SSS.EF\\SSS.EF.csproj
+		SccProjectName1 = SSS.EF
+		SccLocalPath1 = SSS.EF
+		SccProjectUniqueName2 = SSS.Repository\\SSS.Repository.csproj
+		SccProjectName2 = SSS.Repository
+		SccLocalPath2 = SSS.Repository
+		SccProjectUniqueName3 = SSS.WebUI\\SSS.WebUI.csproj
+		SccProjectName3 = SSS.WebUI
+		SccLocalPath3 = SSS.WebUI
+		SccProjectUniqueName4 = SSS.Repo\\SSS.Repo.csproj
+		SccProjectName4 = SSS.Repo
+		SccLocalPath4 = SSS.Repo
+		SccLocalPath5 = .
+	EndGlobalSection
+EndGlobal

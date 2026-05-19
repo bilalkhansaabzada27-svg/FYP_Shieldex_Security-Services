@@ -1,0 +1,147 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.MaintenanceRecordDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+        <!-- BASIC -->
+        <div class="box border orange">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Maintenance Record</h4>
+                <div class="tools hidden-xs">
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body big">
+                @using (Html.BeginForm("Crud", "ManageMaintenanceRecord", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+    {
+            @Html.HiddenFor(a => a.MaintenanceRecord_ID)
+            @Html.HiddenFor(a => a.CreatedDate)
+            @Html.HiddenFor(a => a.UsersProfile_ID)
+            @Html.HiddenFor(a => a.Branch_ID)
+            @Html.HiddenFor(a => a.Organization_ID)
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Item <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.DropDownListFor(a => a.Item_ID, (IEnumerable<SelectListItem>)ViewBag.Items, "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(a => a.Item_ID, "", new { @class = "text text-danger" })
+                </div>
+                <label class="col-sm-2 control-label">Item #</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.ItemNumber, new { @class = "form-control", @type = "text", @placeholder = "Item #" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Service Date <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.ServiceDate, new { @class = "form-control datepicker", @type = "text" })
+                    @Html.ValidationMessageFor(a => a.ServiceDate, "", new { @class = "text text-danger" })
+                </div>
+                <label class="col-sm-2 control-label">Due Date <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.NextDueDate, new { @class = "form-control datepicker", @type = "text" })
+                    @Html.ValidationMessageFor(a => a.NextDueDate, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Repaired By</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.RepairedBy, new { @class = "form-control", @type = "text", @placeholder = "Repaired By" })
+
+                </div>
+                <label class="col-sm-2 control-label">Supervisor Name</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.SupervisorName, new { @class = "form-control", @type = "text", @placeholder = "Supervisor Name" })
+
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Bill Copy</label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.BillCopyPosted, new { @class = "form-control", @type = "file" })
+                </div>
+                    <div class="col-sm-6">
+                        @if (Model.MaintenanceRecord_ID > 0)
+            {
+                <img src="~/Uploads/MaintenanceRecord/@Model.BillCopy" id="blah" style="width:100px;height:100px" />
+}
+else
+{
+            <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+}
+                        <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                    </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Remarks <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-10">
+                    @Html.TextAreaFor(a => a.Description, new { @class = "form-control", @type = "text" })
+                    @Html.ValidationMessageFor(a => a.Description, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group pull-right">
+                <div class="col-sm-12">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                </div>
+            </div>
+                    <div class="form-group">
+
+                    </div>
+                }
+            </div>
+        </div>
+        <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/MaintenanceRecord.js"></script>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#BillCopyPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>

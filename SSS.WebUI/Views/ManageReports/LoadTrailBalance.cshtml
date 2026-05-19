@@ -1,0 +1,91 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.TrailBalanceList_Result>
+@{
+    ViewBag.Title = "Load";
+    Layout = null;
+}
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Trail Balance</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Account Name</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ 
+                        decimal total = 0;
+                        decimal totalCr = 0;
+                        decimal totalDr = 0;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        total = item.Debit.Value - item.Credit.Value;
+                        if (total > 0)
+                        {
+                            <tr>
+                                <td>@item.Account_Name</td>
+                                <td>@Math.Round(total, 0)</td>
+                                <td>0</td>
+                            </tr>
+                            totalDr = totalDr + total;
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>@item.Account_Name</td>
+                                <td>0</td>
+                                <td>@Math.Round(-(total), 0)</td>
+                            </tr>
+                            totalCr = totalCr + total;
+                        }
+
+                    }
+
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="color:red"><b>Total</b></td>
+                        <td style="color:red">
+                            @Math.Round(totalDr, 0)
+                        </td>
+                        <td style="color:red">
+                            @Math.Round(-(totalCr), 0)
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

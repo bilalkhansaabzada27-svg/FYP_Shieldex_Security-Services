@@ -1,0 +1,213 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.ClientFeedbackDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Client Feedback</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageClientFeedback", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.ClientsFeedback_ID)
+                @Html.HiddenFor(a => a.IsDeleted)
+                @Html.HiddenFor(a => a.UsersProfile_ID)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.Organization_ID)
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Date<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.FeedbackDate, new { @class = "form-control datepicker", @type = "text" })
+                    @Html.ValidationMessageFor(a => a.FeedbackDate, "", new { @class = "text text-danger" })
+                </div>
+                <label class="col-sm-2 control-label">Client <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.DropDownListFor(a => a.Clients_ID, (IEnumerable<SelectListItem>)ViewBag.Client, "Select", new { @class = "form-control selectpicker", data_live_search = "true", id = "Clients_ID" })
+                    @Html.ValidationMessageFor(a => a.Clients_ID, "", new { @class = "text text-danger" })
+                </div>
+
+            </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Guards <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guards ?? Enumerable.Empty<SelectListItem>(), "Select", new { @class = "form-control selectpicker", data_live_search = "true", id = "Guards_ID" })
+                        @Html.ValidationMessageFor(a => a.Guards_ID, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Gun Condition<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.GunCondition, (IEnumerable<SelectListItem>)ViewBag.FeedbackList, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.GunCondition, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Guard Performance<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.GuardsPerformance, (IEnumerable<SelectListItem>)ViewBag.FeedbackList, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.GuardsPerformance, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Uniform Rating<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.UniformRating, (IEnumerable<SelectListItem>)ViewBag.FeedbackList, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.UniformRating, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Punctuality<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Punctuality, (IEnumerable<SelectListItem>)ViewBag.FeedbackList, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.Punctuality, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Scanned Copy</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ScannedFormPosted, new { @class = "form-control", @type = "file" })
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Client Remarks</label>
+                        <div class="col-sm-9">
+                            @Html.TextAreaFor(a => a.ClientRemarks, new { @class = "form-control", @rows = "3", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.ClientRemarks, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Supervisor Remarks</label>
+                        <div class="col-sm-9">
+                            @Html.TextAreaFor(a => a.RemarksbySupervisor, new { @class = "form-control", @rows = "3", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.RemarksbySupervisor, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            @if (Model.ClientsFeedback_ID > 0)
+                            {
+                                <img src="~/Uploads/ClientFeedback/@Model.ScannedForm" id="blah" style="width:100px;height:100px" />
+                            }
+                            else
+                            {
+                                <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                            }
+                            <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                        </div>
+                    </div>
+                    <div class="form-group pull-right">
+
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/ClientFeedback.js"></script>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#ScannedFormPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>
+
+
+
+<script>
+        $(document).ready(function () {
+            $('.selectpicker').selectpicker();
+
+            $('#Clients_ID').change(function () {
+                var clientId = $(this).val();
+                updateGuards(clientId);
+            });
+
+            function updateGuards(clientId) {
+                if (clientId) {
+                    $.ajax({
+                        url: '@Url.Action("GetGuardsByClient", "ManageClientFeedback")',
+                        type: 'GET',
+                        data: { clientId: clientId },
+                        success: function (data) {
+                            var guardDropdown = $('#Guards_ID');
+                            guardDropdown.empty();
+                            guardDropdown.append('<option value="">Select</option>');
+                            $.each(data, function (index, item) {
+                                guardDropdown.append('<option value="' + item.Value + '">' + item.Text + '</option>');
+                            });
+                            guardDropdown.selectpicker('refresh');
+                        },
+                        error: function () {
+                            alert('An error occurred while fetching guards.');
+                        }
+                    });
+                } else {
+                    $('#Guards_ID').empty().append('<option value="">Select</option>').selectpicker('refresh');
+                }
+            }
+
+            // If editing (ClientsFeedback_ID > 0), trigger the change event to load guards
+            if (@Model.ClientsFeedback_ID > 0) {
+                updateGuards($('#Clients_ID').val());
+            }
+        });
+</script>

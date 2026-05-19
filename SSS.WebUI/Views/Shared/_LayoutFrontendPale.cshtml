@@ -1,0 +1,777 @@
+﻿@using System.Configuration
+@using SSS.Common
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    @RenderSection("metataqs", required: false)
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="~/SysTheme/fetheme/assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/magnific-popup.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/slicknav.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/animate.min.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/style3.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/responsive.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/css/color/default-color3.css" rel="stylesheet" />
+    <link href="~/SysTheme/fetheme/assets/dist/color-switcher.css" rel="stylesheet" />
+    @*<link rel="icon" href="~/ssg-logo-big1.png" />*@
+    <link rel="icon" href="@ConfigurationManager.AppSettings["favicon"]" />
+
+    @*video script*@
+    @*<script src="https://videopal.me/js/vp_player.min.js?v=1.1.29" data-cfasync="false"></script>
+        <script>
+            var vpPlayer = new VpPlayer({
+                embedId: "WyHJBNgPSTKT"
+            });
+        </script>*@
+
+    @*video script*@
+   
+
+    @*<script>
+
+            var url = 'https://wati-integration-service.clare.ai/ShopifyWidget/shopifyWidget.js?62326';
+            var s = document.createElement('script');
+            s.type = 'text/javascript';
+            s.async = true;
+            s.src = url;
+            var options = {
+          "enabled":true,
+          "chatButtonSetting":{
+              "backgroundColor":"#4dc247",
+              "ctaText":"",
+              "borderRadius":"25",
+              "marginLeft":"0",
+              "marginBottom":"50",
+              "marginRight":"50",
+              "position":"right"
+          },
+          "brandSetting":{
+              "brandName":"Shieldex Security Services,<br> LLC (SSS)",
+              "brandSubTitle":"Team Spirit - Building the safest society client by client.",
+              "brandImg": "/Content/sss_img/Whatsapp-dp.jpg",
+              "welcomeText":"Hi there!\nHow can I help you?",
+              "messageText":"Hello, I have a question about {{page_link}}",
+              "backgroundColor":"#0a5f54",
+              "ctaText":"Start Chat",
+              "borderRadius":"25",
+              "autoShow":false,
+              "phoneNumber":"+17798009098"
+                }
+
+        };
+            s.onload = function() {
+                CreateWhatsappChatWidget(options);
+            };
+            var x = document.getElementsByTagName('script')[0];
+            x.parentNode.insertBefore(s, x);
+            </script>*@
+
+<style>
+        /*.mainmenu-area .mainmenu ul li a{
+            padding:30px 9px !important;
+        }*/
+        .mainmenu ul li:hover > a {
+            /*background: #ffb300 !important;*/
+        }
+    body {
+        font-family: 'Open Sans Condensed', "Helvetica Neue", helvetica, arial, sans-serif;
+    }
+        .mainmenu ul li.active > a {
+            background: #00c553;
+        }
+
+        .header-services a:hover {
+            color: white !important;
+        }
+
+        @@media only screen and (max-width: 767px) {
+            .slicknav_btn {
+                margin: 0;
+                background-color: #3d8c04 !important;
+                border-radius: 0;
+            }
+        }
+
+        .header-top-area {
+            padding: 0 !important;
+        }
+
+            .header-top-area a {
+                font-size: small;
+            }
+
+        .cleaning-btn {
+            background: #3d8c04 !important;
+            border: 1px solid #3d8c04 !important;
+        }
+
+
+        .logo {
+            margin: 0px !important;
+            height: 80px !important;
+        }
+
+        .btn-Quote {
+            color: #fff !important;
+            background-color: #f8b604;
+            border: 1px solid #f8b604;
+            margin-top: -5px;
+            margin-left: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            /*  transition: 0.5s;*/
+            display: inline-block;
+            padding: 0px 4px 0px 4px;
+        }
+
+            .btn-Quote:hover {
+                background-color: #252525 !important;
+            }
+
+        .logo a {
+            padding: 0px !important;
+        }
+    .header-list-sec{
+        justify-content:left !important;
+    }
+    .logo a img {
+        /*margin-top:-14px  !important;*/
+        width: 17rem;
+        margin: -23px 5px 5px 5px;
+        /*height:4rem;*/
+        width: 78% !important;
+    }
+
+        @@media (min-width: 569px) {
+            .login-sm {
+                display: none !important;
+            }
+        }
+
+        .logo-footer img {
+            /*   margin-left: 32px;
+            margin-top: -20px;
+            height: 134px;
+            width: 70%;*/
+            /*  display: inline-block;
+            margin-left: 35px;
+            margin-top: -38px;
+            height: 8rem;
+            width: 66% !important;*/
+
+            height: 160px;
+            width: 213px;
+            margin-top: -56px;
+            margin-left: 25px;
+            /* margin-bottom: 17px;*/
+        }
+
+        .footer-text {
+            line-height: 21px !important;
+            margin-top: -19px !important;
+            margin-bottom: 1rem !important;
+            letter-spacing: .5px;
+        }
+
+        .footer-wid.pl-30 {
+            padding-left: 23px !important;
+        }
+
+        .footer-wid p {
+            padding-left: 0px !important;
+            text-align: justify;
+            letter-spacing: normal !important;
+        }
+
+        .comp-sec {
+            padding: 0px !important;
+        }
+
+        .header-list-sec {
+            display: flex;
+            justify-content: end;
+        }
+
+        .profile-icon-div {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-icon {
+            color: black;
+        }
+
+            .profile-icon:hover {
+                color: #f8b604;
+            }
+
+        .d-tablecell img {
+            width: 200px;
+        }
+
+        @@media only screen and (min-width: 1500px) {
+            /*.mainmenu-area .mainmenu ul li a {
+            padding: 40px 8px !important;
+        }*/
+            .logo a img {
+                height: 134px !important;
+                width: 85% !important;
+            }
+        }
+
+        @@media only screen and (min-width: 768px) and (max-width: 991px) {
+            .mainmenu-area .logo img {
+                visibility: hidden !important;
+            }
+        }
+
+        @@media only screen and (max-width: 767px) {
+            .mainmenu-area .logo img {
+                width: 30% !important;
+                padding: 0 0 7px 0;
+            }
+
+            .footer-sm {
+                padding: 25px !important;
+            }
+
+            .service-sm {
+                padding: 0 !important;
+            }
+            .header-address-sec{
+                display:none !important;
+            }
+            .header2-img-sec a img{
+                display:none;
+            }
+        }
+        @@media (min-width: 768px) {
+            .logo{
+                display:none;
+            }
+}
+
+
+        .homepage-slides .owl-nav [class*=owl-] {
+            background: #2a2828 !important;
+        }
+        .comp-name {
+            font-size: 22px !important;
+            text-align: center;
+            font-weight: 700 !important;
+            margin-bottom: 30px;
+        }
+
+        .header-top2{
+            display:flex;
+            align-items:center;
+            border-bottom:1px solid;
+            padding:25px 0;
+        }
+        .header2-img-sec a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .header-contact-sec, .header-address-sec {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .header-contact-sec i {
+            font-size: 24px;
+            border: 2px solid;
+            padding: 10px;
+            border-radius: 50%;
+            margin-right:18px;
+        }
+            .header-address-sec i {
+                font-size: 24px;
+                border: 2px solid;
+                padding: 10px 13px;
+                border-radius: 50%;
+                margin-right: 18px;
+            }
+
+        .address-head, .contact-head{
+            font-weight:bold;
+        }
+    .header2-div {
+        font-size: 14px;
+        letter-spacing: -0.5px;
+        color: #00000096;
+    }
+            a {
+            color: #00000096;
+            &:hover
+    {
+        color: blue;
+    }
+        }
+
+
+        .header-timing{
+            color:white;
+            font-size:13px;
+        }
+    .header-right-cart {
+        position: absolute;
+        left: 485px !important;
+        top: 1px !important;
+    }
+    .mainmenu ul li.active > a {
+        background: #f8b604 !important;
+        color: white !important;
+    }
+    .mobile-header-top {
+        display: none;
+    }
+
+    @@media (max-width: 768px) {
+        .header-top2 {
+            display: none;
+        }
+        .mobile-header-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom : 1px solid;
+        }
+
+        .mobile-header-img-sec img {
+            width: 40% !important;
+            margin-bottom: 20px;
+        }
+
+        .mobile-header-contact-sec, .mobile-header-address-sec {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content:space-between;
+        }
+
+        .fa-envelope, .fa-map-marker-alt {
+            font-size: 24px;
+            color: #000;
+            margin-right: 10px;
+        }
+
+        .mobile-contact-head, .mobile-address-head {
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-align: left;
+        }
+
+        .mobile-header-div {
+            margin-top: 5px;
+            text-align: left;
+        }
+
+        .mobile-header-sec1 {
+            width: 65%;
+        }
+        .mobile-header-sec2 {
+            width: 75%;
+        }
+        .fa-mbl-icon{
+            margin-right:10px;
+            font-size: 30px !important;
+        }
+        .mbl-wdt{
+            width:210px;
+        }
+        .header-top-area{
+            display:flex;
+        }
+        .mbl-header-row-area {
+            text-align: center;
+            color: #FFCC00;
+        }
+        .mbl-header-row-area-social {
+            display: none;
+        }
+        .navigation-mbl {
+            display: none !important;
+        }
+        .mbl-login-icon{
+            display:none !important;
+        }
+        .mbl-mainmenu-area{
+            margin: 25px 0
+        }
+    }
+</style>
+</head>
+<body>
+
+    <div class="preloader-wrap">
+        <div class="d-table">
+            <div class="d-tablecell">
+                <img src="@ConfigurationManager.AppSettings["PreLoader"]" />
+                <p>Loading...</p>
+            </div>
+        </div>
+    </div>
+    <div class="header-top-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9 header-timing mbl-header-row-area">
+                    <i class="fa-regular fa-clock"></i>  @ConfigurationManager.AppSettings["CompanyWorkingDays"] : <span>@ConfigurationManager.AppSettings["CompanyWorkingHours"]</span>
+                    @*<a href="mailto:@ConfigurationManager.AppSettings["CompanyEmail"]"><i class="fa fa-envelope"></i> Mail at: @ConfigurationManager.AppSettings["CompanyEmail"]</a> <span class="seprator">|</span>
+                        <a href="whatsapp://send?phone=  @ConfigurationManager.AppSettings["WhatsappNumber"]">
+                            <i class="fa fa-phone"></i>
+                            WhatsApp: @ConfigurationManager.AppSettings["WhatsappNumber"]
+                        </a>*@
+                </div>
+                <div class="col-lg-3 text-end mbl-header-row-area-social">
+                    <div class="social-icon">
+                        <a href="@ConfigurationManager.AppSettings["CompanyFacebook"]" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="@ConfigurationManager.AppSettings["CompanyTwitter"]" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="@ConfigurationManager.AppSettings["CompanyGoogle"]" target="_blank"><i class="fa-brands fa-google"></i></a>
+
+                        <a class="btn-Quote" href="/#quotation">Request a Quote</a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="header-top2 row">
+        <div class="col-md-3 header2-img-sec">
+            <a href="/">
+                <img style=" width: 55% !important;"
+                     src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Logo" />
+            </a>
+        </div>
+        <div class="col-md-3  header-contact-sec">
+            <div class="">
+                <i class="fa-regular fa-envelope"></i>
+
+            </div>
+            <div class="contact-cont ">
+                <div class="contact-head">Contact Us</div>
+                <div class="header2-div">
+                    Tel: @ConfigurationManager.AppSettings["CompanyPhone"]
+                </div>
+                <div class="header2-div">
+                    Fax: @ConfigurationManager.AppSettings["FaxNumber"]
+                </div>
+                <div class="header2-div">
+                    Email: <a href="mailto:@ConfigurationManager.AppSettings["CompanyEmail"]">@ConfigurationManager.AppSettings["CompanyEmail"]</a>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-3 header-address-sec">
+            <div class=""><i class="fa fa-map-marker-alt"> </i></div>
+            <div class="">
+                <div class="address-head">Head Office</div>
+                <div class="header2-div">@ConfigurationManager.AppSettings["CompanyAddress"]</div>
+            </div>
+        </div>
+
+    </div>
+    <div class="mobile-header-top">
+        <div class="mobile-header-img-sec">
+            <a href="/">
+                <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Logo" />
+            </a>
+        </div>
+        <div class="mobile-header-contact-sec mobile-header-sec1">
+            <i class="fa-regular fa-envelope fa-mbl-icon"></i>
+            <div>
+                <div class="mobile-contact-head">Contact Us</div>
+                <div class="mobile-header-div">
+                    Tel: @ConfigurationManager.AppSettings["CompanyPhone"]
+                </div>
+                <div class="mobile-header-div">
+                    Fax: @ConfigurationManager.AppSettings["FaxNumber"]
+                </div>
+                <div class="mobile-header-div">
+                    Email: <a href="mailto:@ConfigurationManager.AppSettings["CompanyEmail"]">@ConfigurationManager.AppSettings["CompanyEmail"]</a>
+                </div>
+            </div>
+        </div >
+        <div class="mobile-header-address-sec mobile-header-sec2">
+            <i class="fa fa-map-marker-alt fa-mbl-icon"></i>
+            <div class="mbl-wdt">
+                <div class="mobile-address-head">Head Office</div>
+                <div class="mobile-header-div">
+                    @ConfigurationManager.AppSettings["CompanyAddress"]
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mainmenu-area mbl-mainmenu-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 header-list-sec">
+                    <div class="mainmenu" style="display: flex; align-items: center;">                        
+                            <ul id="navigation" class="navigation-mbl">
+                                <li class="@Html.IsSelected(actions: "Index", controllers: "Home")" id="homeMenu">
+                                    <a href="/Home/Index">Home</a>
+                                </li>
+                                <li class="@Html.IsSelected(actions: "AboutUs", controllers: "StaticPages")">
+                                    <a href="~/about-us">About</a>
+                                </li>
+
+                                <li class="@Html.IsSelected(actions: "", controllers: "StaticPages")">
+                                <li class="">
+                                    <a href="#">Our Company <i class="fa fa-angle-down"></i></a>
+                                    <ul>
+                                        <li>
+                                            <a href="~/introduction"> Introduction</a>
+                                        </li>
+                                        <li>
+                                            <a href="~/board-of-directors"> Board of Directors</a>
+                                        </li>
+                                        <li>
+                                            <a href="~/jobs"> Jobs</a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                </li>
+
+                                <li id="header-services">
+                                    @{
+                                    Html.RenderAction("ServicesForHeaderMenu", "Home");
+                                    }
+                                </li>
+                                @*<li class="@Html.IsSelected(actions: "Management", controllers: "StaticPages")">
+                <a href="/management">MANAGEMENT</a>
+            </li>*@
+                                @*<li class="@Html.IsSelected(actions: "Index", controllers: "Blogs")">
+                <a href="/blogs">Blogs</a>
+            </li>*@
+
+                                @*<li id="shopnavitem" class="">
+                <a class="my-link" href="/products">Shop</a>
+            </li>*@
+                                <li class="@Html.IsSelected(actions: "ContactUs", controllers: "StaticPages")"><a class="my-link" href="~/contact-us">Contact us</a></li>
+                                @*<li class="active">
+                <a href="/Quotation/Index">Request a Quote</a>
+            <li>*@
+                                @if (Session[SessionKeyItems.DashboardAction] != null)
+                            {
+                                <li class=" login-sm"><a href="~/ManageDashboard/@Session[SessionKeyItems.DashboardAction].ToString()">Login</a></li>
+                            }
+                            else
+                            {
+                                <li class=" login-sm"><a href="/Home/Login">Login</a></li>
+                            }
+                                @*<li>
+                                @if (Session[SessionKeyItems.DashboardAction] != null)
+            {
+                <a href="~/ManageDashboard/@Session[SessionKeyItems.DashboardAction].ToString()">  <i class="fa-regular fa-shopping-bag profile-icon fa-user "></i></a>
+            }
+            else
+            {
+                <a href="/Home/Login">  <i class="fa-regular fa-shopping-bag profile-icon fa-user "></i></a>
+            }
+                            </li>*@
+                            </ul>
+                            <div class="mbl-login-icon" style="padding-left:10px;">
+                                <!-- Shop Section -->
+                                <div class="header-shop">
+                                    @if (Session[SessionKeyItems.DashboardAction] != null)
+                                {
+                                    <a href="~/ManageDashboard/@Session[SessionKeyItems.DashboardAction].ToString()">  <i class="fa-regular fa-shopping-bag profile-icon fa-user "></i></a>
+                                }
+                                else
+                                {
+                                    <a href="/Home/Login">  <i class="fa-regular fa-shopping-bag profile-icon fa-user "></i></a>
+                                }
+
+                                </div>
+                            </div>                        
+                    </div>
+
+                    <!-- Shoping Cart -->
+
+                </div>
+                <div class="col-lg-2">
+                    @*<div class="logo">
+                            <a href="/"><img style=" height: 86px !important; width: 111% !important; margin: 0px;"
+                                             src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Logo" /></a>
+                        </div>*@
+
+                    <div class="responsive-menu-wrap"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+
+
+
+    @RenderBody()
+    <footer class="site-footer">
+        <div class="footer-top-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-wid">
+
+                            <div class="logo-footer">
+                                <a href="/">
+                                    @*<img src=" @ConfigurationManager.AppSettings["LogoWhite"] " />*@
+                                    <span class="comp-name">SUPERIOR<br /> SECURITY GUARDS</span>
+                                </a>
+                            </div>
+                            <p class="footer-text">
+                                Superior Security Guards (Pvt.) Limited, SSG is a leading private security company operating in Pakistan since 1989. SSG is one of the pioneers in provision of security services to its valued clientele including embassies, diplomatic missions/consulates, banks/financial institutions, oil companies, airlines, residences and others.
+
+                            </p>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-2 comp-sec col-md-6">
+                        <div class="footer-wid footer-menu pl-30">
+                            <h3 class="footer-wid-title">Company</h3>
+                            <ul>
+                                <li><a href="~/about-us"><i class="fa fa-chevron-circle-right"></i> About us</a></li>
+                                <li><a href="~/management"><i class="fa fa-chevron-circle-right"></i> Management</a></li>
+
+                                @*<li><a href="~/products"><i class="fa fa-chevron-circle-right"></i> Shop</a></li>*@
+
+                                @*<li><a href="~/blogs"><i class="fa fa-chevron-circle-right"></i> Blog</a></li>*@
+                                @*<li> <a href="~/training"><i class="fa fa-chevron-circle-right"></i> Training</a></li>*@
+                                <li><a href="~/careers"><i class="fa fa-chevron-circle-right"></i> Careers</a></li>
+                                <li><a href="~/contact-us"><i class="fa fa-chevron-circle-right"></i> Contact Us</a></li>
+                                <li> <a href="~/terms-and-condition"><i class="fa fa-chevron-circle-right"></i> Terms & Conditions</a></li>
+                                <li><a href="~/privacy-policy"><i class="fa fa-chevron-circle-right"></i> Privacy Policy</a> </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 service-sm">
+                        <div class="footer-wid footer-menu pl-30">
+                            <h3 class="footer-wid-title">Services</h3>
+                            @{
+                                Html.RenderAction("ServicesForFooter", "OurServices");
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 footer-sm">
+                        <div class="footer-wid">
+                            <h3 class="footer-wid-title">Contact Us</h3>
+                            <span><i class="fa fa-map-marker-alt"> </i> @ConfigurationManager.AppSettings["CompanyAddress"]</span>
+                            <i class="fa fa-envelope"> </i> @ConfigurationManager.AppSettings["CompanyEmail"]<br />
+                            <i class="fa-solid fa-phone"></i> @ConfigurationManager.AppSettings["CompanyPhone"]<br />
+                            <i class="fa-solid fa-fax"></i> @ConfigurationManager.AppSettings["FaxNumber"]
+                            <ul class="opening-hour">
+                                <li>@ConfigurationManager.AppSettings["CompanyWorkingDays"] : <span>@ConfigurationManager.AppSettings["CompanyWorkingHours"]</span></li>
+
+                            </ul>
+                            <div class="social-icos">
+                                <ul>
+                                    <li><a href="@ConfigurationManager.AppSettings["CompanyFacebook"]" target="_blank"><i class="fa-brands fa-facebook-f"></i></a> </li>
+                                    <li><a href="@ConfigurationManager.AppSettings["CompanyTwitter"]" target="_blank"><i class="fa-brands fa-x-twitter"></i></a> </li>
+                                    <li>
+                                        <a href="@ConfigurationManager.AppSettings["CompanyGoogle"]" target="_blank"><i class="fa-brands fa-google"></i></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright-area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <p>
+                            <span>© @DateTime.Now.Year  @ConfigurationManager.AppSettings["CompnayName"]. All Rights Reserved. </span>
+                        </p>
+                    </div>
+                    <div class="col-lg-6 text-end">
+                        <ul class="list-inline">
+                            <li><img src="~/SysTheme/fetheme/assets/img/mastercard.png" alt="payment" /></li>
+                            <li><img src="~/SysTheme/fetheme/assets/img/paypal.png" alt="payment" /></li>
+                            <li><img src="~/SysTheme/fetheme/assets/img/visa02.png" alt="payment" /></li>
+                            <li><img src="~/SysTheme/fetheme/assets/img/americanexpress.png" alt="payment" /></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <a href="#" id="back-to-top" title="Back to Top">
+        <i class="fa fa-long-arrow-up"></i>
+    </a>
+    <script src="~/SysTheme/fetheme/assets/js/jquery.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/owl.carousel.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/jquery.slicknav.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/mixitup.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/wow.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/jquery.counterup.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/waypoints.min.js"></script>
+    <script src="~/SysTheme/fetheme/assets/js/active.js"></script>
+    @*<script src="~/SysTheme/fetheme/assets/dist/color-switcher.js"></script>*@
+    <script src="~/SysTheme/fetheme/assets/dist/active-switcher.js"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            // Get the current URL
+            var currentUrl = window.location.pathname;
+            var linkUrlShop = "/products";
+            var linkUrlShopDetail = "/product-detail";
+
+            // Check if the link URL matches the current URL
+            if (currentUrl.includes(linkUrlShop) || currentUrl.includes(linkUrlShopDetail)) {
+                $("#shopnavitem").addClass('active'); // Add active class to the matching link
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var url = window.location.pathname; // Get the current URL path
+            // Loop through each anchor tag inside list items
+            //$('#navigation a').each(function () {
+            //    var href = $(this).attr('href'); // Get the href attribute value
+            //    if (url.startsWith(href)) {
+            //        $(this).addClass('active'); // Add 'active' class to current link
+            //        $(this).closest('li').addClass('active'); // Add 'active' class to closest li element
+            //        $(this).closest('ul').closest('li').addClass('active'); // Add 'active' class to closest ul's parent li
+            //    }
+            //});
+            $('#navigation li a').on('click', function () {
+                $('#homeMenu').removeClass('active');
+            });
+
+            var currentPath = window.location.pathname.toLowerCase();
+            var isActive = false;
+
+            $('#navigation li a').each(function () {
+                var href = $(this).attr('href').toLowerCase();
+                if (currentPath === href) {
+                    $('#navigation li').removeClass('active');
+                    $(this).parent().addClass('active');
+                    isActive = true;
+                }
+            });
+            if (!isActive) {
+                $('#homeMenu').addClass('active');
+            }
+        });
+    </script>
+</body>
+</html>

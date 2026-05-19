@@ -1,0 +1,77 @@
+﻿@model SSS.Repo.Model.Patrol
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+<style>
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+</style>
+
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Add Patrol</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                @*<a href="javascript:;" class="collapse">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>*@
+
+            </div>
+        </div>
+        <div class="box-body big">
+            <div class="alert alert-danger" style="display:none" id="errormessage"></div>
+            @using (Html.BeginForm("", "", FormMethod.Post, new { @class = "form-horizontal", @name = "Crud", @id = "Crud" , @onsubmit = "submitForm(event)" }))
+            {
+                @Html.HiddenFor(a => a.PatrolID)
+
+
+                <div class="form-group">
+                    <div class="col-lg-12">
+                        <label class="control-label">Assign to</label>
+                        @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.ScheduledClients, "--Select Client--", new { @id = "clientdropdown", @class = "form-control selectpicker",  style = "text-transform:capitalize;", data_live_search = "true" , @required="required" })
+                        @*@Html.HiddenFor(a => a.DisplayId, new { @id = "selectedGuardID" })*@
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <div class="col-sm-3">
+                        <label for="DateFrom">Date From</label>
+                        <input type="text" id="DateFrom" name="DateFrom" class="form-control" readonly />
+                    </div>
+                    <div class="col-sm-3">
+                        <label for="DateTo">Date To</label>
+                        <input type="text" id="DateTo" name="DateTo" class="form-control" readonly />
+                    </div>
+                    <div class="col-lg-6">
+                        <label class="control-label">Status</label>
+                        @Html.DropDownListFor(a => a.PatrolStatus, (IEnumerable<SelectListItem>)ViewBag.StatusCategory, new { @class = "form-control", style = "text-transform:capitalize;" , @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <div class="col-sm-12">
+                        <label class="control-label">Remarks</label>
+                        @Html.TextAreaFor(a => a.Remarks, new { @class = "form-control", @type = "text", @placeholder = "Remarks", @maxlength = "200",  @rows = "5", @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="#" onclick="Bind()" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Patrol.js"></script>

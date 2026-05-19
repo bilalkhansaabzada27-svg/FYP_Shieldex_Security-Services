@@ -1,0 +1,957 @@
+﻿@model SSS.Repo.Model.IncidentReport
+@using System.Configuration;
+@using SSS.Common
+@{
+    ViewBag.Title = "PrintIncidentReport";
+    Layout = null;
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+
+<div class="form-group" id="hidediv">
+    <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+</div>
+
+<div id="divToPrint">
+
+    <style>
+        input {
+            background: none;
+        }
+
+        body {
+            /*font-weight: bolder;*/
+            letter-spacing:.5px;
+            word-spacing: 2px;
+            line-height: 25px;
+        }
+        p{
+            margin:0;
+        }
+
+
+        .cont {
+            background: white;
+            padding-top: 25px;
+        }
+
+        .vehicleFormLogo {
+            width: 14rem;
+            height: 13rem;
+        }
+
+        .logo-div {
+            display: flex;
+            justify-content: center;
+        }
+
+        .head {
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .head-sec {
+            display: flex;
+            /*justify-content:center;*/
+            align-items: center;
+        }
+
+        .head-p {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .bottom-sec {
+            margin: 3rem 5rem 5.5rem 5.5rem;
+        }
+        /* .inp-sec {
+            display: flex;
+        }*/
+        .input-row {
+            display: flex;
+        }
+
+
+
+            .input-row input {
+                width: 65%;
+                box-sizing: border-box;
+            }
+
+        .inp {
+            border-bottom: 1px solid !important;
+            border: none;
+        }
+
+        .sec3 {
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-top: 1.5rem;
+        }
+
+        .text-danger {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+
+        .input-container {
+            flex: 1;
+            display: flex;
+            align-items:end;
+        }
+
+        .car {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .note-text {
+            color: red;
+            font-weight: bold;
+            font-size: 18px
+        }
+
+        .car-condition-text {
+            color: red;
+            font-weight: bolder;
+        }
+
+        hr {
+            height: 2px;
+            background-color: black;
+        }
+
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        @@media print {
+            #logo {
+                margin-left: 0px;
+                margin-top: -10%;
+            }
+
+            .head {
+                text-align: center;
+                margin-top: -2%;
+            }
+
+            .head-p {
+                text-align: center;
+            }
+
+            #employee {
+                margin-top: -40px !important;
+                margin-right: 0px !important;
+                font-size: 11px !important;
+            }
+
+                #employee input {
+                    width: 70px !important;
+                }
+
+            .b-cont{
+                margin-top:0;
+            }
+            #priority {
+                width: 750px;
+            }
+
+            #Priority_section {
+                margin-left: -10%;
+                width: 5px;
+            }
+
+            #facility_section {
+                margin-left: 25%;
+                margin-top: -6%;
+            }
+
+            #visitor {
+                margin-left: 5px !important;
+            }
+
+            #staff {
+                margin-left: 5px !important;
+            }
+
+            #client {
+                margin-left: 5px !important;
+            }
+
+            #victim {
+                margin-left: 5px !important;
+            }
+
+            #witness {
+                margin-left: 5px !important;
+            }
+
+            #other {
+                margin-left: 5px !important;
+            }
+
+            #printButton {
+                display: none !important;
+            }
+
+            .logo-div img {
+                width: 8rem !important;
+                height: 7rem !important;
+            }
+
+            .logo-div {
+                margin-top: 5px !important;
+            }
+
+            .head-sec {
+                margin-top: -20px !important;
+                margin-left: 100px !important;
+            }
+
+            .head {
+                font-size: 22px !important;
+            }
+
+            .inc-head {
+                font-size: 20px !important;
+            }
+
+            #Priority_section {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .priority_t, .d-o-w, .t-o-i, .r-p-b, .p-i-r, .p-no, .r-r-b {
+                text-wrap: nowrap !important;
+            }
+
+                
+
+            .priority-m {
+                margin: 0 !important;
+            }
+
+            .radio-container {
+                display: flex !important;
+                align-items: center !important;
+                overflow: nowrap;
+            }
+
+            .radio-cont {
+                margin-left: -20px !important;
+            }
+
+            .radio-button {
+                margin: 0 !important;
+            }
+
+            .d-cont {
+                margin-top: 20px !important;
+            }
+
+            .f-cont {
+                margin-top: -30px !important;
+            }
+
+            .r-cont {
+                margin-top: 20px !important;
+            }
+
+            .s-cont {
+                margin-top: -30px !important;
+            }
+
+            .person-i-cont {
+                display: flex !important;
+            }
+
+                .person-i-cont div {
+                    font-size: 15px !important;
+                }
+
+            .person-i-div {
+                display: flex !important;
+                justify-content: space-between !important;
+            }
+
+            .b-cont {
+                margin-top: 1rem !important;
+            }
+
+            .b-desc {
+                font-size: 13px !important;
+            }
+
+            .r-r-b-cont {
+                margin-bottom: 10px !important;
+            }
+
+            .y-n {
+                margin: 0 !important;
+                font-size: 10px !important;
+                display: flex !important;
+                align-items: center !important;
+                margin-left: 5px !important;
+            }
+        }
+    </style>
+
+    <div class="container cont">
+       
+        <div class="row head-sec">
+            <div class="col-lg-3 logo-div" id="logo"><img class="vehicleFormLogo img-rounded" src="@ConfigurationManager.AppSettings["LogoBlack"]" alt=""></div>
+            <div class="col text-center " style="margin-left:20px; margin-top:20px;">
+                <h1 class="head"> @ConfigurationManager.AppSettings["CompnayName"]</h1>
+                <h1 class="text-center  inc-head head">
+                    INCIDENT REPORT
+                </h1>
+            </div>
+        </div>
+       
+        <div class="bottom-sec">
+            <div id="employee" style="text-align:end;">
+                <label for="date" style="font-weight:bold; font-size:20px;">Employee ID: </label>
+                <input type="text" class="inp" disabled id="employeeId" value="@Model.Guards_ID" name="date">
+            </div>
+            <br />
+
+            <div class="row" id="priority">
+                <div class="col-md-4" id="Priority_section">
+                    <div class="row priority-m" style="display:flex;margin-left:1px;">
+                        <div class="priority_t">Priority Code:</div>
+                        @if (Model.PriorityCode == "1")
+                        {
+                            <div class="" style="margin-left: 4px;">
+                                <label class="radio-container">
+                                    1
+                                    <input type="radio" disabled name="PriorityCode" checked />
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    2
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    3
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        else if (Model.PriorityCode == "2")
+                        {
+                            <div class="" style="margin-left: 4px;">
+                                <label class="radio-container">
+                                    1
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    2
+                                    <input type="radio" disabled name="PriorityCode" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    3
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="" style="margin-left: 4px;">
+                                <label class="radio-container">
+                                    1
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    2
+                                    <input type="radio" disabled name="PriorityCode" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-container">
+                                    3
+                                    <input type="radio" disabled name="PriorityCode" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-8" id="facility_section Priority_section">
+                    <div class="priority-m" style="display:flex;">
+                        <div class=" priority-t">Facility Type:</div>
+                        @if (Model != null && Model.FacilityType != null &&  Model.FacilityType.Contains("Corporate"))
+                        {
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Corporate
+                                    <input type="radio" disabled name="FacilityType" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Clinic
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Shelter
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Residential
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Construction
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        @if (Model != null && Model.FacilityType != null && Model.FacilityType.Contains("Clinic"))
+                        {
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Corporate
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Clinic
+                                    <input type="radio" disabled name="FacilityType" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Shelter
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Residential
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Construction
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        @if (Model != null && Model.FacilityType != null && Model.FacilityType.Contains("Shelter"))
+                        {
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Corporate
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Clinic
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Shelter
+                                    <input type="radio" disabled name="FacilityType" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Residential
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Construction
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        @if (Model != null && Model.FacilityType != null && Model.FacilityType.Contains("Residential"))
+                        {
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Corporate
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Clinic
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Shelter
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Residential
+                                    <input type="radio" disabled name="FacilityType" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Construction
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+                        @if (Model != null && Model.FacilityType != null && Model.FacilityType.Contains("Constraction"))
+                        {
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Corporate
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Clinic
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Shelter
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Residential
+                                    <input type="radio" disabled name="FacilityType" />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            <div class="" style="margin-left: 2rem;">
+                                <label class="radio-cont">
+                                    Construction
+                                    <input type="radio" disabled name="FacilityType" checked />
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-row d-cont" style="margin-top:2rem;">
+                <div class="input-container">
+                    <label for="date">Date:</label>
+                    @{
+                        var dt = @Model.Date?.ToString("dd/MM/yyyy") ?? "";
+                    }
+                    <input style="width:80%;" type="text" disabled value="@dt" class="inp" id="date" name="date">
+                </div>
+                <div class="input-container d-o-w">
+                    <label for="tour">Day of the weak:</label>
+                    <input style="width:60%;" type="text" disabled value="@Model.DayOfTheWeek" class="inp" id="tour" name="tour">
+                </div>
+                @{
+                    // Check if Model.Time is not null and is a valid TimeSpan or DateTime
+                    string formattedTime = Model.Time.HasValue ? DateTime.Today.Add(Model.Time.Value).ToString("hh:mm") : string.Empty;
+                    string period = Model.Time.HasValue ? DateTime.Today.Add(Model.Time.Value).ToString("tt") : string.Empty;
+                }
+
+                <div class="input-container">
+                    <label for="name">Time:</label>
+                    <input style="width:70%;" type="text" disabled value="@formattedTime" class="inp" id="name" name="name">
+
+                    <div class="">
+                        <label class="radio-container">
+                            AM
+                            <input type="radio" disabled name="Time" @(period == "AM" ? "checked" : "") />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <div class="" style="margin-left: 2rem;">
+                        <label class="radio-container">
+                            PM
+                            <input type="radio" disabled name="Time" @(period == "PM" ? "checked" : "") />
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="f-cont" style="display:flex;">
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="plate">Facility:</label>
+                    <input style="width:100%;" disabled type="text" value="@Model.Facility" class="inp" id="plate" name="plate">
+                </div>
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="tour">Post:</label>
+                    <input type="text" style="width:90%;" disabled value="@Model.Post" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container t-o-i" style="margin-top:3rem;">
+                    <label for="name">Type of incident:</label>
+                    <input style="width:60%;" type="text" disabled class="inp" value="@Model.TypeOfIncident" id="name" name="name">
+                </div>
+            </div>
+
+            <div class="input-row r-cont" style="margin-top:3rem;">
+                <div class="input-container r-p-b">
+                    <label for="report">Report prepaired by:</label>
+                    <input style="width:60%;" type="text" disabled value="@Model.ReportPreparedBy" class="inp" id="report" name="report">
+                </div>
+                <div class="input-container" style="text-align:end;">
+                    <label for="tour">Title:</label>
+                    <input style="width:95%;" type="text" disabled value="@Model.Title" class="inp" id="tour" name="tour">
+                </div>
+
+            </div>
+
+            <div class="s-cont" style="display:flex;">
+                <div class="input-container" style="margin-top:3rem;">
+                    <label for="plate">Signature:</label>
+                    @if (!string.IsNullOrEmpty(Model.Signature))
+                        {
+                            <img style="width: 150px; height: 50px; background:;filter: contrast(0.5) brightness(0.2);" src="~/Uploads/GuardPhoto/@Model.Signature" />
+                        }
+                    </div>
+                <div class="input-container p-i-r" style="margin-top:3rem;">
+                    <label for="tour">Pages in report:</label>
+                    <input type="text" style="width:60%;" disabled value="@Model.PagesInReport" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container p-no" style="margin-top:3rem;">
+                    <label for="name">Page #:</label>
+                    <input style="width:80%;" type="text" disabled value="@Model.PageNumber" class="inp" id="name" name="name">
+                </div>
+            </div>
+
+
+            <div class="row person-i-div" style="margin-top:10px;">
+                <div class="col-md-3" style=" font-weight: bold;">PERSONS INVOLVED: </div>
+                <div class="col-md-9 person-i-cont">
+                    <div class="col-md-2" id="visitor">V=visitor</div>
+                    <div class="col-md-2" id="staff">S=Staff</div>
+                    <div class="col-md-2" id="client">C=Client</div>
+                    <div class="col-md-2" id="victim">V=Victim</div>
+                    <div class="col-md-2" id="witness">W=Witness</div>
+                    <div class="col-md-2" id="other">O=Other</div>
+                </div>
+            </div>
+
+            @Html.Raw(Model.PersonsInvolved)
+
+            <div class=" b-cont" style="">
+                <div class="" style="display:flex;">
+                    <p class="b-desc" style=" font-weight: bold;">  BRIEF DESCRIPTION OF INCIDENT:(Who, When, Why, Where and How) information on additional page</p>
+
+                    @if (Model.BriefDescriptionInformationOnAdditionalPage == true)
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="BriefDescriptionInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="BriefDescriptionInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="BriefDescriptionInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="BriefDescriptionInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+                </div>
+            </div>
+            @Html.Raw(Model.BriefDescription)
+            @*<table style="width:100%; ">
+
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                </table>*@
+
+            <div class="b-cont" style="margin-top:2rem;">
+                <div class="" style="display:flex;">
+                    <p class="b-desc" style=" font-weight: bold;">  EMERGENCY RESPONDERS:(NYPD - DHSP - EMS - FDNY) <i>List all that apply</i> - information on additional page</p>
+                    @if (Model.EmergencyInformationOnAdditionalPage == true)
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="EmergencyInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="EmergencyInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="EmergencyInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="EmergencyInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+            @Html.Raw(Model.EmergencyResponders)
+            @*<table style="width:100%">
+                    <tr>
+                        <th>Responder</th>
+                        <th>Time Called </th>
+                        <th>Time Arrived</th>
+                        <th>Name</th>
+                        <th>Badge</th>
+                        <th>Unit</th>
+                        <th>Comments</th>
+
+                    </tr>
+                </table>*@
+
+
+            <div class="b-cont" style="margin-top:2rem;">
+                <div class="" style="display:flex; justify-content:space-between">
+                    Injuries: information on additional page
+                    @if (Model.InjuriesInformationOnAdditionalPage == true)
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="InjuriesInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="InjuriesInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="y-n" style="margin-left:2rem;">
+                            <label class="radio-container">
+                                YES
+                                <input type="radio" disabled name="InjuriesInformationOnAdditionalPage" />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        <div class="y-n" style="margin-left: 2rem;">
+                            <label class="radio-container">
+                                NO
+                                <input type="radio" disabled name="InjuriesInformationOnAdditionalPage" checked />
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+            @Html.Raw(Model.InjuriesDescription)
+
+            @*<table style="width:100%">
+                    <tr>
+                        <th>Name</th>
+                        <th>Type of Injury </th>
+                        <th>Removed to Hospital</th>
+                        <th>Hospital</th>
+
+                    </tr>
+
+                </table>*@
+
+
+            <div>
+                <i>For Office/Staff/Corporate Officer use only.</i>
+            </div>
+            <div class="row r-r-b-cont" style="display:flex;">
+                <div class="input-container r-r-b col" style="margin-top:1rem;">
+                    <label for="plate">Report Reviewed by/print:</label>
+                    <input style="width:50%;" type="text" disabled class="inp" value="@Model.ReportReviewedByPrint" id="plate" name="plate">
+                </div>
+                <div class="input-container col" style="margin-top:1rem;">
+                    <label for="tour">Title:</label>
+                    <input type="text" style="width:80%;" disabled value="@Model.Title" class="inp" id="tour" name="tour">
+                </div>
+                <div class="input-container col" style="margin-top:1rem;">
+                    @{
+                        var date = @Model.Date?.ToString("dd/MM/yyyy");
+                    }
+                    <label for="name">Date:</label>
+                    <input style="width:80%;" type="text" disabled value="@date" class="inp" id="name" name="Date">
+                </div>
+            </div>
+
+            <div class="">
+                <label class="">
+                    <input type="checkbox" disabled name="headlights" />
+                    Security Director/peace Officer Corporate OfficerReport Attached
+                </label>
+            </div>
+
+            <div class="" style="margin-top:1rem;">
+                <div class="" style="display: flex; font-weight: bold;">
+                    DISPOSITION/ACTION TAKEN:To be completed by program Analyst/Corporate Officer Only
+
+                </div>
+
+            </div>
+
+            @Html.Raw(Model.Discription_CorporateOfficerOnly)
+
+            @*<table style="width:100%; ">
+
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                    <tr style="height:25px;">
+                        <td></td>
+
+                    </tr>
+                </table>*@
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>
+
+
+

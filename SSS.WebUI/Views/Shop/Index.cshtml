@@ -1,0 +1,83 @@
+﻿@model IEnumerable<SSS.Repo.Model.Products>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+
+}
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Content/sss_img/Shop-banner.jpg);">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Shop</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / shop
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Gallery Area -->
+<!-- Start Main Content Area -->
+<section class="shop-section">
+    <div class="container">
+        <div class="row">
+            <!-- Blog Left Sidebar -->
+            <div class="col-xl-3 col-lg-4">
+                <!-- Categories -->
+                @{
+                    Html.RenderAction("SidebarProductCategory", "Shop");
+                }
+                @*<div class="widget recent_posts">
+                        <h3 class="widget-title">Categories</h3>
+                        <ul>
+                            <li>
+                                <a href="#">Apartment Cleaning</a>
+                            </li>
+
+                        </ul>
+                    </div>*@ <!-- End Categories -->
+
+            </div>
+            <!-- End Blog Left Sidebar -->
+            <!-- Blog Main-content Sidebar -->
+            <div class="col-xl-9 col-lg-8">
+                <div class="row shorting" id="Container">
+                    @foreach (var item in Model)
+                    {
+                        <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6 mix category-a category-b">
+                            <div class="shop-item-block product">
+                                <a class="my-link" href="@Url.RouteUrl("product-detail", new { controller = "Shop", action = "Product_detail", id = item.ProductName.ToSeoUrl() + "-" + item.ProductId })">
+                                    <div class="shop-single-item shop-item-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ProductImage);">
+
+                                    </div>
+                                </a>
+                                <h3>@item.ProductName</h3>
+                                <span>@ConfigurationManager.AppSettings["Currency"]@item.Price</span>
+                                <a class="cart-btn" href="@Url.RouteUrl("product-detail", new { controller = "Shop", action = "Product_detail", id = item.ProductName.ToSeoUrl() + "-" + item.ProductId })"> Read More</a>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+            <!-- End Blog Main-content Sidebar -->
+        </div>
+    </div>
+</section>
+<!-- End Main Content Area -->
+<!-- Subscribe Section -->
+@{
+    Html.RenderAction("Subscribers_detail", "Home");
+}
+<!-- End Subscribe Section -->
+<!-- End Gallery Area -->

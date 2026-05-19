@@ -1,0 +1,32 @@
+﻿@using SSS.Common
+
+@{
+    ViewBag.Title = "Dropdown";
+    Layout = null;
+}
+<!-- Dropdown Section -->
+<a class="heading-elements-toggle"><i class="icon-ellipsis font-medium-3"></i></a>
+@using (Html.BeginForm("Index", "UniformVoucher", FormMethod.Get, new { id = "UniformVoucher" }))
+{
+    @Html.DropDownList("AssignTo_ID", (IEnumerable<SelectListItem>)ViewBag.Guards, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+  
+}
+<!-- /Dropdown Section -->
+
+<style>
+    .dropdown_blog {
+        background-color: inherit;
+        position: absolute;
+        top: 14px;
+        right: 180px;
+        width: 174px;
+        height: 33px;
+        margin-top: 55px;
+    }
+</style>
+
+<script>
+    function submitForm() {
+        document.getElementById("UniformVoucher").submit();
+    }
+</script>

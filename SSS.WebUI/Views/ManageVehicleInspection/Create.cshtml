@@ -1,0 +1,574 @@
+﻿
+
+@using SSS.Common
+@model SSS.Repo.Model.VehicleInspectionDTO
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Vehicle Inspection Report</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Vehicle Inspection Report</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Create Vehicle Inspection Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                <a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("Create", "ManageVehicleInspection", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.VehicleInspectionReportID)
+                @Html.HiddenFor(a => a.VehicleInspectionReportID)
+                <div class="form-group">
+                    @*<div class="col-sm-6">
+                        <label class="control-label">Created Date</label>
+                        @Html.TextBoxFor(a => a.CreatedDate, new { @class = "form-control", @type = "date", @placeholder = "CreatedDate ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.CreatedDate, "", new { @class = "text text-danger" })
+                    </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">Employee Name<sup class="text-danger">*</sup></label>
+
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guradlist, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.EmployeeName, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Driver Name<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.DriverName, new { @class = "form-control", @type = "text", @placeholder = "Driver Name", @maxlength = "40" })
+                        @Html.ValidationMessageFor(a => a.DriverName, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    @*<div class="col-sm-6">
+                        <label class="control-label">Driver Signature</label>
+                        @Html.TextBoxFor(a => a.DriverSignature, new { @class = "form-control", @type = "file", @placeholder = "DriverSignature", @maxlength = "40" })
+                        @Html.ValidationMessageFor(a => a.DriverSignature, "", new { @class = "text text-danger" })
+                    </div>*@
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Supervisor Name<sup class="text-danger">*</sup></label>
+
+                        @Html.DropDownListFor(a => a.Supervisor_Id, (IEnumerable<SelectListItem>)ViewBag.supervisors, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.SupervisorName, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Date<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Date, new { @class = "form-control", @type = "date", @placeholder = "Date ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Date, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Tour<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Tour, new { @class = "form-control", @type = "text", @placeholder = "Tour ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.Tour, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Plate No<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.PlateNo, new { @class = "form-control", @type = "number", @placeholder = "Plate No ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.PlateNo, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Beginning Mileage<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.BeginningMileage, new { @class = "form-control", @type = "number", @placeholder = "Beginning Mileage ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.BeginningMileage, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Ending Mileage<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.EndingMileage, new { @class = "form-control", @type = "number", @placeholder = "Ending Mileage ", @maxlength = "40", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.EndingMileage, "", new { @class = "text text-danger" })
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Supervisor Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('supervisor')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="supervisorSignatureInput" name="Supervisor_Image" type="file" accept="image/*" />
+                        <img id="uploadedSupervisorSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Driver Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('driver')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="driverSignatureInput" name="Driver_Image" type="file" accept="image/*" />
+                        <img id="uploadeddriverSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                </div>
+
+
+                //vehicle inspection item
+
+                <div class="box-body big">
+
+
+
+
+                    <div class="form-group">
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Head lights<sup class="text-danger">*</sup></label>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Headlights, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Headlights, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Headlights, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Headlights, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Directional Signals<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.DirectionalSignals, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.DirectionalSignals, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.DirectionalSignals, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.DirectionalSignals, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Tail Lights<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.TailLights, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.TailLights, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.TailLights, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.TailLights, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Tires<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Tires, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Tires, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Tires, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Tires, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Battery<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Battery, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Battery, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Battery, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Battery, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Wind shield:</label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Windshield, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Windshield, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Windshield, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Windshield, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Wipers<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Wipers, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Wipers, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Wipers, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Wipers, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Air Conditioner<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.AirConditioner, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.AirConditioner, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.AirConditioner, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.AirConditioner, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Horn<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Horn, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Horn, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Horn, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Horn, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Over heating<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Overheating, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Overheating, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Overheating, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Overheating, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Oil<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.Oil, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Oil, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.Oil, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.Oil, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Vehicle Leakage<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.VehicleLeakage, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.VehicleLeakage, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.VehicleLeakage, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.VehicleLeakage, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Fuel Level<sup class="text-danger">*</sup></label>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Empty</label>
+                            @Html.RadioButtonFor(a => a.FuelLevel, "Empty", new { @class = "text", @type = "radio", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.FuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">1/4</label>
+                            @Html.RadioButtonFor(a => a.FuelLevel, "1/4", new { @class = "text", @type = "radio", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.FuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">1/2</label>
+                            @Html.RadioButtonFor(a => a.FuelLevel, "1/2", new { @class = "text", @type = "radio", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.FuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">3/4</label>
+                            @Html.RadioButtonFor(a => a.FuelLevel, "3/4", new { @class = "text", @type = "radio", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.FuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Full</label>
+                            @Html.RadioButtonFor(a => a.FuelLevel, "Full", new { @class = "text", @type = "radio", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.FuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Exterior Condition<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.ExteriorCondition, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.ExteriorCondition, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.ExteriorCondition, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.ExteriorCondition, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <div class="col-sm-2">
+                            <label class="control-label">Interior Condition<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Yes</label>
+                            @Html.RadioButtonFor(a => a.InteriorCondition, true, new { @class = "radio-button", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.InteriorCondition, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">No</label>
+                            @Html.RadioButtonFor(a => a.InteriorCondition, false, new { @class = "radio-button", @required = "required", @checked = "checked" })
+                            @Html.ValidationMessageFor(a => a.InteriorCondition, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Vehicle Body Condition<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.TextAreaFor(a => a.VehicleBodyCondition, new { @class = "form-control", @type = "textarea", @placeholder = "", @maxlength = "40" })
+                            @Html.ValidationMessageFor(a => a.VehicleBodyCondition, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Location Vehicle<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.TextAreaFor(a => a.LocationVehicle, new { @class = "form-control", @type = "textarea", @placeholder = "", @maxlength = "40" })
+                            @Html.ValidationMessageFor(a => a.LocationVehicle, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-2">
+                            <label class="control-label">Current Fuel Level<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.TextAreaFor(a => a.CurrentFuelLevel, new { @class = "form-control", @type = "textarea", @placeholder = "" })
+                            @Html.ValidationMessageFor(a => a.CurrentFuelLevel, "", new { @class = "text text-danger" })
+                        </div>
+                        <div class="col-sm-2">
+                            <label class="control-label">Comments<sup class="text-danger">*</sup></label>
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.TextAreaFor(a => a.Comments, new { @class = "form-control", @type = "textarea", @placeholder = "", })
+                            @Html.ValidationMessageFor(a => a.Comments, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    @*<div class="form-group pull-right">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <a href="/ManageVehicleInspection/VehicleInspectionItemList" class="btn btn-danger">Cancel</a>
+                    </div>*@
+
+
+
+
+                </div>
+
+                <div class="form-group pull-right">
+                    <button type="button" class="btn btn-success" onclick="prepareFormForSubmission()">Save</button>
+                    <a href="/ManageVehicleInspection/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <br />
+                <br />
+            }
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+    .box-title {
+       background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+</style>
+
+
+
+<script>
+    function openSignaturePopup(type) {
+        const popup = window.open(`/ManageDigitalSignature/Index?type=${type}`, 'signaturePopup', 'width=600,height=400');
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === type) {
+                const base64Signature = event.data.signature;
+                bindSignatureToForm(type, base64Signature);
+            }
+        }, false);
+    }
+
+    function bindSignatureToForm(type, base64Signature) {
+        if (type === 'supervisor') {
+            const uploadedSupervisorSignature = document.getElementById('uploadedSupervisorSignature');
+            uploadedSupervisorSignature.src = base64Signature;
+            uploadedSupervisorSignature.style.display = 'block';
+            document.getElementById('supervisorSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        } else if (type === 'driver') {
+            const uploadeddriverSignature = document.getElementById('uploadeddriverSignature');
+            uploadeddriverSignature.src = base64Signature;
+            uploadeddriverSignature.style.display = 'block';
+            document.getElementById('driverSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        }
+    }
+
+    function convertBase64ToFile(base64Data, fileName) {
+        if (!base64Data.includes('data:image')) {
+            console.error('Invalid base64 data. Ensure the base64 string is an image.');
+            return null;
+        }
+
+        const byteString = atob(base64Data.split(',')[1]); // Get the base64-encoded part
+        const mimeType = base64Data.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)[1]; // Extract MIME type
+
+        const byteArray = new Uint8Array(byteString.length);
+        for (let i = 0; i < byteString.length; i++) {
+            byteArray[i] = byteString.charCodeAt(i);
+        }
+
+        return new File([byteArray], fileName, { type: mimeType });
+    }
+
+    function prepareFormForSubmission() {
+
+        const form = document.getElementById('Create'); // Replace with your form ID
+
+        // Check if the form is valid (this checks all 'required' fields)
+        if (!form.reportValidity()) {
+            // If the form is not valid, stop submission
+            return;
+        }
+
+        const supervisorSignatureInput = document.getElementById('supervisorSignatureInput');
+        const driverSignatureInput = document.getElementById('driverSignatureInput');
+
+        // If a base64 signature exists for supervisor, convert and append it as a file
+        if (supervisorSignatureInput.dataset.base64Signature) {
+            const base64SupervisorSignature = supervisorSignatureInput.dataset.base64Signature;
+            const supervisorFile = convertBase64ToFile(base64SupervisorSignature, 'supervisor_signature_VehicleInspection.png');
+            const supervisorDataTransfer = new DataTransfer();
+            supervisorDataTransfer.items.add(supervisorFile);
+            supervisorSignatureInput.files = supervisorDataTransfer.files;
+        }
+
+        // If a base64 signature exists for driver, convert and append it as a file
+        if (driverSignatureInput.dataset.base64Signature) {
+            const base64driverSignature = driverSignatureInput.dataset.base64Signature;
+            const driverFile = convertBase64ToFile(base64driverSignature, 'driver_signature_VehicleInspection.png');
+            const driverDataTransfer = new DataTransfer();
+            driverDataTransfer.items.add(driverFile);
+            driverSignatureInput.files = driverDataTransfer.files;
+        }
+
+        // Make sure the form gets submitted after setting the files
+        //document.getElementById('Create').submit();
+        form.submit();
+    }
+</script>

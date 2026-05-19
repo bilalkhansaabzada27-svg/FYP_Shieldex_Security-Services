@@ -1,0 +1,53 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Geolocation Tracking</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <button id="checkLocation">Check Location</button>
+    <div id="result"></div>
+
+    <script>
+        $(document).ready(function() {
+            $('#checkLocation').click(function() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        var userLatitude = position.coords.latitude;
+                        var userLongitude = position.coords.longitude;
+
+                        alert(userLatitude + userLatitude);
+                        // Replace with actual user ID
+                        var userID = 1;
+
+                        //$.ajax({
+                        //    url: '/checkLocation',
+                        //    method: 'POST',
+                        //    contentType: 'application/json',
+                        //    data: JSON.stringify({
+                        //        userID: userID,
+                        //        latitude: userLatitude,
+                        //        longitude: userLongitude
+                        //    }),
+                        //    success: function(response) {
+                        //        $('#result').text(response.message);
+                        //    },
+                        //    error: function() {
+                        //        $('#result').text('Error checking location.');
+                        //    }
+                        //});
+                    });
+                } else {
+                    $('#result').text('Geolocation is not supported by this browser.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

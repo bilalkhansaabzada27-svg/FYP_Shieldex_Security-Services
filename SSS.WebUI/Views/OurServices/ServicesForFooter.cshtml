@@ -1,0 +1,40 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using SSS.Common
+@using System.Configuration
+@{
+    ViewBag.Title = "ServicesForFooter";
+    Layout = null;
+}
+<style>
+    .footer_ul {
+        list-style-type:none !important;
+    }
+</style>
+
+
+
+<ul class="footer_ul">
+
+    @if (Model != null && Model.Count() > 0)
+    {
+        foreach (var item in Model)
+        {
+            if (item.Website_URL != null)
+            {
+                <li>
+                    <a href="@item.Website_URL"><i class="fa fa-chevron-circle-right"></i> @item.Title</a>
+                </li>
+
+            }
+            else
+            {
+                <li>
+                    <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })"><i class="fa fa-chevron-circle-right"></i> @item.Title</a>
+                </li>
+            }
+
+        }
+    }
+
+
+</ul>

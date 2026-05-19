@@ -1,0 +1,101 @@
+﻿@model IEnumerable<SSS.Repo.ClientsContractDetail>
+@{
+    ViewBag.Title = "BindEducation";
+    Layout = null;
+}
+
+<table cellpadding="0" cellspacing="0" border="0" class=" table table-bordered">
+    <thead>
+        <tr>
+            <th>Shift</th>
+            <th>Type</th>
+            <th>Gender</th>
+            <th>Number of Person</th>
+            @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+            {
+                <th>Salary</th>
+            }
+            else
+            {
+                <th>Rate/Hour</th>
+
+            }
+            @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+            { 
+            <th>WHT Amount</th>
+            }
+            else
+            {
+
+            }
+                
+                <th>Action </th>
+
+            </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th>
+                    @item.ShiftTypeId
+                </th>
+                <td>
+                    @item.GuardTypeId
+
+                </td>
+                <td>
+                    @item.Gender
+
+                </td>
+                <td>
+                    @item.NumberofGuards
+
+
+                </td>
+                <td>
+                    @*@item.HourlyRate*@
+                    @SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(item.HourlyRate)
+
+                </td>
+
+                @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                {
+                    <td>
+                        @*@item.WHTAmount*@
+                        @SSS.Common.BusinessManager.FormatToTwoDecimalPlaces2(item.WHTAmount)
+                    </td>
+                }
+
+
+                <td>
+                    <button onclick="RemoveGuardInfo(@item.ID)" class="btn btn-success" type="button"><i class="fa fa-trash"></i></button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
+<script>
+       function ShowGuardsInfoList()
+    {
+        $('#tblguardinfolist').load('@Url.Action("BindGuardInfo")');
+    }
+
+  //  ShowGuardsInfoList();
+
+    function RemoveGuardInfo(ID)
+    {
+       //  var id = $(this).data('id');
+        $.get('@Url.Action("RemoveGuardInfo")', { ID: ID }, function () {
+
+            ShowGuardsInfoList();
+            @*$('#clientsContractDetailsContainer').load('@Url.Action("GetAll")');*@
+
+            });
+    }
+</script>

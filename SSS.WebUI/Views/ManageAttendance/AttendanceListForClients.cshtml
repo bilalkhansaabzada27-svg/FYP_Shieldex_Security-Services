@@ -1,0 +1,85 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.AttendanceMasterDTO>
+@{
+    ViewBag.Title = "AttendanceListForClients";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int count = 0;
+}
+
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Check In/Out History Report</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Check In/Out History Report</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Guard Check In/Out History</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Attendance Date</th>
+                        <th>IP Address</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Hours Worked</th>                  
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                    <tr class="gradeX">
+                        <td>@item.AttendanceDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.AttendanceDetails[count].LocationIP</td>
+                            <td>@Convert.ToDateTime(item.AttendanceDetails[count].CheckInTime).ToString(BusinessManager.InOutTime())</td>
+                            <td>@Convert.ToDateTime(item.AttendanceDetails[count].CheckOutTime).ToString(BusinessManager.InOutTime())</td>
+                            <td>@item.AttendanceDetails[count].HoursWorked</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+            "scrollX": true,
+            //dom: 'Bfrtip'
+            //buttons: [
+            //    'copy', 'csv', 'excel', 'pdf', 'print'
+            //]
+
+        });
+    });
+</script>

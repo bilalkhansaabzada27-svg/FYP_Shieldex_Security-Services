@@ -1,0 +1,96 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.JobApplication>
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+
+    .container-fluid {
+        margin-top: 20px;
+    }
+
+    .box-title {
+        padding: 5px 10px !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .box-title h4 {
+            margin-bottom: 0px !important;
+        }
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/">Home</a>
+                </li>
+                <li>Dashboard</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Dashboard</h3>
+            </div>
+            <div class="description">Overview, Statistics and more</div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+
+    <div class="col-md-6">
+        <!-- BOX -->
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-table"></i>Job Applications</h4>
+                <div class="input-group add-on pull-right">
+                    <a href="/JobApplication/Index" class="btn btn-default">View All</a>
+                </div>
+
+            </div>
+            <div class="box-body" id="guardsonDutyGuards">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="gradeX">
+                                <td>@item.FirstName</td>
+                                <td>@item.EmailAddress</td>
+                                <td>@item.PhoneNumber</td>
+                                <td>@item.CurrentAddress</td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- /BOX -->
+    </div>
+
+
+    @{
+        Html.RenderAction("Inquiry", "WebDashboard");
+    }
+
+    @{
+        Html.RenderAction("Quotation", "WebDashboard");
+    }
+</div>

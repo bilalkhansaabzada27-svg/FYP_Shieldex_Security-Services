@@ -1,0 +1,125 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.MainSlider
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Main Slider</a>
+            </li>
+            <li>Our Main Slider</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Our Main Slider</h3>
+        </div>
+        
+    </div>
+</div>
+
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add Main Slider</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- ADVANCED -->
+    <div class="row">
+        <!-- BASIC -->
+        <div class="box-body big form-horizontal">
+            @using (Html.BeginForm("Create", "ManageMainSlider", FormMethod.Post, new { @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.SliderId)
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Main Heading <i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.MainHeading, new { @class = "form-control", @type = "text", @placeholder = "Main Heading", @maxlength = "90", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.MainHeading, "", new { @class = "text text-danger" })
+                    </div>
+                    <br />
+                    <br />
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-8">
+                        <label class="control-label">Sub Heading <i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.SubHeading, new { @class = "form-control", @type = "text", @placeholder = "Sub Heading", @maxlength = "90", @required = "required" })
+                        @Html.ValidationMessageFor(a => a.SubHeading, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <div class="col-sm-4 pull-left">
+                        <label class="control-label">Image</label>
+                        <input type="file" name="Image" id="Image" class="form-control" />
+                    </div>
+                    <br />
+                    <br />
+                </div>
+
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Description </label>
+                        @Html.TextAreaFor(a => a.Description, new { @class = "form-control editor1", id = "editor1", name = "editor1", @type = "text" })
+                    </div>
+                </div>
+
+                @*<div class="col-sm-4 pull-right">
+                @if (Model.Id > 0)
+                {
+                    <img src="~/Uploads/GuardPhoto/@Model.ImageURL" id="blah" style="width:100px;height:100px" />
+                }
+                else
+                {
+                    <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                }
+                <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+            </div>*@
+                <div class="form-group pull-right">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageMainSlider/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+
+                </div>
+
+            }
+
+        </div>
+    </div>
+
+    <script>
+        // Replace the <textarea id="editor1"> with a CKEditor
+        // instance, using default configuration.
+        CKEDITOR.replace('editor1');
+    </script>
+
+
+

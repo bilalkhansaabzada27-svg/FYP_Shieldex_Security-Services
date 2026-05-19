@@ -1,0 +1,105 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.EF.UserProfileLocationsDropDown_Result>
+@{
+    ViewBag.Title = "LocationsList";
+    Layout = null;
+    int branchId = 0;
+    string active = string.Empty;
+    if (CookieHandler.BranchId > 0)
+    {
+        branchId = CookieHandler.BranchId;
+    }
+}
+<style>
+    .title {
+        background-color: transparent !important;
+        border-bottom: 1px solid transparent;
+    }
+</style>
+<div class="container team-status" id="team-status">
+    <div id="scrollbar">
+        <div class="handle">
+        </div>
+    </div>
+    <div id="teamslider">
+        <ul class="team-list">
+            @foreach (var item in Model)
+            {
+                if (item.UsersProfile_ID == branchId)
+                {
+                    active = "current";
+                }
+
+                <li class="@active loc" id="@item.UsersProfile_ID">
+                    <a href="javascript:void(0);">
+                        @if (item.ProfilePhoto!=null)
+                        {
+                            string image = item.ProfilePhoto;
+                            if (File.Exists(Server.MapPath("~/Uploads/UserProfile/" + image)))
+                            {
+                                <span class="image">
+                                    <img alt="" src="~/Uploads/UserProfile/@image" />
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="image">
+                                    <img alt="" src="~/Images/noImage.jpg" />
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="image">
+                                <img alt="" src="~/Images/noImage.jpg" />
+                            </span>
+                        }
+
+                        <span class="title">
+                            @item.UserName
+                        </span>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-success" style="width: 35%">
+                                <span class="sr-only">35% Complete (success)</span>
+                            </div>
+                            <div class="progress-bar progress-bar-warning" style="width: 20%">
+                                <span class="sr-only">20% Complete (warning)</span>
+                            </div>
+                            <div class="progress-bar progress-bar-danger" style="width: 10%">
+                                <span class="sr-only">10% Complete (danger)</span>
+                            </div>
+                        </div>
+                        <span class="status">
+                            <div class="field">
+                                <span class="badge badge-green">@item.ClientTotal</span> Clients
+                                <span class="pull-right fa fa-check"></span>
+                            </div>
+                            <div class="field">
+                                <span class="badge badge-orange">@item.GuardsTotal</span> Guards
+                                <span class="pull-right fa fa-adjust"></span>
+                            </div>
+                            <div class="field">
+                                <span class="badge badge-red"><i class="fa fa-align-right"></i></span> @item.ProfileStatus
+                                <span class="pull-right fa fa-list-ul"></span>
+                            </div>
+                        </span>
+                    </a>
+                </li>
+                active = string.Empty;
+            }
+
+        </ul>
+    </div>
+</div>
+
+<script>
+    $(".loc").unbind("click").bind('click', function () {
+        debugger;
+        var id = $(this).attr('id');
+        $.get('../../ManageLocations/LocationsSession', { id: id }, function () {
+            debugger;
+            location.reload(true);
+        })
+    })
+</script>

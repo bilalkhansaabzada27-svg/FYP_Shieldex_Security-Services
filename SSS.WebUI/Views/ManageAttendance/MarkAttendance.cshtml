@@ -1,0 +1,102 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.MarkAttendanceDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.dtp').datepicker({
+
+        });
+        $(".dtp").change(function () {
+            setTimeout(function () {
+                $(".dtp").datepicker('hide');
+                $(".dtp").blur();
+            }, 50);
+        });
+    });
+
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<style>
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+    .mark-cont div, .mark-cont label{
+        padding-inline:5px;
+    }
+    #block-ui-overlay {
+        z-index: 1000;
+        border: none;
+        margin: 0px;
+        padding: 0px;
+        width: 100%;
+        height: 100%;
+        top: 0px;
+        left: 0px;
+        background-color: rgb(0, 0, 0);
+        opacity: 0.05;
+        cursor: wait;
+        position: fixed;
+    }
+</style>
+<div id="block-ui-overlay" style="display:none;"></div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Mark Attendance</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("BindGuardList", "ManageAttendance", FormMethod.Post, new { @name = "BindGuardList", @id = "BindGuardList", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.AttendanceMasterID)
+                <div class="form-group mark-cont">
+                    <label class="col-sm-1 control-label">Date<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        <input class="form-control dtp" type="text" value="@DateTime.Now.Date.ToString(BusinessManager.GenralDateForamt())" name="AttendanceDate" id="AttendanceDate" size="10">
+                        @Html.ValidationMessageFor(a => a.AttendanceDate, "", new { @class = "text text-danger" })
+                    </div>
+                    @*<label class="col-sm-1 control-label">Shift<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.DropDownListFor(a => a.ShiftTypeId, (IEnumerable<SelectListItem>)ViewBag.ShiftTypesAll, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(a => a.ShiftTypeId, "", new { @class = "text text-danger" })
+                        </div>*@
+                    <label class="col-sm-1 control-label">Clients<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-6">
+                        @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.ClientLocationWithShift, "Select", new { @class = "form-control selectpicker", data_live_search = "true" })
+                    </div>
+                    <div class="col-sm-2" style="text-align:end;">
+                        <button type="submit" id="submitBtn" class="btn btn-success">Mark</button>
+                        <a href="/ManageAttendance/Index" class="btn btn-danger">Cancel</a>
+                    </div>
+
+                </div>
+               
+            }
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+
+<div id="attGuard">
+
+</div>
+
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>

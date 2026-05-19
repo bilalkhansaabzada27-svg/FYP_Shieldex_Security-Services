@@ -1,0 +1,27 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.BlogCategory>
+@{
+    ViewBag.Title = "SideBarBlogCategory";
+    Layout = null;
+}
+
+
+
+
+<div class="widget recent_posts">
+    <h3 class="widget-title">Categories</h3>
+    <ul>
+        @if (Model != null && Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+                <li>
+                    <a href="@Url.RouteUrl("blog-by-category", new { controller = "Blogs", action = "Index", id = item.Title.ToSeoUrl() + "-" + item.Id })">@item.Title</a>
+                </li>
+            }
+        }
+
+
+    </ul>
+</div>
+

@@ -1,0 +1,206 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.ServicesCategory
+@{
+    ViewBag.Title = "EventSecurity";
+}
+
+
+<style>
+    ul {
+        list-style-type: disc !important;
+    }
+
+    .request_quote button {
+        background: #f8b604;
+        color: white;
+        padding: 15px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+        .request_quote button:hover {
+            background: #00c553;
+        }
+
+    .Contact_Us button {
+        background: #00c553;
+        color: white;
+        padding: 15px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+        .Contact_Us button:hover {
+            background: #f8b604;
+        }
+
+    .Assessmentbutton {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        height: 0;
+        overflow: hidden;
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+    
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+    @@media(max-width:786px){
+        .Assessmentbutton {
+            flex-direction: column;
+            row-gap: 10px;
+        }
+        .Contact_Us button {
+            width: 100% !important;
+        }
+
+        .request_quote button {
+            width: 100% !important;
+        }
+
+    }
+    
+</style>
+<!-- Main Menu -->
+<!-- Banner Area -->
+
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Event Security</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="#">home</a> / <a href="#">service</a> / Event Security
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Main Content Area -->
+<section class="cleaning-content-block gray-bg">
+    <div class="container">
+        <div class="row">
+            <!-- Blog Main-content area -->
+            <div class="col-lg-8">
+                <div class="post-details-area">
+                    @*<div class="blog-slides owl-carousel owl-theme">
+                            <div class="single-blog-slide">
+                                <a class="lightbox-gallery" href="~/Uploads/GuardPhoto/@Model.ImageURL"><img src="~/Uploads/GuardPhoto/@Model.ImageURL" alt="Image"></a>
+                            </div>
+                        </div>*@
+                    <img src="~/Uploads/GuardPhoto/Eventimg1.jpg" style="width:100%" alt="Image">
+
+                    <div class="post-description">
+                        @*<h2 style="text-align:center">Event Security</h2>*@
+                        <h3>The Uninvited Guest You Can’t Afford: Rethinking Event Security in New York City</h3>
+                        <p>I still remember a chic Brooklyn wedding where the perfect night was spoiled. Around 10 p.m., the bride's gift table was suddenly missing a few envelopes and a distinctive blue box. The mood shifted instantly, and the memory was stained by a quiet sense of violation. When you’re planning an event in NYC, you obsess over the caterer and the DJ, but security is the silent partner that insures all those perfect details. It’s the quiet confidence that lets you enjoy your own party.</p>
+
+                        <h3>The Hidden Risks You Haven't Considered</h3>
+                        <p>
+                            It’s easy to think, <strong>"It's just friends and family." </strong>But the risks in New York are quieter and carry consequences that last long after the party ends. Gate-crashers are a nuisance, but the real danger is one most hosts don't even know they're accepting: legal liability.
+                            It’s called <strong>Social Host Liability</strong>. Under New York law, if you serve alcohol to a minor or even a visibly intoxicated adult, you can be held legally and financially responsible for anything they do after they leave. A single lawsuit for a car accident caused by a guest could cost you ten times your event budget.
+                            This is part of a broader "duty of care" you have as a host to provide a safe environment, known as Premises Liability. If a guest is injured and it’s deemed a "foreseeable" crime, your lack of professional security could be seen as negligence. A trained guard checking IDs and monitoring the crowd isn't just a deterrent; they are your active liability shield, demonstrating you took your duty of care seriously.
+                        </p>
+                        <h3>The Smartest Investment for a Flawless Event</h3>
+                        <p>
+                            So, what does this peace of mind cost? For most private events, a professional, unarmed guard runs between $35 to $75 per hour. Securing a mid-sized wedding for four hours might cost around $560 to $1,200—a fraction of the potential legal fees from a single alcohol-related incident or the value of stolen gifts. It’s not an expense; it’s an investment in a flawless memory.
+
+                            A professional guard is more than a uniform at the door. They are trained in de-escalation, spotting tension before it boils over and handling issues discreetly so they don't become a scene. They manage the guest list with a concierge mindset and act as a calm point of contact for any unexpected "what ifs," allowing you to be fully present at your own event.
+
+                        </p>
+                        <div class="video-container">
+                            <video controls autoplay muted loop>
+                                <source src="~/Uploads/GuardPhoto/Eventvideo.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+
+                        <h3>The Swiftex Standard: Invisible Protection, Invincible Peace of Mind</h3>
+                        <p>
+                            When choosing a security partner, there are nonnegotiable. The company must have a "Watch, Guard, or Patrol Agency License" from the NYS Department of State, and every guard must be individually registered and trained. For public events, they may also need FDNY certifications to manage fire safety and crowd flow.
+                            This is the standard we built at Shieldex Security Services. We provide <strong>Watch, Guard security event Services in New York City </strong>  that are built on rigorous training and customized planning. Our team integrates so smoothly into your event, the only thing you'll notice is how perfectly everything went.
+                            Ultimately, the best security is the kind you and your guests never have to think about. It’s the silent, steady presence that guarantees the day is remembered for all the right reasons.
+
+                            Planning an event in New York City?
+                        </p>
+                        <p>Let's talk about how we can help make it flawless. </p>
+
+
+                    </div>
+                    <div class="Assessmentbutton">
+                        <div class="request_quote">
+                            <a href="~/Home/Index#quotation"><button>Request a Free Quote</button></a>
+                        </div>
+                        <div class="Contact_Us">
+                            <a href="~/contact-us"><button>Request a Free Security Assessment</button></a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!-- End Blog Main-content area -->
+            <!-- Blog Right Sidebar -->
+            <div class="col-lg-4">
+                <!--Serch baar-->
+                @using (Html.BeginForm("Search", "BrowseServices", FormMethod.Get))
+                {
+                    <div class="blog-serch-form sm-mt-30">
+                        @*<input type="text" placeholder="Search here.....">
+                            <button type="submit"><i class="fa fa-search"></i></button>*@
+                        <input type="text" class="form-control" name="Title" placeholder="Search here...">
+                        <button type="submit"><i class="fa fa-search"></i></button>
+                    </div>
+                }
+                <!--End Serch baar-->
+                @*<div class="widget recent_posts">
+                    <h3 class="widget-title">Services </h3>
+                    @if (Model.ParentId > 0)
+                    {
+                        {
+                            Html.RenderAction("ServicesCategories", "BrowseServices", new { id = Model.ParentId });
+                        }
+                    }
+
+                </div>*@
+                <div class="tag_widget tag_list">
+                    <h3 class="widget-title">Tags</h3>
+                    @{
+                        Html.RenderAction("ServicesCategoriesTags", "BrowseServices");
+                    }
+                </div>
+            </div>
+            <!-- Blog Right Sidebar -->
+        </div>
+    </div>
+</section>
+

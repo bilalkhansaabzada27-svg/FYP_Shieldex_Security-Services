@@ -1,0 +1,21 @@
+﻿@using SSS.Common;
+@using System.Configuration
+@{ 
+    if (ConfigurationManager.AppSettings["EnumWeb"] != null && Convert.ToInt32(ConfigurationManager.AppSettings["EnumWeb"].ToString()) == Convert.ToInt32(WebEnum.WebsiteOrange))
+    {
+        Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+    }
+    else if (ConfigurationManager.AppSettings["EnumWeb"] != null && Convert.ToInt32(ConfigurationManager.AppSettings["EnumWeb"].ToString()) == Convert.ToInt32(WebEnum.WebsiteGreen))
+    {
+        Layout = "~/Views/Shared/_LayoutFrontendGreen.cshtml";
+    }
+    else if (ConfigurationManager.AppSettings["EnumWeb"] != null && Convert.ToInt32(ConfigurationManager.AppSettings["EnumWeb"].ToString()) == Convert.ToInt32(WebEnum.WebsitePale))
+    {
+        Layout = "~/Views/Shared/_LayoutFrontendPale.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_Layout.cshtml";
+
+    }
+}

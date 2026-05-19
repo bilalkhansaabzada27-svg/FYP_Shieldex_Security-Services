@@ -1,0 +1,342 @@
+﻿
+@{
+    ViewBag.Title = "Hotelsecurity";
+}
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Security Guard Services in New York City</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    .grid-4 h3 {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 60px 60px;
+    }
+
+    /*        .hero {
+            position: relative;
+            background: url('/hotel-lobby.jpg') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+        }*/
+    .quote-like {
+        color: #bb8a06;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 16px;
+        margin: 5px;
+    }
+
+    .btn-primary {
+        background: #2563eb;
+        color: #fff;
+    }
+
+        .btn-primary:hover {
+            background: #1e40af;
+        }
+
+    .btn-outline {
+        background: #fff;
+        color: #111;
+        border: 1px solid #ccc;
+    }
+
+    .icon-grid1 {
+        display: grid;
+        gap: 20px;
+    }
+
+    .grid {
+        display: flex;
+        gap: 125px;
+        /*display: grid;
+            gap: 20px;*/
+    }
+
+    .grid-3 {
+        margin-top: 70px;
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .grid-5 {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .bg-light {
+        background: #f9f9f9;
+        margin-bottom: 50px;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    img {
+        max-width: 100%;
+        border-radius: 12px;
+    }
+
+    .img-content {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    .cta-section {
+        margin-top: 50px;
+    }
+
+    .bg-light h2 {
+        margin-bottom: 40px;
+    }
+
+    .right_side_content {
+        margin-top: 40px;
+    }
+
+    .feature-card {
+        height: 220px; /* same height for all */
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        .feature-card svg {
+            fill: #F8B604; /* icon color */
+        }
+
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+    @@media(max-width:786px){
+        .grid{
+            display:block;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Corporate Security</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">Home</a> / Corporate Security
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<section class="hero">
+        <div class="hero-content">
+            <h1>Hotel Security Guard Services in New York City</h1>
+            <p>Protecting Guests, Safeguarding Reputations, and Supporting Hospitality Excellence</p>
+            <a href="#" class="btn btn-primary">Request a Quote</a>
+            <a href="tel:9296101169" class="btn btn-outline">Call (917) 540-0955</a>
+        </div>
+    </section>*@
+
+<!-- Why Hotel Security Matters -->
+<section class="grid grid-2">
+    <div>
+        <h2>Why Hotel Security Matters</h2>
+        <p>
+            Imagine a bustling New York City hotel: guests checking in at the front desk, vendors delivering supplies through the service entrance, staff moving in and out of employee-only areas. Amid the movement and activity, your hotel’s security sets the tone. A strong, professional security presence reassures guests that their safety is the top priority, while discreetly deterring theft, vandalism, and unauthorized access.
+        </p>
+        <p>
+            For hotels, safety is not just a responsibility—it’s a business advantage. A secure environment encourages repeat bookings, fosters positive reviews, and protects profitability.
+        </p>
+    </div>
+    <div class="grid grid-3 text-center">
+        <div><i class="fa-solid fa-shield-halved fa-2x" style="color: #f8b604;"></i><p>Safety</p></div>
+        <div><i class="fa-solid fa-users fa-2x" style="color: #f8b604;"></i><p>Guest Experience</p></div>
+        <div><i class="fa-solid fa-briefcase fa-2x" style="color: #f8b604;"></i><p>Asset Protection</p></div>
+    </div>
+</section>
+
+<!-- Role of Hotel Security -->
+<section class="bg-light text-center">
+    <h2>What Our Hotel Security Officers Do</h2>
+    <div class=" icon-grid1  grid-5">
+        <div><i class="fa-solid fa-users fa-2x" style="color: #f8b604;"></i><p>Guest Safety</p><p>Ensuring that visitors feel comfortable and cared for during their stay</p></div>
+        <div><i class="fa-solid fa-door-open fa-2x" style="color: #f8b604;"></i><p>Access Control</p><p>Monitoring entries, exits, and restricted employee areas to prevent unauthorized access.</p></div>
+        <div><i class="fa-solid fa-briefcase fa-2x" style="color: #f8b604;"></i><p>Asset Protection</p><p>Safeguarding guest belongings, hotel property, vehicles, and deliveries.</p></div>
+        <div><i class="fa-solid fa-bell fa-2x" style="color: #f8b604;"></i><p>Emergency Response</p><p>Responding quickly to medical issues, disturbances, or security incidents.</p></div>
+        <div><i class="fa-solid fa-shield-halved fa-2x" style="color: #f8b604;"></i><p>Observation</p><p>Identifying suspicious behavior before it becomes a problem.</p></div>
+    </div>
+</section>
+
+<div class="container img-content">
+    @*<h2 class="skip-title">Boost Productivity Ensure Accountability Keep Clients Happy</h2>*@
+    @*<p class="text-center">Skip Office turns complex skip hire data into clear, actionable insights from depot to delivery and collection.</p>*@
+    <div class="inner_section">
+        <div class="row align-items-center">
+
+            <!-- Left Side Image -->
+            <div class="col-lg-5 col-md-5 col-sm-12 text-center">
+                <img src="~/Uploads/GuardPhoto/Hotel.png" class="img-fluid" alt="Security Guard Management">
+
+                @*<img src="~/Uploads/GuardPhoto/swiftexhotel.jpg" class="img-fluid" alt="Security Guard Management">*@
+            </div>
+            <!--Third Row-->
+            <div class="col-lg-7 col-md-7 col-sm-12 BoostClient">
+                <div class="delay-01s animated fadeInDown wow animated" style="visibility: visible; animation-name: fadeInDown;">
+                    <div class="right_side_content">
+                        <h3>
+                            @*<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="IconChangeColor" +=""><path d="M9,21h9c0.83,0,1.54-0.5,1.84-1.22l3.02-7.05C22.95,12.5,23,12.26,23,12v-2c0-1.1-0.9-2-2-2h-6.31l0.95-4.57l0.03-0.32 c0-0.41-0.17-0.79-0.44-1.06L14.17,1L7.58,7.59C7.22,7.95,7,8.45,7,9v10C7,20.1,7.9,21,9,21z M9,9l4.34-4.34L12,10h9v2l-3,7H9V9z M1,9h4v12H1V9z" id="mainIconPathAttribute"></path></svg>*@
+                            <span>
+                                Meeting Modern Hospitality Challenges
+                            </span>
+                        </h3>
+                        <p>
+                            Hotels are high-traffic environments, making them vulnerable to various risks. From theft and trespassing to property damage or disruptive incidents, even one overlooked detail can affect your guests’ perception and your brand’s reputation.
+                            <br />
+                            Our officers are trained to strike a balance between discretion and authority—resolving issues quietly, protecting your guests’ sense of comfort, and ensuring operations run smoothly.
+                            <br />
+                            For properties requiring additional protection, Swiftex can provide armed hotel security officers trained in crisis management, threat response, and de-escalation techniques.
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Tailored Security -->
+@*<section class="col-md-12">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="~/Uploads/GuardPhoto/swiftexhotel.jpg" alt="Swiftex officer welcoming hotel guest">
+            </div>
+            <div class="col-md-6">
+                <h2>Meeting Modern Hospitality Challenges</h2>
+                <p>
+                    Hotels are high-traffic environments, making them vulnerable to various risks. From theft and trespassing to property damage or disruptive incidents, even one overlooked detail can affect your guests’ perception and your brand’s reputation.
+                    Our officers are trained to strike a balance between discretion and authority—resolving issues quietly, protecting your guests’ sense of comfort, and ensuring operations run smoothly. For properties requiring additional protection, Swiftex can provide armed hotel security officers trained in crisis management, threat response, and de-escalation techniques.
+                </p>
+            </div>
+        </div>
+    </section>*@
+
+<!-- Why Hotels Trust Swiftex -->
+<section id="why-trust-swiftex" class="py-5 mb-5" style="background:#f9f9f9;">
+    <div class="container text-center">
+        <h2 class="mb-5 fw-bold">Why Hotels Across NYC Trust Swiftex</h2>
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="feature-card p-4 shadow-sm rounded bg-light d-flex flex-column align-items-center justify-content-center">
+                    <!-- Shield (24/7 Protection) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5.25-3.219 10.74-8 12-4.781-1.26-8-6.75-8-12V6l8-4z" /></svg>
+                    <h5 class="mt-3">24/7 Protection</h5>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="feature-card p-4 shadow-sm rounded bg-light d-flex flex-column align-items-center justify-content-center">
+                    <!-- User/Guard -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z" /></svg>
+                    <h5 class="mt-3">Hospitality-Focused Guards</h5>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="feature-card p-4 shadow-sm rounded bg-light d-flex flex-column align-items-center justify-content-center">
+                    <!-- Alert/Triangle (Crisis Preparedness) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" /></svg>
+                    <h5 class="mt-3">Crisis Preparedness</h5>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="feature-card p-4 shadow-sm rounded bg-light d-flex flex-column align-items-center justify-content-center">
+                    <!-- Map Pin (NYC Expertise) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 24 24"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" /></svg>
+                    <h5 class="mt-3">Local NYC Expertise</h5>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+@*<section class="bg-light text-center">
+        <h2>Why Hotels Across NYC Trust Swiftex</h2>
+        <div class="grid grid-4 container">
+            <div><h3>24/7 Protection</h3></div>
+            <div><h3>Hospitality-Focused Guards</h3></div>
+            <div><h3>Crisis Preparedness</h3></div>
+            <div><h3>Local NYC Expertise</h3></div>
+        </div>
+    </section>*@
+
+
+<!-- Case Study -->
+<section class="card text-center" style="max-width:800px;margin:auto;">
+    <p><em class="quote-like">“A boutique hotel in Midtown faced issues with unauthorized visitors. Swiftex deployed professional guards who maintained guest safety while preserving a welcoming atmosphere. Within weeks, the hotel experienced improved guest reviews and repeat bookings.”</em></p>
+</section>
+
+<!-- Final CTA -->
+<section class="cta-section" style="background: #f8b604; color: #fff; text-align: center; ">
+    <h2>Partner with Shieldex Security for Hotel Safety & Peace of Mind</h2>
+    <p>Professional hotel security guards ready to protect your guests, staff, and reputation.</p>
+    <a href="~/Home/Index#quotation" class="btn" style="background: #fff; color: #f8b604;">Request a Quote Today</a>
+    <a href="tel:(917) 540-0955" class="btn btn-outline" style="border-color:#fff;color:black; background:white">Call (917) 540-0955</a>
+</section>
+
+

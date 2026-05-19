@@ -1,0 +1,318 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.FieldSupervisorReport>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@using SSS.WebUI.Security
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="~/Scripts/CommonScripts/Guards.js"></script>*@
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+<script>
+    //$(document).ready(function () {
+    //    $('.datepicker').datepicker({
+
+    //    });
+    //    $(".datepicker").change(function () {
+    //        setTimeout(function () {
+    //            $(".datepicker").datepicker('hide');
+    //            $(".datepicker").blur();
+    //        }, 50);
+    //    });
+    //});
+</script>
+<style>
+    .d_flex {
+        display: flex;
+        align-items: end;
+        margin-bottom: 7px;
+        width: 100%;
+        padding: 10px;
+        background: white;
+    }
+
+    .box-body {
+        overflow: auto;
+        width: 100%;
+    }
+    .btn-light {
+        display: flex;
+        align-items: center;
+    }
+    #IconChangeColor{
+        margin-right:4px;
+    }
+    th {
+        text-wrap: nowrap;
+    }
+
+    td {
+        text-align: center;
+        align-content: center;
+    }
+
+    .btn {
+        margin: 0 2px;
+    }
+
+
+    @@media print {
+    }
+</style>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Field Supervisor Report</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Field Supervisor Reports</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Field Supervisor Reports</h4>
+            <div class="tools hidden-xs">
+
+                @if (CookieHandler.GuardsTypeID != (int)EnumguardType.SecurityGuards &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.ArmedSecurityGaurd &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.UnarmedSecurityGuard &&
+          CookieHandler.GuardsTypeID != (int)EnumguardType.BodyGuard)
+                {
+                    <a href="/ManageFieldSupervisorReport/Create" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Create New Report </i>
+                    </a>
+                }
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="d_flex">
+            <div class="col-lg-4">
+                <label>Date From</label>
+                <input type="text" class="form-control datepicker" />
+            </div>
+            <div class="col-lg-4">
+                <label>Date To</label>
+                <input type="text" class="form-control datepicker" />
+            </div>
+            <div class="col-lg-4" style="display:flex;">
+                <!--This class is used in jquery to load the filtered result-->
+                <button class="btn btn-success">Load</button>           
+                <button class="btn btn-light" onclick="exportReports()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="IconChangeColor" height="18" width="18"><rect width="256" height="256" fill="none"></rect><polyline points="86 58 128 16 170 58" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></polyline><line x1="128" y1="128" x2="128" y2="16" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></line><path d="M176,96h24a8,8,0,0,1,8,8V208a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V104a8,8,0,0,1,8-8H80" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" id="mainIconPathAttribute"></path></svg>
+                 Export All Reports </button>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Supervisor Name</th>
+                        <th>Date</th>
+                        <th>Shift From</th>
+                        <th>Shift To</th>
+                        <th>Guard Name</th>
+                        <th>Uniform & Performance</th>
+                        <th>Post Appearance</th>
+                        <th>Equipment Condition</th>
+                        <th>Paper Knowledge</th>
+                        <th>Perform Duty</th>
+                        <th>TimeIn</th>
+                        <th>TimeOut</th>
+                        <th>Radio Number</th>
+                        <th>Comments</th>
+                        <th>Reviewd By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <!--DISPLAY NONE IS APPLIED TO REPORT AND IT'S ID IS SUBMITTING FROM JQUERY SO DON'T CHANGE IT-->
+                            <td style="display:flex; background:white; border-bottom:none;display:none;">
+                                <a href="/ManageSupervisor/FieldSupervisorReport/@item.FieldSupervisorReportID" target="_blank" class="btn btn-success"><i class="fa fa-print"></i></a>
+                            </td>
+                            <td>@item.SupervisorName</td>
+                            <td>@item.CreatedDate.ToShortDateString()</td>
+
+                            <td>
+                                @{
+                                    var timeSpan = item.ShiftFrom;
+                                    var timeOfDay = DateTime.Today.Add(timeSpan);
+                                }
+                                @timeOfDay.ToString("hh:mm tt")
+                            </td>
+                            <td>
+                                @{
+                                    var shiftTo = item.ShiftTo;
+                                    var shiftTimings = DateTime.Today.Add(shiftTo);
+                                }
+                                @shiftTimings.ToString("hh:mm tt")
+                            </td>
+                            <td>@item.GuardName</td>
+                            <td>@item.UniformAppearance</td>
+                            <td>@item.PostAppearance</td>
+                            <td>@item.EquipmentCondition</td>
+                            <td>@item.PaperKnowledge</td>
+                            <td>@item.PerformsDuty</td>
+                            <td>
+                                @{
+                                    var timeformatIn = item.TimeIn;
+                                    var timeIn = DateTime.Today.Add(timeformatIn);
+                                }
+                                @timeIn.ToString("hh:mm tt")
+                            </td>
+                            <td>
+                                @{
+                                    var timeformatOut = item.TimeOut;
+                                    var timeOut = DateTime.Today.Add(timeformatOut);
+                                }
+                                @timeOut.ToString("hh:mm tt")
+                            </td>
+                            <td>@item.RadioNumber</td>
+                            <td>@item.Comments</td>
+                            <td>@item.ReviewedBy</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>
+<script>
+$(document).ready(function () {
+    $('.datepicker').datepicker({
+        autoclose: true,
+        format: 'mm/dd/yyyy'
+    });
+
+    // Set default dates on page load
+    const today = new Date();
+    const fromDate = new Date(today);
+    const toDate = new Date(today);
+    toDate.setDate(today.getDate() + 2);
+
+    // Format dates to MM/dd/yyyy
+    const formatDate = (date) => {
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const dd = String(date.getDate()).padStart(2, '0');
+        const yyyy = date.getFullYear();
+        return `${mm}/${dd}/${yyyy}`;
+    };
+
+    // Apply default dates to the date fields
+    $(".datepicker:eq(0)").val(formatDate(fromDate));
+    $(".datepicker:eq(1)").val(formatDate(toDate));
+
+   // AJAX request on Load button click
+$(".btn-success").click(function () {
+    const from = $(".datepicker:eq(0)").val();
+    const to = $(".datepicker:eq(1)").val();
+
+    $.ajax({
+        type: "GET",
+        url: '@Url.Action("GetFilteredReports", "ManageFieldSupervisorReport")',
+        data: { fromDate: from, toDate: to },
+        success: function (data) {
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            // Check for the message indicating no reports were found
+            if (data.message) {
+                // Clear the table body and display the "No data found" message
+                $("#datatable2 tbody").html('<tr><td colspan="15" style="text-align:center;">' + data.message + '</td></tr>');
+                return;
+            }
+
+            // Replace the table body with new data
+            $("#datatable2 tbody").html(data);
+
+            // Reinitialize DataTable
+            if ($.fn.DataTable.isDataTable('#datatable2')) {
+                $('#datatable2').DataTable().destroy();
+            }
+            $('#datatable2').DataTable({
+                "scrollX": true,
+                dom: 'Bfrtip',
+                buttons: ['copy', 'csv', 'excel', 'pdf', 'print']
+            });
+        },
+        error: function (xhr, status, error) {
+            alert("Error: " + error);
+            console.log(xhr.responseText);
+        }
+    });
+});
+
+
+
+});
+    function exportReports() {
+        const ids = [];
+        document.querySelectorAll('tbody tr').forEach(row => {
+            const link = row.querySelector('td a');
+            if (link && link.href) {
+                const id = link.href.split('/').pop(); 
+                ids.push(id);
+            }
+        });
+
+        if (ids.length > 0) {
+            window.open(`/ManageSupervisor/FieldSupervisorReport?ids=${ids.join(',')}`, '_blank');            
+        } else {
+            console.log("No valid IDs found to export.");
+        }
+    }
+
+</script>
+
+

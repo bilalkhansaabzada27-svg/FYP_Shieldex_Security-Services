@@ -1,0 +1,358 @@
+﻿@model SSS.Repo.Model.FieldSupervisorReport
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+<style>
+    .display_flex {
+        display: flex !important;
+    }
+
+    .margin_padding {
+        margin: 5px;
+        padding-top: 4px !important;
+    }
+
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+
+    .btn-danger {
+        margin-right: 15px !important;
+    }
+
+    .box.border .box-body.big {
+        padding: 30px 25px !important;
+    }
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Field Supervisor Report</a>
+            </li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Field Supervisor Report</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Create Field Supervisor Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                <a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Create", "ManageFieldSupervisorReport", FormMethod.Post, new
+            {
+                @class = "form-horizontal",
+                @name = "Create",
+                @id = "Create",
+                enctype = "multipart/form-data"
+            }))
+            {
+                @Html.HiddenFor(a => a.FieldSupervisorReportID)
+                @*@Html.HiddenFor(a=>a.SupervisorName)
+                    @Html.HiddenFor(a=>a.GuardName)
+                    @Html.HiddenFor(a=>a.Guards_ID)*@
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Supervisor Name<sup class="text-danger">*</sup></label>
+                        @Html.DropDownListFor(a => a.Supervisor_Id, (IEnumerable<SelectListItem>)ViewBag.supervisors, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                    </div>
+
+                    @*<div class="col-sm-6">
+                            <label class="control-label">Supervisor Signature &nbsp; &nbsp;<a style="text-decoration:underline; color:red" target="_blank" href="/ManageDigitalSignature/Index">(Click For Digital Signatures)</a></label>
+                            <input class="form-control" name="Image" type="file" />
+
+                        </div>*@
+                    <div class="form-group">
+
+                        <div class="col-sm-6">
+                            <label class="control-label">
+                                Supervisor Signature &nbsp; &nbsp;
+                                <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('supervisor')">
+                                    (Click For Digital Signatures)
+                                </a>
+                            </label>
+                            <input class="form-control" id="supervisorSignatureInput" name="Image" type="file" accept="image/*" />
+                            <img id="uploadedSupervisorSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="form-group ">
+                    <div class="col-sm-6">
+                        <label class="control-label">Location<sup class="text-danger">*</sup></label>
+                        @Html.DropDownListFor(a => a.Location, (IEnumerable<SelectListItem>)ViewBag.ClientScheduleListwithShiftlist, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="control-label">Shift From<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.ShiftFrom, new
+                        { @class = "form-control", @placeholder = "", type = "time" })
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="control-label">Shift To<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.ShiftTo, new
+                        { @class = "form-control", @placeholder = "", type = "time" })
+                    </div>
+                </div>
+
+                <div class="form-group ">
+                    <div class="col-sm-6">
+                        <label class="control-label">Guard Name<sup class="text-danger">*</sup></label>
+
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guradlist, "Select", new { @class = "form-control selectpicker", data_live_search = "true", @required = "required" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Guard Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('guard')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="guardSignatureInput" name="G_Image" type="file" accept="image/*" />
+                        <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                </div>
+                <div class="form-group ">
+
+                    <div class="col-sm-6">
+                        <label class="control-label">Radio#<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.RadioNumber, new
+                        { @class = "form-control", @placeholder = "", type = "number" })
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="control-label">Time In<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.TimeIn, new
+                        { @class = "form-control", @placeholder = "", type = "time" })
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="control-label">Time Out<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.TimeOut, new
+                        { @class = "form-control", @placeholder = "", type = "time" })
+                    </div>
+                </div>
+                <div class="from-group">
+
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-3">
+                        <label class="control-label">Uniform & Appearance<sup class="text-danger">*</sup></label>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Good</label>
+                        @Html.RadioButtonFor(a => a.UniformAppearance, "Good", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Fair</label>
+                        @Html.RadioButtonFor(a => a.UniformAppearance, "Fair", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Poor</label>
+                        @Html.RadioButtonFor(a => a.UniformAppearance, "Poor", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-3">
+                        <label class="control-label">Post Appearance<sup class="text-danger">*</sup></label>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Good</label>
+                        @Html.RadioButtonFor(a => a.PostAppearance, "Good", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Fair</label>
+                        @Html.RadioButtonFor(a => a.PostAppearance, "Fair", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Poor</label>
+                        @Html.RadioButtonFor(a => a.PostAppearance, "Poor", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-3">
+                        <label class="control-label">Equipment Condition<sup class="text-danger">*</sup></label>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Good</label>
+                        @Html.RadioButtonFor(a => a.EquipmentCondition, "Good", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Fair</label>
+                        @Html.RadioButtonFor(a => a.EquipmentCondition, "Fair", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Poor</label>
+                        @Html.RadioButtonFor(a => a.EquipmentCondition, "Poor", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-3">
+                        <label class="control-label">Paper Knowledge<sup class="text-danger">*</sup></label>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Good</label>
+                        @Html.RadioButtonFor(a => a.PaperKnowledge, "Good", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Fair</label>
+                        @Html.RadioButtonFor(a => a.PaperKnowledge, "Fair", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Poor</label>
+                        @Html.RadioButtonFor(a => a.PaperKnowledge, "Poor", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-3">
+                        <label class="control-label ">Perform Duty<sup class="text-danger">*</sup></label>
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Good</label>
+                        @Html.RadioButtonFor(a => a.PerformsDuty, "Good", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Fair</label>
+                        @Html.RadioButtonFor(a => a.PerformsDuty, "Fair", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                    <div class="col-sm-1">
+                        <label class="control-label">Poor</label>
+                        @Html.RadioButtonFor(a => a.PerformsDuty, "Poor", new { @class = "text", @type = "radio", @required = "required" })
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-8">
+                        <label class="control-label">Comment</label>
+                        @Html.TextAreaFor(a => a.Comments, new { @class = "form-control", type = "text", @rows = "4" })
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label class="control-label">Reviewed By</label>
+                        @Html.TextBoxFor(a => a.ReviewedBy, new { @class = "form-control", type = "text" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <button type="button" onclick="prepareFormForSubmission()" class="btn btn-success">Submit</button>
+                    <a href="/ManageFieldSupervisorReport/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <br />
+            }
+        </div>
+    </div>
+</div>
+
+
+<script>
+    function openSignaturePopup(type) {
+        const popup = window.open(`/ManageDigitalSignature/Index?type=${type}`, 'signaturePopup', 'width=600,height=400');
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === type) {
+                const base64Signature = event.data.signature;
+                bindSignatureToForm(type, base64Signature);
+            }
+        }, false);
+    }
+
+    function bindSignatureToForm(type, base64Signature) {
+        if (type === 'supervisor') {
+            const uploadedSupervisorSignature = document.getElementById('uploadedSupervisorSignature');
+            uploadedSupervisorSignature.src = base64Signature;
+            uploadedSupervisorSignature.style.display = 'block';
+            document.getElementById('supervisorSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        } else if (type === 'guard') {
+            const uploadedGuardSignature = document.getElementById('uploadedGuardSignature');
+            uploadedGuardSignature.src = base64Signature;
+            uploadedGuardSignature.style.display = 'block';
+            document.getElementById('guardSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        }
+    }
+
+    function convertBase64ToFile(base64Data, fileName) {
+        if (!base64Data.includes('data:image')) {
+            console.error('Invalid base64 data. Ensure the base64 string is an image.');
+            return null;
+        }
+
+        const byteString = atob(base64Data.split(',')[1]); // Get the base64-encoded part
+        const mimeType = base64Data.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)[1]; // Extract MIME type
+
+        const byteArray = new Uint8Array(byteString.length);
+        for (let i = 0; i < byteString.length; i++) {
+            byteArray[i] = byteString.charCodeAt(i);
+        }
+
+        return new File([byteArray], fileName, { type: mimeType });
+    }
+
+    function prepareFormForSubmission() {
+        const form = document.getElementById('Create'); // Replace with your form ID
+
+        // Check if the form is valid (this checks all 'required' fields)
+        if (!form.reportValidity()) {
+            // If the form is not valid, stop submission
+            return;
+        }
+        const supervisorSignatureInput = document.getElementById('supervisorSignatureInput');
+        const guardSignatureInput = document.getElementById('guardSignatureInput');
+
+        // If a base64 signature exists for supervisor, convert and append it as a file
+        if (supervisorSignatureInput.dataset.base64Signature) {
+            const base64SupervisorSignature = supervisorSignatureInput.dataset.base64Signature;
+            const supervisorFile = convertBase64ToFile(base64SupervisorSignature, 'supervisorSignatureFieldSuperVisorReport.png');
+            const supervisorDataTransfer = new DataTransfer();
+            supervisorDataTransfer.items.add(supervisorFile);
+            supervisorSignatureInput.files = supervisorDataTransfer.files;
+        }
+
+        // If a base64 signature exists for guard, convert and append it as a file
+        if (guardSignatureInput.dataset.base64Signature) {
+            const base64GuardSignature = guardSignatureInput.dataset.base64Signature;
+            const guardFile = convertBase64ToFile(base64GuardSignature, 'guardSignatureFieldSupervisorReports.png');
+            const guardDataTransfer = new DataTransfer();
+            guardDataTransfer.items.add(guardFile);
+            guardSignatureInput.files = guardDataTransfer.files;
+        }
+
+        // Make sure the form gets submitted after setting the files
+        form.submit();
+
+    }
+</script>
+
+

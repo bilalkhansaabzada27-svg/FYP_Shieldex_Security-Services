@@ -1,0 +1,240 @@
+﻿@model SSS.Repo.AdminDTO.GuardLeaveV1DTO
+@using SSS.Common
+@using SSS.WebUI.Security
+@{
+    ViewBag.Title = "SickLeave";
+    Layout = null;
+    int GuardsTypeID = CookieHandler.GuardsTypeID;
+    int GuardsID = CookieHandler.Guards_ID;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<style>
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+
+    .row-btn {
+        display: flex !important;
+        text-align: end !important;
+    }
+</style>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Sick Leave</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("SickLeave", "ManageGuardsLeave", FormMethod.Post, new { @name = "SickLeaves", @id = "SickLeaves", @class = "form-horizontal" }))
+            {
+                <input type="hidden" value="2" name="leave_type_id" />
+                <div class="form-group row">
+                    <div class="col-sm-6">
+                        <label class="control-label">Name</label>
+                        @Html.DropDownListFor(a => a.Guards_ID, (IEnumerable<SelectListItem>)ViewBag.Guards, new { @class = "form-control selectpicker", data_live_search = "true" , id= "GuardsDropdown" })
+                        @Html.ValidationMessageFor(a => a.Guards_ID, "", new { @class = "text text-danger" })
+                    </div>
+                    @*<div class="col-sm-4">
+                            <label class="control-label">
+                                Guard Signature &nbsp; &nbsp;
+                                <a style="text-decoration:underline; color:red" href="/ManageDigitalSignature/SignatureForSickLeave?type=guard" onclick="saveCurrentPage()">
+                                    (Click For Digital Signatures)
+                                </a>
+                            </label>
+                            <input class="form-control" id="guardSignatureInput" name="G_Image" type="file" />
+                            <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px; background-color: rgb(74 74 74); filter: contrast(1.5) brightness(1.2);" />
+                        </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Guard Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('guard')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="guardSignatureInput" name="G_Image" type="file" accept="image/*" />
+                        <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                
+
+                </div>
+                <div class="form-group row">
+                    @*<div class="col-sm-4">
+            <label class="control-label">Created Date</label>
+            @Html.TextBoxFor(a => a.CreatedDate, new { @class = "form-control", @id = "CurrentDate" })
+            @Html.ValidationMessageFor(a => a.CreatedDate, "", new { @class = "text text-danger" })
+        </div>*@
+                    <div class="col-sm-4">
+                        <label class="control-label">Date from</label>
+                        @Html.TextBoxFor(a => a.FromDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.FromDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Date To</label>
+                        @Html.TextBoxFor(a => a.ToDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ToDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-4">
+                        <label class="control-label">Leave Type</label>
+                        <input value="Sick Leave" class="form-control" disabled />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label" style="margin-left:12px">Client<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-12">
+
+                        @Html.DropDownListFor(a => a.DisplayId, (IEnumerable<SelectListItem>)ViewBag.GuardShiftLocationLookupList, new { @class = "form-control selectpicker", data_live_search = "true" , id= "DisplayDropdown" })
+                        @Html.ValidationMessageFor(a => a.DisplayId, "", new { @class = "text text-danger" })
+                    </div>
+
+
+                </div>
+                <div class="form-group">
+                    <label class="control-label" style="margin-left:12px">Reason</label>
+                    <div class="col-sm-12">
+                        @Html.TextAreaFor(a => a.ReasonOfLeave, new { @class = "form-control", @rows = "5", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ReasonOfLeave, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group row row-btn">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success" onclick="prepareFormForSubmission()">Submit</button>
+                        <button type="button" class="btn btn-danger" onclick="Bind()">Cancel</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var currentDateInput = $('#CurrentDate');
+        var now = new Date();
+
+        var month = now.getMonth() + 1; // Month is zero-indexed, so add 1
+        var day = now.getDate();
+        var year = now.getFullYear();
+        var hours = now.getHours();
+        var minutes = now.getMinutes();
+        var period = hours >= 12 ? 'PM' : 'AM';
+
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        var formattedDateTime = month + '/' + day + '/' + year + ' ' + hours + ':' + ('0' + minutes).slice(-2) + ' ' + period;
+
+        currentDateInput.val(formattedDateTime);
+    });
+</script>
+
+
+<script>
+    function openSignaturePopup(type) {
+        const popup = window.open(`/ManageDigitalSignature/Index?type=${type}`, 'signaturePopup', 'width=600,height=400');
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === type) {
+                const base64Signature = event.data.signature;
+                bindSignatureToForm(type, base64Signature);
+            }
+        }, false);
+    }
+
+    function bindSignatureToForm(type, base64Signature) {
+        const uploadedGuardSignature = document.getElementById('uploadedGuardSignature');
+        uploadedGuardSignature.src = base64Signature;
+        uploadedGuardSignature.style.display = 'block';
+        document.getElementById('guardSignatureInput').dataset.base64Signature = base64Signature;
+    }
+
+    function convertBase64ToFile(base64Data, fileName) {
+        if (!base64Data.includes('data:image')) {
+            console.error('Invalid base64 data. Ensure the base64 string is an image.');
+            return null;
+        }
+
+        const byteString = atob(base64Data.split(',')[1]); // Get the base64-encoded part
+        const mimeType = base64Data.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)[1]; // Extract MIME type
+
+        const byteArray = new Uint8Array(byteString.length);
+        for (let i = 0; i < byteString.length; i++) {
+            byteArray[i] = byteString.charCodeAt(i);
+        }
+
+        return new File([byteArray], fileName, { type: mimeType });
+    }
+
+
+    function prepareFormForSubmission() {
+        const guardSignatureInput = document.getElementById('guardSignatureInput');
+        // If a base64 signature exists for guard, convert and append it as a file
+        if (guardSignatureInput.dataset.base64Signature) {
+            const base64GuardSignature = guardSignatureInput.dataset.base64Signature;
+            const guardFile = convertBase64ToFile(base64GuardSignature, 'guardsignatureSickLeave.png');
+            const guardDataTransfer = new DataTransfer();
+            guardDataTransfer.items.add(guardFile);
+            guardSignatureInput.files = guardDataTransfer.files;
+        }
+
+        //document.getElementById('SickLeaves').submit();
+    }
+</script>
+<script>
+  $(document).ready(function () {
+        var gdID = $("#GuardsDropdown").val();
+        updateDisplayDropdown(gdID);
+    $('#GuardsDropdown').change(function () {
+        var guardsId = $(this).val();
+        updateDisplayDropdown(guardsId);
+    });
+});
+
+
+function updateDisplayDropdown(guardsId) {
+    $.ajax({
+        url: '@Url.Action("GetClientsWithShiftDetails", "ManageGuardsLeave")',  // Server-side action
+        type: 'GET',
+        data: { guardsId: guardsId },
+        success: function (response) {
+            var displayDropdown = $('#DisplayDropdown');
+            displayDropdown.empty();
+
+            $.each(response, function (index, option) {
+                displayDropdown.append('<option value="' + option.DisplayId + '">' + option.DisplayTitle + '</option>');
+            });
+
+            displayDropdown.selectpicker("refresh");
+        },
+        error: function () {
+            console.log("Error retrieving data.");
+        }
+    });
+}
+
+</script>

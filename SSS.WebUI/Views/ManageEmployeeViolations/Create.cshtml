@@ -1,0 +1,336 @@
+﻿@model SSS.Repo.Model.EmployeeViolations
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+<style>
+    .display_flex {
+        display: flex !important;
+    }
+
+    .margin_padding {
+        margin: 5px;
+        padding-top: 4px !important;
+    }
+
+    .box-title {
+        background: linear-gradient(45deg, rgb(150 150 150) 0%, rgb(193 189 181) 50%) !important;
+    }
+    .box.border .box-body.big, .box.solid .box-body.big {
+        padding: 25px 25px !important;
+    }
+</style>
+<div class="col-sm-12">
+    <div class="page-header">
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Violation Report</a>
+            </li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Violation Report</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Create Violation Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+                <a href="javascript:;" class="collapse">
+                    <i class="fa fa-chevron-up"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Create", "ManageEmployeeViolations", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.EmployeeViolationID)
+                @Html.HiddenFor(a => a.clientNameWithShift)
+
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Enter Name<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.EmployeeName, new { @class = "form-control", @placeholder = "Enter Employee Name", @required = "required" })
+                    </div>
+
+                    @*<div class="col-sm-4">
+                            <label class="control-label">Enter Site</label>
+                            @Html.TextBoxFor(a => a.Site, new { @class = "form-control", @placeholder = "Enter Site" })
+                        </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">Select Guards<sup class="text-danger">*</sup></label>
+                        @Html.DropDownListFor(a => a.ClientIDandShiftIDandGuardID, (IEnumerable<SelectListItem>)ViewBag.ViolationCategory, "--Select Guards--", new { @class = "form-control selectpicker", @required = "required", style = "text-transform:capitalize;", data_live_search = "true" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Enter Date<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Date, new { @class = "form-control", @placeholder = "Enter Date", type = "Date", @required = "required" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Enter Time<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Time, new { @class = "form-control", @placeholder = "Enter Time", type = "Time", @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h3 style=" margin-left: 15px;">Priority 1</h3>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "No Call No Show", new { @class = "text", @type = "radio", @required = "required" })
+                        <label for="nocallnoshow" class="control-label margin_padding">No Call/No Show</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Inappropriate Language", new { @class = "text", @type = "radio", @required = "required" })
+                        <label for="inappropriatelanguage" class="control-label margin_padding">Inappropriate language or conduct</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Abandon Post Without Permission", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Abandon post without permission </label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Sleeping On Duty", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Sleeping on duty</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Insubordination Failure To Obey Orders", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Insubordination failure to obey orders</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Fighting On Duty", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Fighting on duty</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Burglary", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Burglary</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Under Influence Of Alcohol Substance", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Under Influence of alcohol substance</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Dishonesty", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Dishonesty</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_One, "Fraternizing With Clients", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Fraternizing with clients</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h3 style=" margin-left: 15px;">Priority 2 </h3>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Two, "Defective Improper Paperwork", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Defective improper paperwork</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Two, "Improperly Dressed Out Of Regulated Uniform", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Improperly dressed out of regulated uniform </label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Two, "Violation Of Rules And Regulation", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Violation of rules and regulation</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Two, "On Site After Working Hours", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">On site after working hours</label>
+                    </div>
+                    <div class="col-lg-5 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Two, "Called OutLess Than 4 Hours Prior To Start Of Shift", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Called outLess than 4 hours prior to start of Shift</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <h3 style=" margin-left: 15px;">Priority 3</h3>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Three, "Lateness Reported Work At", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Lateness reported work at</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Three, "Late To Roll Call Arrived At", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Late to roll call arrived at</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Three, "Improper Use Of Phone", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Improper use of phone</label>
+                    </div>
+                    <div class="col-lg-4 display_flex">
+                        @Html.RadioButtonFor(a => a.Priority_Three, "Verbal Warning", new { @class = "text", @type = "radio", @required = "required" })
+                        <label class="control-label margin_padding">Verbal warning</label>
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-6">
+                        <label class="control-label">Supervisor Name<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.SupervisorName, new { @class = "form-control", @placeholder = "Enter Supervisor Name", @required = "required" })
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Site<sup class="text-danger">*</sup></label>
+                        @Html.TextBoxFor(a => a.Site, new { @class = "form-control", @placeholder = "Enter Site", @required = "required" })
+                    </div>
+                    @*<div class="col-sm-6">
+                            <label class="control-label">Signature<sup class="text-danger">*</sup> &nbsp; &nbsp;<a style="text-decoration:underline; color:red" target="_blank" href="/ManageDigitalSignature/Index">(Click For Digital Signatures)</a></label>
+                            <input class="form-control" required name="ImageFile" type="file" placeholder="Enter Signature File" />
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="control-label">EmployeeSignature<sup class="text-danger">*</sup> &nbsp; &nbsp;<a style="text-decoration:underline; color:red" target="_blank" href="/ManageDigitalSignature/Index">(Click For Digital Signatures)</a></label>
+                            <input class="form-control" required name="Images" type="file" placeholder="Enter Employee Signature File" />
+                        </div>*@
+                    @*<div class="col-sm-6">
+                            <label class="control-label">
+                                Signature &nbsp; &nbsp;
+                                <a style="text-decoration:underline; color:red" href="/ManageDigitalSignature/SignatureForEmployeeViolation?type=supervisor" onclick="saveCurrentPage()">
+                                    (Click For Digital Signatures)
+                                </a>
+                            </label>
+                            <input class="form-control" id="supervisorSignatureInput" name="ImageFile" type="file" />
+                            <img id="uploadedSupervisorSignature" src="" style="display: none; width: 100%; max-width: 200px; background-color: rgb(74 74 74); filter: contrast(1.5) brightness(1.2);" />
+                        </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('supervisor')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="supervisorSignatureInput" name="ImageFile" type="file" accept="image/*" />
+                        <img id="uploadedSupervisorSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                    @*<div class="col-sm-6">
+                            <label class="control-label">
+                                Guard Signature &nbsp; &nbsp;
+                                <a style="text-decoration:underline; color:red" href="/ManageDigitalSignature/SignatureForEmployeeViolation?type=guard" onclick="saveCurrentPage()">
+                                    (Click For Digital Signatures)
+                                </a>
+                            </label>
+                            <input class="form-control" id="guardSignatureInput" name="Images" type="file" />
+                            <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px; background-color: rgb(74 74 74); filter: contrast(1.5) brightness(1.2);" />
+                        </div>*@
+                    <div class="col-sm-6">
+                        <label class="control-label">
+                            Guard Signature &nbsp; &nbsp;
+                            <a style="text-decoration:underline; color:red" href="javascript:void(0);" onclick="openSignaturePopup('guard')">
+                                (Click For Digital Signatures)
+                            </a>
+                        </label>
+                        <input class="form-control" id="guardSignatureInput" name="Images" type="file" accept="image/*" />
+                        <img id="uploadedGuardSignature" src="" style="display: none; width: 100%; max-width: 200px;" />
+                    </div>
+                    <div class="col-sm-12">
+                        <label class="control-label">Description<sup class="text-danger">*</sup></label>
+                        @Html.TextAreaFor(a => a.Description, new { @class = "form-control", @placeholder = "Enter Description", rows = "5", @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <button type="button" class="btn btn-success" onclick="prepareFormForSubmission()">Save</button>
+                    <a href="/ManageEmployeeViolations/Index" class="btn btn-danger">Cancel</a>
+                </div>
+                <br />
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#ClientIDandShiftIDandGuardID').change(function () {
+            debugger;
+            var selectedText = $(this).find('option:selected').text();
+            var formattedText = selectedText.toLowerCase().replace(/\b\w/g, function (c) {
+                return c.toUpperCase();
+            }).replace(/ - /, ' - ');
+            $('#clientNameWithShift').val(formattedText);
+        });
+    });
+</script>
+<script>
+    function openSignaturePopup(type) {
+        const popup = window.open(`/ManageDigitalSignature/Index?type=${type}`, 'signaturePopup', 'width=600,height=400');
+
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === type) {
+                const base64Signature = event.data.signature;
+                bindSignatureToForm(type, base64Signature);
+            }
+        }, false);
+    }
+
+    function bindSignatureToForm(type, base64Signature) {
+        if (type === 'supervisor') {
+            const uploadedSupervisorSignature = document.getElementById('uploadedSupervisorSignature');
+            uploadedSupervisorSignature.src = base64Signature;
+            uploadedSupervisorSignature.style.display = 'block';
+            document.getElementById('supervisorSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        } else if (type === 'guard') {
+            const uploadedGuardSignature = document.getElementById('uploadedGuardSignature');
+            uploadedGuardSignature.src = base64Signature;
+            uploadedGuardSignature.style.display = 'block';
+            document.getElementById('guardSignatureInput').dataset.base64Signature = base64Signature;  // Store base64 in dataset
+        }
+    }
+
+    function convertBase64ToFile(base64Data, fileName) {
+        if (!base64Data.includes('data:image')) {
+            console.error('Invalid base64 data. Ensure the base64 string is an image.');
+            return null;
+        }
+
+        const byteString = atob(base64Data.split(',')[1]); // Get the base64-encoded part
+        const mimeType = base64Data.match(/data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+).*,.*/)[1]; // Extract MIME type
+
+        const byteArray = new Uint8Array(byteString.length);
+        for (let i = 0; i < byteString.length; i++) {
+            byteArray[i] = byteString.charCodeAt(i);
+        }
+
+        return new File([byteArray], fileName, { type: mimeType });
+    }
+
+
+    function prepareFormForSubmission() {
+        const form = document.getElementById('Create'); // Replace with your form ID
+
+        // Check if the form is valid (this checks all 'required' fields)
+        if (!form.reportValidity()) {
+            // If the form is not valid, stop submission
+            return;
+        }
+        const supervisorSignatureInput = document.getElementById('supervisorSignatureInput');
+        const guardSignatureInput = document.getElementById('guardSignatureInput');
+
+        // If a base64 signature exists for supervisor, convert and append it as a file
+        if (supervisorSignatureInput.dataset.base64Signature) {
+            const base64SupervisorSignature = supervisorSignatureInput.dataset.base64Signature;
+            const supervisorFile = convertBase64ToFile(base64SupervisorSignature, 'supervisorsignatureEmployeeViolations.png');
+            const supervisorDataTransfer = new DataTransfer();
+            supervisorDataTransfer.items.add(supervisorFile);
+            supervisorSignatureInput.files = supervisorDataTransfer.files;
+        }
+
+        // If a base64 signature exists for guard, convert and append it as a file
+        if (guardSignatureInput.dataset.base64Signature) {
+            const base64GuardSignature = guardSignatureInput.dataset.base64Signature;
+            const guardFile = convertBase64ToFile(base64GuardSignature, 'guardsignatureEmployeeViolations.png');
+            const guardDataTransfer = new DataTransfer();
+            guardDataTransfer.items.add(guardFile);
+            guardSignatureInput.files = guardDataTransfer.files;
+        }
+
+        // Make sure the form gets submitted after setting the files
+        //document.getElementById('Create').submit();
+        form.submit();
+    }
+</script>

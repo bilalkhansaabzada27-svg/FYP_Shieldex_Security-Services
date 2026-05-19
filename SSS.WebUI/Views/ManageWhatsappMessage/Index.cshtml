@@ -1,0 +1,94 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Message</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .to-field,
+        .subject-field,
+        .message-body {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .message-body {
+            height: 300px;
+            resize: vertical;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+            .toolbar .left,
+            .toolbar .right {
+                display: flex;
+                align-items: center;
+            }
+
+            .toolbar button {
+                margin-right: 5px;
+            }
+
+            .toolbar select,
+            .toolbar input {
+                margin-right: 5px;
+            }
+            .right{
+                text-align:right;
+            }
+                .right button {
+                    background-color: blue;
+                    color: white;
+                    height: 31px;
+                    font-size: 17px;
+                    border-radius: 6px;
+                }
+        .main-1 {
+            background-color: #F4F4F4;
+        }
+
+            </style>
+</head>
+<body>
+    <div class="main-1">
+        <div class="container">
+            <div class="toolbar">
+                <h2>New Messages</h2>
+            </div>
+            <input type="text" class="to-field" placeholder="To">
+            <input type="text" class="subject-field" placeholder="Subject">
+            <textarea class="message-body" placeholder="Type your message here..."></textarea>
+
+            <div class="right">
+                <button>Send</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.Testimonial
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="index.html">Home</a>
+            </li>
+            <li>
+                <a href="#">Testimonial</a>
+            </li>
+            <li>Our Testimonial</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create the Testimonial</h3>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Add Testimonial</h4>
+                <div class="tools hidden-xs">
+                    
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                   
+                    <a href="javascript:;" class="remove">
+                        <i class="fa fa-times"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body">
+
+                @using (Html.BeginForm("Create", "ManageTestimonial", FormMethod.Post, new { @name = "Create", @id = "Create", enctype = "multipart/form-data", @class = "form-horizontal", @role = "form" }))
+                {
+                    @Html.HiddenFor(a => a.TestimonialId)
+
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Name <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-10">
+                            @Html.TextBoxFor(a => a.Name, new { @class = "form-control", @type = "text", @placeholder = "Name", @maxlength = "120", @required="required" })
+                            @Html.ValidationMessageFor(a => a.Name, "", new { @class = "text text-danger" })
+                        </div>
+                        <br />
+                        <br />
+                        <br />
+                        <label class="col-sm-2 control-label">Role <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-10">
+                            @Html.TextBoxFor(a => a.Role, new { @class = "form-control", @type = "text", @placeholder = "Role", @maxlength = "90", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Role, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Message <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Message, new { @class = "form-control", @type = "text", @maxlength = "900", @required = "required" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Image <span class="text-danger">(225 x 225)</span> </label>
+                        <div class="col-sm-4 pull-left">
+                            <input type="file" name="Image" id="Image" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <button type="submit" class="btn btn-success pull-right" style="margin-right:10px !important">Save</button>
+                        <a href="/ManageTestimonial/Index" class="btn btn-danger pull-right" style="margin-right:10px !important">Cancel</a>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+

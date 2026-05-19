@@ -1,0 +1,188 @@
+﻿@model SSS.Repo.Model.Patrol
+@{
+    ViewBag.Title = "PatrolMovements";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+@if (Request.QueryString["istart"] !=null && Request.QueryString["istart"] =="1" || Model.PatrolStatus== "Started")
+{
+    <script>
+        setTimeout(function () {
+            document.forms[0].submit();
+        }, 5000);
+
+    </script>
+
+}
+
+<script>
+
+ 
+
+    document.addEventListener("DOMContentLoaded", function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+        } else {
+            alert("Geolocation is not supported by this browser.");
+        }
+    });
+
+    function showPosition(position) {
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+
+        // Set the latitude value in the hidden field with name "txtlat"
+        document.getElementsByName('txtlat')[0].value = lat;
+        document.getElementsByName('txtlon')[0].value = lon;
+
+
+        // Optionally, you can submit the form here
+        // document.getElementById('locationForm').submit();
+    }
+
+    function showError(error) {
+        switch (error.code) {
+            case error.PERMISSION_DENIED:
+                alert("User denied the request for Geolocation.");
+                break;
+            case error.POSITION_UNAVAILABLE:
+                alert("Location information is unavailable.");
+                break;
+            case error.TIMEOUT:
+                alert("The request to get user location timed out.");
+                break;
+            case error.UNKNOWN_ERROR:
+                alert("An unknown error occurred.");
+                break;
+        }
+    }
+</script>
+
+
+<style>
+    .page-container {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container-detail {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        max-width: 600px;
+        width: 100%;
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+
+    .detail-box {
+        margin-top: 20px;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+    .label {
+        font-weight: bold;
+        color: #555;
+        font-size: 15px
+    }
+
+    .value {
+        color: #777;
+    }
+
+    .display_manage {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .button {
+        margin: 3px;
+    }
+</style>
+@using (Html.BeginForm("PatrolMovements", "ManagePatrol", FormMethod.Post))
+{
+    @Html.HiddenFor(a => a.GuardID)
+    @Html.HiddenFor(a => a.PatrolID)
+    @Html.HiddenFor(a => a.Location)
+    
+
+    if (Model != null)
+    {
+        <input type="hidden" id="txtlat" name="txtlat" />
+        <input type="hidden" id="txtlon" name="txtlon" />
+        <div class="page-container">
+            <div class="container-detail">
+                <h1>Patrol Movements</h1>
+                <div class="detail-box">
+                    <div class="detail-item">
+                        <span class="label">Start Time:</span>
+                        <span class="value" id="startTime">@(new DateTime().Add(Model.PatrolStartTime).ToString("hh:mm tt"))</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">End Time:</span>
+                        <span class="value" id="endTime">@(new DateTime().Add(Model.PatrolEndTime).ToString("hh:mm tt"))</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Start Date:</span>
+                        <span class="value" id="createdAt">@Model.CreatedAt.ToShortDateString()</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Created At:</span>
+                        <span class="value" id="updatedAt">@Model.CreatedAt.ToShortDateString()</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Remarks:</span>
+                        <span class="value" id="remarks">@Model.Remarks</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <span class="label">Status:  </span>
+                        <span class="value" id="status">@Model.PatrolStatus</span>
+                    </div><br />
+                          <div class="display_manage">
+                              @if (TempData["istart"] != null && Convert.ToInt32(TempData["istart"]) == 1   || Model.PatrolStatus == "Started")
+                              {
+                                  <button id="stop" name="stop" value="stop" type="submit" class="button btn btn-primary">Stop</button>
+
+                              }
+                              else
+                              {
+                                  <button type="submit" class="button btn btn-primary">Start</button>
+
+                              }
+                          <button id="Cancel" name="Cancel" value="Cancel" type="submit" class="button btn btn-primary">Cancel</button>
+
+                              @*<a class="button btn btn-danger" href="/ManagePatrol/PatrolListforGuards">Cancel</a>*@
+                          </div>
+                </div>
+            </div>
+        </div>
+    }
+
+}
+
+
+
+
+

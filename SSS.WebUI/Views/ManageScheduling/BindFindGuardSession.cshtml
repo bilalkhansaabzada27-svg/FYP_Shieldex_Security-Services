@@ -1,0 +1,110 @@
+﻿@model SSS.Repo.Model.ScheduleViewModel
+@{
+    ViewBag.Title = "BindFindGuardSession";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Schedule.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Available Guards List</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <input type="text" class="form-control" id="search" placeholder="Search for names.." title="Type in a name">
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>ID Number</th>
+                        <th>Type</th>
+                        <th> Name</th>
+                        @*<th>Father Name</th>*@
+                        @*<th>Phone</th>*@
+                        <th colspan="3">Action</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.guardModel)
+                    {
+                    <tr class="gradeX">
+                        <td>
+                            @if (item.Photo != null)
+                            {
+                                string image = item.Photo;
+                                if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                {
+                                    <img alt="" src="~/Uploads/GuardPhoto/@image" style="width:70px;height:70px !important;" />
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;" />
+                                }
+                            }
+                            else
+                            {
+                                <img alt="" src="~/Images/noImage.jpg" style="width:70px;height:70px !important;" />
+                            }
+                        </td>
+                        <td>
+                            @item.GuardCode
+                        </td>
+                        <td>@item.TypeTitle</td>
+
+                        <td>@item.GuardName</td>
+                        @*<td>@item.FatherName</td>*@
+                        @*<td>@item.Phone</td>*@
+
+
+
+                        @*@Html.DropDownListFor(a => a.AssignmentID, (IEnumerable<SelectListItem>)ViewBag.AssignmentTypes, new { @class = "form-control AssignmentID", @AssignmentID = "AssignmentID" })*@
+
+                        @*This was old implementation where ShiftType = Both was excluded from dropdown*@
+                        @*@Html.DropDownListFor(a => a.ShiftID, (IEnumerable<SelectListItem>)ViewBag.ShiftTypesSch, new { @class = "form-control ShiftID", @ShiftID = "ShiftID" })*@
+
+                        @*This is new implementation where all 3 shifts are availed*@
+                        @*@Html.DropDownListFor(a => a.ShiftID, (IEnumerable<SelectListItem>)ViewBag.ShiftTypes, new { @class = "form-control ShiftID", @ShiftID = "ShiftID" })*@
+
+
+                        <td>
+                            @Html.HiddenFor(a => a.ShiftID)
+
+                            @Html.HiddenFor(a => a.AssignmentID)
+
+                            <button name="add" value="add" id="add" data-Guards_ID="@item.Guards_ID" data-GuardDateFrom="@Model.guardDTO.GuardDateFrom" data-GuardDateTo="@Model.guardDTO.GuardDateTo" class="btn btn-success add">Add</button>
+
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $("#search").keyup(function () {
+        var value = this.value.toLowerCase().trim();
+
+        $("table tr").each(function (index) {
+            if (!index) return;
+            $(this).find("td").each(function () {
+                var id = $(this).text().toLowerCase().trim();
+                var not_found = (id.indexOf(value) == -1);
+                $(this).closest('tr').toggle(!not_found);
+                return not_found;
+            });
+        });
+    });
+</script>

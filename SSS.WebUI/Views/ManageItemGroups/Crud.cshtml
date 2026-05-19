@@ -1,0 +1,52 @@
+﻿@model SSS.Common.DTO.ItemGroupDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+
+<!-- ADVANCED -->
+<div class="row">
+        <!-- BASIC -->
+        <div class="box border orange">
+            <div class="box-title">
+                <h4><i class="fa fa-bars"></i>Item Group</h4>
+                <div class="tools hidden-xs">
+                    <a href="javascript:;" class="reload">
+                        <i class="fa fa-refresh"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="box-body big">
+                @using (Html.BeginForm("Crud", "ManageItemGroups",FormMethod.Post, new {@name= "Crud",@id= "Crud", @class = "form-horizontal" }))
+                {
+                    @Html.HiddenFor(a=>a.ItemGroup_ID)
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Title<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextBoxFor(a => a.GroupTitle, new { @class = "form-control", @type = "text", @placeholder = "Title" })
+                            @Html.ValidationMessageFor(a => a.GroupTitle, "", new { @class = "text text-danger" })
+                        </div>
+                        <label class="col-sm-2 control-label">About<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-4">
+                            @Html.TextAreaFor(a => a.Description, new { @class = "form-control", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.Description, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+
+                    </div>
+                }
+            </div>
+        </div>
+        <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/ItemGroups.js"></script>

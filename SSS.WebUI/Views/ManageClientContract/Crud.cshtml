@@ -1,0 +1,611 @@
+﻿@*@model SSS.Common.DTO.ClientContractDTO*@
+@model SSS.Repo.Model.ClientsContractDTO
+@using System.Configuration
+@using SSS.Common
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    $(function () {
+        $('.selectpicker').selectpicker();
+    });
+</script>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Client Contract</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageClientContract", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.Clients_Contract_ID)
+                @Html.HiddenFor(a => a.UsersProfile_ID)
+                @Html.HiddenFor(a => a.BranchID)
+                @Html.HiddenFor(a => a.OrganizationID)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.TaxType, new { Value = "USD" })
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Client <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Clients_ID, (IEnumerable<SelectListItem>)ViewBag.Client, "Select", new { @class = "form-control selectpicker", data_live_search = "true", onchange = "updateShifts(this.value)" })
+                        @Html.ValidationMessageFor(a => a.Clients_ID, "", new { @class = "text text-danger" })
+                    </div>
+
+                    @*<label class="col-sm-2 control-label">Clients Location <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-2">
+                            @Html.DropDownListFor(a => a.ClientsLocationId, (IEnumerable<SelectListItem>)ViewBag.clientslocation, "Select", new { @class = "form-control selectpicker", @required = "required", data_live_search = "true" })
+                        </div>*@
+
+                    <label class="col-sm-2 control-label">Status<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.ContractStatus_ID, (IEnumerable<SelectListItem>)ViewBag.Contracts, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.ContractStatus_ID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Contract Start<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.StartingDate, new { @class = "form-control datepicker", @type = "text" })
+                        @*<input class="form-control datepicker" name="StartingDate" id="StartingDate" size="10">*@
+                        @Html.ValidationMessageFor(a => a.StartingDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Contract End<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.EndingDate, new { @class = "form-control datepicker", @type = "text" })
+                        @*<input class="form-control datepicker" type="text" name="EndingDate" id="EndingDate" size="10">*@
+                        @Html.ValidationMessageFor(a => a.EndingDate, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Contact Person</label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.ContactPerson, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                    </div>
+                    <label class="col-sm-2 control-label">CP Mobile </label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.ContactPersonMobile, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                    </div>
+                    <label class="col-sm-2 control-label">Phone</label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.ClientPhone, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                    </div>
+                </div>
+                <div class="form-group" style="display:none;">
+                    <label class="col-sm-2 control-label">Hours Required <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.HoursRequired, new { @class = "form-control", @type = "number" })
+                        @Html.ValidationMessageFor(a => a.HoursRequired, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-2 control-label">Number of  Guards <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-2">
+                        @Html.TextBoxFor(a => a.NumberOfGuardsInDay, new { @class = "form-control", @type = "number" })
+                    </div>
+                    @*<label class="col-sm-2 control-label">Night Guards<i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.NumberOfGuardsInNight, new { @class = "form-control", @type = "number" })
+                        </div>*@
+                </div>
+                <div class="form-group" style="display:none">
+                    <label class="col-sm-2 control-label">Guards Required <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-10">
+                        <table class="table table-bordered">
+                            <tr>
+                                @*<th rowspan="2">Type</th>
+                                    <th colspan="2">Day</th>
+                                    <th colspan="2">Night</th>*@
+                                <th rowspan="2">Total</th>
+                            </tr>
+                            <tr>
+                                <th>Male</th>
+                                <th>Female</th>
+                                @*<th>Male</th>
+                                    <th>Female</th>*@
+                            </tr>
+                            <tr>
+                                <th>Supervisor</th>
+                                <td>@Html.TextBoxFor(a => a.NoOfSupervisorMaleGuardDay, new { @class = "form-control qty1", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.NoOfSupervisorFemaleGuardDay, new { @class = "form-control qty1", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.NoOfSupervisorMaleGuardNight, new { @class = "form-control qty1 ", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.NoOfSupervisorFemaleGuardNight, new { @class = "form-control qty1", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total1" value="" disabled /></td>
+                            </tr>
+                            <tr>
+                                <th>Unarmed Security Guard</th>
+                                <td>@Html.TextBoxFor(a => a.NoOfArmyMaleGuardDay, new { @class = "form-control qty2", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.NoOfArmyFemaleGuardDay, new { @class = "form-control qty2", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.NoOfArmyMaleGuardNight, new { @class = "form-control qty2", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.NoOfArmyFemaleGuardNight, new { @class = "form-control qty2", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total2" value="" disabled /></td>
+                            </tr>
+                            <tr>
+                                <th>Armed Security Gaurd</th>
+                                <td>@Html.TextBoxFor(a => a.NoOfCivilMaleGuardDay, new { @class = "form-control qty3", @type = "number" })</td>.
+                                <td>@Html.TextBoxFor(a => a.NoOfCivilFemaleGuardDay, new { @class = "form-control qty3", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.NoOfCivilMaleGuardNight, new { @class = "form-control qty3", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.NoOfCivilFemaleGuardNight, new { @class = "form-control qty3", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total3" value="" disabled /></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="form-group" style="display:none">
+                    <label class="col-sm-2 control-label">Rate Per Guards<i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-10">
+                        <table class="table table-bordered">
+                            <tr>
+                                @*<th rowspan="2">Type</th>
+                                    <th colspan="2">Day</th>
+                                    <th colspan="2">Night</th>
+                                    <th colspan="2">Total</th>*@
+                            </tr>
+                            <tr>
+                                <th></th>
+                                @*<th>Male</th>
+                                    <th>Female</th>*@
+                                <th>Male</th>
+                                <th>Female</th>
+                            </tr>
+                            <tr>
+                                <th>Supervisor</th>
+                                <td>@Html.TextBoxFor(a => a.SupervisorMaleGuardRateDay, new { @class = "form-control rate1", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.SupervisorFemaleGuardRateDay, new { @class = "form-control rate1", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.SupervisorMaleGuardRateNight, new { @class = "form-control rate1", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.SupervisorFemaleGuardRateNight, new { @class = "form-control rate1", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total4" value="" disabled /></td>
+                            </tr>
+                            <tr>
+                                <th>Unarmed Security Guard</th>
+                                <td>@Html.TextBoxFor(a => a.ArmyMaleGuardRateDay, new { @class = "form-control rate2", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.ArmyFemaleGuardRateDay, new { @class = "form-control rate2", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.ArmyMaleGuardRateNight, new { @class = "form-control rate2", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.ArmyFemaleGuardRateNight, new { @class = "form-control rate2", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total5" value="" disabled /></td>
+                            </tr>
+                            <tr>
+                                <th>Armed Security Gaurd</th>
+                                <td>@Html.TextBoxFor(a => a.CivilMaleGuardRateDay, new { @class = "form-control rate3", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.CivilFemaleGuardRateDay, new { @class = "form-control rate3", @type = "number" })</td>
+                                @*<td>@Html.TextBoxFor(a => a.CivilMaleGuardRateNight, new { @class = "form-control rate3", @type = "number" })</td>
+                                    <td>@Html.TextBoxFor(a => a.CivilFemaleGuardRateNight, new { @class = "form-control rate3", @type = "number" })</td>*@
+                                <td><input type="text" class="form-control total6" value="" disabled /></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <b>
+                    Guards Information
+                </b>
+                <div class="form-group">
+                    @*<label class="col-sm-2 control-label">Guards Information<i class="fa fa-asterisk"></i></label>*@
+                    <div class="col-sm-12">
+
+                        <table class="table table-bordered">
+
+                            <tr>
+
+                                <th>Shift</th>
+                                <th>Type</th>
+                                <th>Gender</th>
+                                <th>Number of Person</th>
+                                @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                                {
+                                    <th>Salary (@ConfigurationManager.AppSettings["Currency"])</th>
+
+                                }
+                                else
+                                {
+                                    <th>Rate/Hour (@ConfigurationManager.AppSettings["Currency"])</th>
+
+
+                                }
+
+
+                                @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                                {
+
+                                    <th>WHT Amount (@ConfigurationManager.AppSettings["Currency"])</th>
+                                }
+                                <th>Action </th>
+                            </tr>
+                            <tr>
+                                <th>
+                                    @Html.DropDownListFor(a => a.ShiftType_ID, Enumerable.Empty<SelectListItem>(), "Select", new { @class = "form-control", id = "ShiftType_ID" })
+                                    @Html.ValidationMessageFor(a => a.ShiftType_ID, "", new { @class = "text text-danger" })
+
+                                    @*@Html.ValidationMessageFor(a => a.ShiftType_ID, "", new { @class = "text text-danger" })*@
+                                </th>
+                                <td>
+                                    @Html.DropDownListFor(a => a.GuardsType_ID, (IEnumerable<SelectListItem>)ViewBag.GuardType, "Select", new { @class = "form-control" })
+                                    @*@Html.ValidationMessageFor(a => a.GuardsType_ID, "", new { @class = "text text-danger" })*@
+
+                                </td>
+                                <td>
+                                    @Html.DropDownListFor(a => a.Gender, (IEnumerable<SelectListItem>)ViewBag.Genders, new { @class = "form-control" })
+
+                                </td>
+                                <td>@Html.TextBoxFor(a => a.NumberOfPerson, new { @class = "form-control", @type = "number" })</td>
+                                <td>@Html.TextBoxFor(a => a.RatePerHour, new { @class = "form-control", @type = "number", @step = "0.01" })</td>
+                                @if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                                {
+                                    <td>@Html.TextBoxFor(a => a.WHTAmount, new { @class = "form-control", @type = "number", @step = "0.01" })</td>
+
+                                }
+                                else
+                                {
+                                    Html.HiddenFor(w => w.WHTAmount);
+                                }
+                                <td>
+                                    <input onclick="SaveGuardInfo()" type="button" value="Add" />
+                                </td>
+                            </tr>
+
+                        </table>
+
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    @*<label class="col-sm-2 control-label">-<i class="fa fa-asterisk"></i></label>*@
+                    <div class="col-sm-12">
+                        <div id="tblguardinfolist">
+
+                        </div>
+                    </div>
+
+                </div>
+
+                if (Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ClientID"]) == Convert.ToInt32(SSS.Common.EnumClientId.SGS))
+                {
+                    @Html.HiddenFor(w => w.WithHoldTax)
+
+                    <div class="form-group">
+
+                        <label style="text-wrap:nowrap;" class="col-sm-2 control-label">Sindh Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.FederalTax, new { @class = "form-control", @type = "text", @placeholder = "Federal Tax" })
+                        </div>
+
+                        <label style="text-wrap:nowrap;" class="col-sm-2 control-label">Punjab Sales Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.StateTax, new { @class = "form-control", @type = "text", @placeholder = "State Tax" })
+                        </div>
+                        <label style="text-wrap:nowrap;" class="col-sm-2 control-label">Services Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.CityTax, new { @class = "form-control", @type = "text", @placeholder = "City Tax" })
+                        </div>
+
+
+                        @*<label class="col-sm-2 control-label">GST<i class="fa fa-asterisk"></i></label>*@
+                        @*<div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.GST, new { @class = "form-control", @type = "text", @placeholder = "GST" })
+                            </div>*@
+                        @*<label class="col-sm-2 control-label">Tax Type <i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-2">
+                                @Html.DropDownListFor(a => a.TaxType, (IEnumerable<SelectListItem>)ViewBag.TaxLists, "Select", new { @class = "form-control", @required = "required" })
+                                @Html.ValidationMessageFor(a => a.TaxType, "", new { @class = "text text-danger" })
+                            </div>*@
+
+                    </div>
+                }
+                else
+                {
+                    <div class="form-group">
+                        <label style="text-wrap:nowrap;" class="col-sm-1 control-label">Tax %</label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.WithHoldTax, new { @class = "form-control", @type = "text", @placeholder = "WithHolding Tax" })
+                        </div>
+                        <label style="text-wrap:nowrap;" class="col-sm-1 control-label">Federal Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.FederalTax, new { @class = "form-control", @type = "text", @placeholder = "Federal Tax" })
+                        </div>
+
+                        <label style="text-wrap:nowrap;" class="col-sm-1 control-label">State Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.StateTax, new { @class = "form-control", @type = "text", @placeholder = "State Tax" })
+                        </div>
+                        <label style="text-wrap:nowrap;" class="col-sm-1 control-label">City Tax % </label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.CityTax, new { @class = "form-control", @type = "text", @placeholder = "City Tax" })
+                        </div>
+
+
+                        @*<label class="col-sm-2 control-label">GST<i class="fa fa-asterisk"></i></label>*@
+                        @*<div class="col-sm-2">
+                                @Html.TextBoxFor(a => a.GST, new { @class = "form-control", @type = "text", @placeholder = "GST" })
+                            </div>*@
+                        @*<label class="col-sm-2 control-label">Tax Type <i class="fa fa-asterisk"></i></label>
+                            <div class="col-sm-2">
+                                @Html.DropDownListFor(a => a.TaxType, (IEnumerable<SelectListItem>)ViewBag.TaxLists, "Select", new { @class = "form-control", @required = "required" })
+                                @Html.ValidationMessageFor(a => a.TaxType, "", new { @class = "text text-danger" })
+                            </div>*@
+
+                    </div>
+                }
+
+
+                @*<div class="form-group">
+                        <label class="col-sm-1 control-label">Federal Tax <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.FederalTax, new { @class = "form-control", @type = "text", @placeholder = "Federal Tax" })
+                        </div>
+
+                        <label class="col-sm-1 control-label">State Tax <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.StateTax, new { @class = "form-control", @type = "text", @placeholder = "State Tax" })
+                        </div>
+                        <label class="col-sm-1 control-label">City Tax <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-2">
+                            @Html.TextBoxFor(a => a.CityTax, new { @class = "form-control", @type = "text", @placeholder = "City Tax" })
+                        </div>
+                    </div>*@
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Scanned Copy</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.UploadCopyPosted, new { @class = "form-control", @type = "file", @id = "fileInput" })
+                        <br />
+                    </div>
+                    <div class="col-sm-6 prev-btn">
+                        <a class="btn" href="#" id="previewLink" target="_blank" style="display: none;" >Preview Uploaded File</a>
+                        @*<input id="previewLink" style="display: none;" target="_blank" value="Preview Uploaded File" type="button" />*@
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="col-sm-2 control-label">Remarks</label>
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(a => a.Remarks, new { @class = "form-control", @rows = "3", @type = "text" })
+                            @Html.ValidationMessageFor(a => a.Remarks, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    @*<div class="form-group pull-right">
+                            <div class="col-sm-12">
+                                @if (Model.Clients_Contract_ID > 0)
+                                {
+                                    <img src="~/Uploads/ClientContract/@Model.UploadCopy" id="blah" style="width:100px;height:100px" />
+                                }
+                                else
+                                {
+                                    <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                                }
+                                <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                            </div>
+                        </div>*@
+                    <div class="form-group pull-right">
+                        <div class="col-sm-12">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<script>
+    document.getElementById('fileInput').addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        const previewLink = document.getElementById('previewLink');
+
+        if (file) {
+            // Create a URL for the uploaded file
+            const fileURL = URL.createObjectURL(file);
+            previewLink.href = fileURL;
+            previewLink.style.display = 'block'; // Show the link
+        } else {
+            previewLink.style.display = 'none'; // Hide the link if no file is selected
+        }
+    });
+</script>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/ClientContract.js"></script>
+<!--Form Validation Focus-->
+<script src="@Url.Content("~/Scripts/CommonScripts/FormsValidationFocus.js")"></script>
+<script>
+    $(document).on("change", ".qty1", function () {
+        var sum = 0;
+        $(".qty1").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total1").val(sum);
+    });
+    $(document).on("change", ".qty2", function () {
+        var sum = 0;
+        $(".qty2").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total2").val(sum);
+    });
+    $(document).on("change", ".qty3", function () {
+        var sum = 0;
+        $(".qty3").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total3").val(sum);
+    });
+    $(document).on("change", ".rate1", function () {
+        var sum = 0;
+        $(".rate1").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total4").val(sum);
+    });
+    $(document).on("change", ".rate2", function () {
+        var sum = 0;
+        $(".rate2").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total5").val(sum);
+    });
+    $(document).on("change", ".rate3", function () {
+        var sum = 0;
+        $(".rate3").each(function () {
+            sum += +$(this).val();
+        });
+        $(".total6").val(sum);
+    });
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#UploadCopyPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>
+<script>
+    $(function () {
+        $("#Clients_ID").change(function () {
+            var id = $(this).val();
+            $.get('/ManageClientContract/GetClientDetail', { id: id }, function (data) {
+                debugger;
+                $('#ContactPerson').val(data.ContactPerson);
+                $('#ContactPersonMobile').val(data.ContactPersonMobile);
+                $('#ClientPhone').val(data.Phone);
+            });
+        });
+    });
+
+    function LoadClientINfo()
+    {
+        var id = $("#Clients_ID").val();
+
+        $.get('/ManageClientContract/GetClientDetail', { id: id }, function (data) {
+            debugger;
+            $('#ContactPerson').val(data.ContactPerson);
+            $('#ContactPersonMobile').val(data.ContactPersonMobile);
+            $('#ClientPhone').val(data.Phone);
+        });
+    }
+    LoadClientINfo();
+
+
+    function SaveGuardInfo()
+    {
+        var RatePerHour = $("#RatePerHour").val();
+        var NumberOfPerson = $("#NumberOfPerson").val();
+        var Gender = $("#Gender").val();
+        var GuardsType_ID = $("#GuardsType_ID").val();
+        var ShiftType_ID = $("#ShiftType_ID").val();
+        var WHTAmount = 0;// $("#WHTAmount").val();
+    //  alert("aaa" + Gender)
+
+        $.get('@Url.Action("AddGuardInfo")', { RatePerHour: RatePerHour, NumberOfPerson: NumberOfPerson, Gender: Gender, GuardsType_ID: GuardsType_ID, ShiftType_ID: ShiftType_ID, WHTAmount: WHTAmount}, function () {
+
+            ShowGuardsInfoList();
+
+            $("#RatePerHour").val(0);
+            $("#NumberOfPerson").val(0);
+
+            });
+    }
+
+    function ShowGuardsInfoList()
+    {
+        $('#tblguardinfolist').load('@Url.Action("BindGuardInfo")');
+    }
+
+    ShowGuardsInfoList();
+
+    function RemoveGinfo(ID)
+    {
+       //  var id = $(this).data('id');
+        $.get('@Url.Action("RemoveGuardInfo")', { ID: ID }, function () {
+
+            ShowGuardsInfoList();
+            @*$('#clientsContractDetailsContainer').load('@Url.Action("GetAll")');*@
+
+            });
+    }
+
+</script>
+
+<script>
+    function updateShifts(clientId)
+    {
+        SetShiftsValues(clientId);
+
+    }
+
+    function SetShiftsValues(clientId) {
+
+          $.ajax({
+        url: '@Url.Action("GetClientShifts")',
+        type: 'GET',
+        data: { clientId: clientId },
+        success: function (data) {
+            var shiftDropdown = $('#ShiftType_ID');
+            shiftDropdown.empty();
+            shiftDropdown.append($('<option></option>').val('').text('Select'));
+            $.each(data, function (index, item) {
+                shiftDropdown.append($('<option></option>').val(item.Text).text(item.Text));
+            });
+        },
+        error: function (xhr, status, error) {
+            console.error('Error fetching shifts:', error);
+        }
+    });
+    }
+
+    function setVAluesOnPageLaod()
+    {
+        var clientId = $("#Clients_ID").val();
+        SetShiftsValues(clientId);
+    }
+
+    setVAluesOnPageLaod();
+</script>
+
+<style>
+    .prev-btn a{
+        padding:5px;
+        text-align:left;
+        text-decoration:underline;
+    }
+</style>

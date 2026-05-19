@@ -1,0 +1,136 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using System.Text.RegularExpressions;
+@using SSS.Common
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+<!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/Main-Banner.jpg);">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Services List</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="#">home</a> / services
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<!-- Start Services Area -->
+<section class="cleaning-content-block services">
+    <div class="container">
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 wow animate__animated animate__fadeInUp">
+                    if (item.Website_URL != null)
+                    {
+                    <div class="single-service-item-block single-service">
+
+                        <a href="@item.Website_URL" class="single-service-image service-bg-1" target="_blank" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important "></a>
+                        @*<h3>@item.Title</h3>*@
+                        <a href="@item.Website_URL" target="_blank"><h3>@item.Title</h3></a>
+                        @{
+                            var Dec = BusinessManager.Truncate(item.Description, 150);
+                            string plainText = Regex.Replace(Dec, "<.*?>", String.Empty);
+                        }
+                        <p>@plainText</p>
+                        <a href="@item.Website_URL" target="_blank" class="read-more-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+
+                    }
+                    else
+                    {
+
+                    <div class="single-service-item-block single-service">
+
+                        <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="single-service-image service-bg-1" style="background-image: url(../../Uploads/GuardPhoto/@item.ImageURL)!important "></a>
+                        @*<h3>@item.Title</h3>*@
+                        <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })"><h3>@item.Title</h3></a>
+                        @{
+                            var Desc = BusinessManager.Truncate(item.Description, 150);
+                            string plainsText = Regex.Replace(Desc, "<.*?>", String.Empty);
+                        }
+                        <p>@plainsText</p>
+                        <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = item.Title.ToSeoUrl() + "-" + item.Id })" class="read-more-btn">Read More <i class="fa fa-arrow-circle-right"></i></a>
+                    </div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
+<!-- End Services Area -->
+<!-- Start Testimonials Area -->
+@{
+    Html.RenderAction("Index", "BrowseTestimonial");
+}
+<!-- End Testimonials Area -->
+<!-- Start Why Choose Us Area -->
+<section class="why-choose-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Why Choose Us</h2>
+                    <p>
+                        Choose us for unmatched dedication, proven reliability, and a commitment to exceeding expectations with every service.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 col-xl-4">
+                <div class="choose-reasons">
+                    <i class="fa fa-star"></i>
+                    <h4>Fully licensed and insured</h4>
+                    <p>Expertise backed by full licensing and comprehensive insurance for peace of mind in every project.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-users"></i>
+                    <h4>EXPERIENCED</h4>
+                    <p>Seasoned professionals with a wealth of experience, delivering excellence every time.</p>
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4 hidden-md">
+                <div class="service-team">
+                    <img src="~/Content/sss_img/Why-choose-us.jpg" alt="Service Man" />
+
+                </div>
+            </div>
+            <div class="col-lg-6 col-xl-4">
+                <div class="choose-reasons">
+                    <i class="fa fa-wrench"></i>
+                    <h4>Certified Guards</h4>
+                    <p>Trained and certified guards ensuring top-tier security solutions with unwavering vigilance.</p>
+                </div>
+                <div class="choose-reasons">
+                    <i class="fa fa-life-ring"></i>
+                    <h4>Punctual, every time</h4>
+                    <p>Consistently punctual, our team delivers on-time, every time, ensuring reliability you can count on.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Why Choose Us Area -->
+<!-- Subscribe Section -->
+<br />
+@{
+    Html.RenderAction("Subscribers", "Home");
+}
+<!-- End Subscribe Section -->
+<!-- Start scroll to top feature -->
+<a href="#" id="back-to-top" title="Back to Top">
+    <i class="fa fa-long-arrow-up"></i>
+</a>
+<!-- End scroll to top feature -->

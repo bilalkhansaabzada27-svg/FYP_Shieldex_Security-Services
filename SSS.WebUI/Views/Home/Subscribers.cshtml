@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Subscribers";
+    Layout = null;
+}
+<style>
+   /* .subscription h2 {
+        color: #50b848 !important;
+    }
+    .subscribe-form input {
+        background: #50b848 !important;
+    }*/
+</style>
+<section class="cleaning-content-block subscription" style=" background: url(../../Content/sss_img/Subscribe-now.jpg) !important;">
+    <div class="container">
+        <div class="row wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+            <div class="col-lg-6 offset-lg-3 text-center">
+                <p>Get latest news in your inbox</p>
+                <h2>Subscribe now</h2>
+                <div class="subscribe-form">
+                    @using (Html.BeginForm("Create", "ManageSubscribers", FormMethod.Post))
+                    {
+                        @Html.TextBox("EmailAddress", null, new { @type="email", @id = "contact_EmailAddress", @class = "form-control", placeholder = "Enter Your Email Address", required = "required" })
+                        <button type="submit">Subscribe Now</button>
+                    }
+                </div>
+                <span><i class="fa fa-lock"></i> We never share your email with others</span>
+            </div>
+        </div>
+    </div>
+</section>
+

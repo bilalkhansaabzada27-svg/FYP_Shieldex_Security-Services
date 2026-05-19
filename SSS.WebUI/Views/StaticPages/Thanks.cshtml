@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "Thanks";
+    //Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+    //Layout = "~/Views/Shared/_LayoutFrontendPale.cshtml";
+}
+
+<style>
+    .thanks-container {
+        margin-top: 100px;
+        text-align: center;
+    }
+
+    .thanks-title {
+        font-size: 48px;
+        color: #343a40;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .thanks-message {
+        font-size: 24px;
+        color: #6c757d;
+        margin-bottom: 50px;
+    }
+
+    .thanks-button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border-radius: 25px;
+        background-color: #f8b604;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.3s;
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+        .thanks-button:hover {
+            background-color: #f8b604;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container thanks-container">
+    <div class="row">
+        <div class="col-lg-12">
+            <h1 class="thanks-title">Thank you for reaching out!</h1>
+            <p class="thanks-message">We'll be in touch with you soon.</p>
+            @*<a href="/" class="thanks-button">Back to Homepage</a>*@
+        </div>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+</div>
+@{
+    Html.RenderAction("Subscribers_detail", "Home");
+}

@@ -1,0 +1,39 @@
+﻿
+@model  SSS.Repo.Model.DashboardContractedViewModelNEW
+
+@{
+    ViewBag.Title = "GetGuardsOnDuty";
+    Layout = null;
+   // int sumMale = Model.schCount.ExForcesMale.Value + Model.schCount.CivilMale.Value + Model.schCount.SupervisorMale.Value;
+   // int sumFeMale = Model.schCount.ExForcesFeMale.Value + Model.schCount.CivilFeMale.Value + Model.schCount.SupervisorFeMale.Value;
+
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Person Type</th>
+
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="gradeX">
+            <td>Field Supervisor</td>
+            <td>@Model.GuardsOnDutyDto.FieldSupervisors</td>
+
+        </tr>
+        <tr class="gradeX">
+            <td>Shift Supervisor</td>
+            <td>@Model.GuardsOnDutyDto.ShiftSupervisors</td>
+        </tr>
+        <tr class="gradeX">
+            <td>Security Guards</td>
+            <td>@Model.GuardsOnDutyDto.SecurityGuards</td>
+        </tr>
+        <tr class="gradeX">
+            <td>Dispatchers</td>
+            <td>@Model.GuardsOnDutyDto.Dispatchers</td>
+        </tr>
+
+    </tbody>
+</table>

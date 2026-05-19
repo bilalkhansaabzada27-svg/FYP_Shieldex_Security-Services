@@ -1,0 +1,100 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.ReportDTO
+@{
+    ViewBag.Title = "GuardClientScheduleDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+    .form-horizontal .control-label {
+        text-align: center;
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Guard Client Schedule</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Guard Client Schedule Report</h3>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Guard Client Schedule </h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            <div class="alert alert-block alert-info fade in">
+                <a class="close" data-dismiss="alert" href="#" aria-hidden="true"><i class="fa fa-times"></i></a>
+                This page presents a comprehensive report of guard and client schedules. Users can review the detailed scheduling information by setting a date range and generating the report.
+            </div>
+            @using (Html.BeginForm("LoadGuardClientScheduleDetail", "ManageReports", FormMethod.Post, new { @name = "LoadGuardClientScheduleDetail", @id = "LoadGuardClientScheduleDetail", @class = "form-horizontal" }))
+            {
+                <div class="form-group row">
+                    <div class="col-sm-5">
+                        <label class="control-label">From Date<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.FromDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.FromDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="control-label">To Date<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.ToDate, new { @class = "form-control datepicker", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.ToDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2 align-self-end">
+                        <button type="submit" class="btn btn-success" style="margin-top: 25px;">Load</button>
+                    </div>
+                </div>             
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<div id="loadScheduleDetailsReport">
+
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/ScheduleDetails.js"></script>
+

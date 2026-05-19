@@ -1,0 +1,100 @@
+﻿@model IEnumerable<SSS.Repo.Model.ProductReview>
+@{
+    ViewBag.Title = "ProductReviews";
+    Layout = null;
+    int totalComments = 0;
+    Layout = null;
+    totalComments = Model.Count();
+}
+
+
+
+<div class="tab-pane" id="information">
+    @*<h3>Information</h3>*@
+    <div class="product-details">
+        @if (Model != null && Model.Count() > 0)
+        {
+
+            <h3 class="comment-title"> @totalComments Reviews on this Product</h3>
+        }
+        else
+        {
+            <h3 class="comment-title"> (0) Reviews on this Product</h3>
+        }
+        <ul class="comment-list">
+            <li class="comment-item">
+                @if (Model != null)
+                {
+                    foreach (var item in Model)
+                    {
+                        <div class="row">
+                            <div class="col-lg-2 col-md-3">
+                                <img class="img-circle" src="~/Content/sss_img/Image-placeholder.png" style="border-radius: 50% !important; padding: 7px;" alt="Image">
+                            </div>
+
+                            <div class="col-lg-10 col-md-9">
+                                <div class="comment-metadata">
+                                    <h4>@item.Name |  <span>@item.CreatedDate.Value.ToString("dd, MMM, yyyy")</span></h4>
+                                   
+                                    <ul class="list-inline rating">
+
+
+                                        @if (item.Quality == 5)
+                                        {
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+
+                                        }
+                                        else if (item.Quality == 4)
+                                        {
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                        }
+                                        else if (item.Quality == 3)
+                                        {
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+
+                                        }
+                                        else if (item.Quality == 2)
+                                        {
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                            <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                       }
+                                        else if (item.Quality == 1)
+                                        {
+                                                <li><a href="#"><i class="fa fa-star"></i></a></li>
+                                           
+                                        }
+
+                                    </ul>
+                                </div>
+
+                                <div class="comment-content">
+                                  
+                                    <p>@item.ProductReviews</p>
+                                </div>
+
+                            </div>
+                            <br />  
+                            <br />
+                             <br />  
+                            <br />
+                        </div>
+                    }
+                }
+
+
+
+
+            </li>
+
+        </ul>
+    </div>
+</div>

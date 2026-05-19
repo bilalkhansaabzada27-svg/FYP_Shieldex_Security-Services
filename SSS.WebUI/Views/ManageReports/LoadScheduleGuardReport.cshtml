@@ -1,0 +1,124 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.ScheduleGuardReport_Result>
+@{
+    ViewBag.Title = "LoadScheduleGuardReport";
+    Layout = null;
+}
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Schedule Report</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th width="100">Code</th>
+                        <th width="200">Name</th>
+                      
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Gender</th>
+                       
+                        <th>Date Birth</th>
+                        <th>Joining Date</th>
+                        <th>Phone</th>
+                       
+                       
+                       
+                      
+                        
+                        @*<th>Supervisor Verification</th>
+                        <th>Supervisor Name</th>*@
+                        @*<th>Exit Date</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+
+
+
+                    @foreach (var item in Model)
+                    {
+
+                    <tr class="gradeX">
+                        <td>
+                            @if (item.Photo != null)
+                            {
+                                string image = item.Photo;
+                                if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                {
+                                    <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            }
+                            else
+                            {
+                                <img alt="" src="~/Images/noImage.jpg" width="70" />
+                            }
+
+                        </td>
+                        <td>@item.GuardCode</td>
+                        <td>@item.GuardName</td>
+                        <td>@item.TypeTitle</td>
+                        <td>@item.StatusTitle</td>
+                        <td>@item.Gender</td>
+                    
+                        @if (item.DateOfBirth != null)
+                        {
+                            <td>@item.DateOfBirth.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                        }
+                        else
+                        {
+                            <td></td>
+                        }
+                        <td>@item.JoiningDate.Value.ToString(BusinessManager.GenralDateForamt())</td>
+                        <td>@item.Phone</td>
+                       
+                      
+                   
+                    
+                   
+                        @*<td>@item.SupervisorReport</td>
+                        <td>@item.SupervisorName</td>*@
+                        @*<td></td>*@
+                    </tr>
+
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        //$('#datatable2').DataTable({
+        //    "pageLength": 100,
+
+        //    "scrollX": true,
+        //    dom: 'Bfrtip',
+        //    buttons: [
+        //        'copy', 'csv', 'excel', 'pdf', 'print'
+        //    ]
+
+        //});
+    });
+</script>
+
+

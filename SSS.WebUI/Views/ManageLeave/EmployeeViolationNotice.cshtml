@@ -1,0 +1,588 @@
+﻿@*change*@
+@using System.Configuration;
+@model SSS.Repo.Model.EmployeeViolations
+@{
+    ViewBag.Title = "EmployeeViolationNotice";
+    Layout = null;
+}
+
+
+
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #f4f4f4;
+    }
+
+    .report-container {
+        background-color: white;
+        padding: 20px;
+        width: 800px;
+        border: 1px solid #ccc;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+        .header img {
+            width: 100px;
+        }
+
+        .header .company-info {
+            text-align: center;
+            font-size: 18px;
+        }
+
+            .header .company-info h1 {
+                font-size: 22px;
+                margin: 0;
+            }
+
+            .header .company-info h2 {
+                font-size: 16px;
+                margin: 0;
+                margin-top: 5px;
+            }
+
+    .employee-info {
+        font-size: 16px;
+        text-align: right;
+    }
+
+    .details-section {
+        margin-top: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        font-size: 14px;
+    }
+
+        .details-section div {
+            display: flex;
+            flex-direction: column;
+        }
+
+            .details-section div span {
+                margin-bottom: 5px;
+            }
+
+    .underline {
+        border-bottom: 1px solid black;
+        display: inline-block;
+        padding: 0 5px;
+        min-width: 100px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+    }
+
+    .priority-title {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .table-section {
+        /* margin-top: 10px; */
+    }
+
+    .center {
+        text-align: center;
+    }
+
+    .value-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .value-group span {
+            margin-left: 5px;
+        }
+
+    .footer-detail {
+        display: flex;
+        align-items: end;
+    }
+
+    .office-use-section {
+        border: 1px solid #000;
+        padding: 10px;
+        font-family: Arial, sans-serif;
+    }
+
+    .section-title {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .review-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+        .review-info span {
+            border-bottom: 1px solid #000;
+            flex-grow: 1;
+            margin: 0 5px;
+        }
+
+    .action-taken {
+        font-weight: bold;
+    }
+
+    .action-lines {
+        border-top: 1px solid #000;
+        border-bottom: 1px solid #000;
+        height: 100px;
+    }
+
+    /* Print specific styles */
+    @@media print {
+        body {
+            background-color: white;
+        }
+
+        td {
+            padding: 5px;
+        }
+
+        .report-container {
+            border: none;
+            box-shadow: none;
+            width: 100%;
+            padding: 20px;
+        }
+    }
+</style>
+
+
+
+
+@*<div class="form-group" id="hidediv">
+        <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+    </div>*@
+
+
+
+@*<div class="form-group">
+        <button class="btn btn-success" id="printButton" style="float: right;">Print</button>
+    </div>*@
+
+<div id="divToPrint">
+
+
+
+</div>
+
+
+
+
+
+<div class="report-container">
+    <!-- Header Section -->
+    <div class="header">
+        <div class="logo">
+            <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Company Logo">
+        </div>
+        <div class="company-info">
+            <h1>@ConfigurationManager.AppSettings["CompnayName"]</h1>
+            <h2>@ConfigurationManager.AppSettings["CompanyAddress"]</h2>
+        </div>
+        <div class="employee-info" style="visibility: hidden;">
+            Employee ID: <strong>@Model.GuardId</strong>
+        </div>
+    </div>
+
+    <!-- Additional Details Section -->
+    <div class="details-section">
+        <div>
+            <span><strong>Employee's Name:</strong> <span class="underline">@Model.EmployeeName</span></span>
+            <span><strong>Site:</strong> <span class="underline">@Model.Site</span></span>
+        </div>
+        <div>
+            <span><strong>Date:</strong> <span class="underline">@Model.Date.Value.ToString("dd-MM-yyyy")</span></span>
+            <span><strong>Shift:</strong> <span class="underline">@Model.clientNameWithShift</span></span>
+        </div>
+        <div>
+            <span><strong>Time:</strong> <span class="underline">@(new DateTime().Add((TimeSpan)Model.Time).ToString("hh:mm tt"))</span></span>
+        </div>
+    </div>
+
+    <p style="margin-block: 0;">
+        Certain violations may result in immediate temination. Other infractions warrant the issuing of an official
+        warming notice. You are
+        being given this notice with the hope that there will be an effort on your behalf to see that this violation
+        will not be repeeated. <strong>
+            If
+            this offense is repeated it may result in your dismissal.
+        </strong> This written notice is being issued to you to
+        correct the following
+        violation(s):
+    </p>
+
+    <div class="" style="display: flex; gap: 10px;">
+        <div class="table-section">
+            <p class="priority-title">Priority 1 (Must report to A&H Office)</p>
+            <table>
+                <tr>
+                    <td class="value-group">No Call/No Show (Absences)</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "No Call No Show")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Inappropriate language or conduct</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Inappropriate Language")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Abandoned post without permission</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Abandon Post Without Permission")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Sleeping on duty</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Sleeping On Duty")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Insubordination/Failure to obey orders</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Insubordination Failure To Obey Orders")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Burglary</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Burglary")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Under the influence of alcohol or substance</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Under Influence Of Alcohol Substance")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Fraternizing with clients</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Fraternizing With Clients")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Dishonesty</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Dishonesty")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td class="value-group">Improper Use Of Phone</td>
+                    <td class="center">
+                        @if (Model.Priority_One == "Improper Use Of Phone")
+                        {
+                            <span>Yes</span>
+                        }
+                        else
+                        {
+                            <span>No</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="">
+            <div class="table-section">
+                <p class="priority-title">Priority 2</p>
+                <table>
+                    <tr>
+                        <td class="value-group">Defective/improper paperwork</td>
+                        <td class="center">
+                            @if (Model.Priority_Two == "Defective Improper Paperwork")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">Improperly dressed/Out of regulated uniform</td>
+                        <td class="center">
+                            @if (Model.Priority_Two == "Improperly Dressed Out Of Regulated Uniform")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">Violation of Rules and Regulations</td>
+                        <td class="center">
+                            @if (Model.Priority_Two == "Violation Of Rules And Regulation")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">On site after working hours</td>
+                        <td class="center">
+                            @if (Model.Priority_Two == "On Site After Working Hours")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">Called out less than (4) hours prior to start of shift</td>
+                        <td class="center">
+                            @if (Model.Priority_Two == "Called OutLess Than 4 Hours Prior To Start Of Shift")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="table-section">
+                <p class="priority-title">Priority 3</p>
+                <table>
+                    <tr>
+                        <td class="value-group">Lateness: Reported to work at:</td>
+                        <td class="center">
+                            @if (Model.Priority_Three == "Lateness Reported Work At")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">Improper use of phone</td>
+                        <td class="center">
+                            @if (Model.Priority_Three == "Improper Use Of Phone")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="value-group">Verbal Warning/Note/Other</td>
+                        <td class="center">
+                            @if (Model.Priority_Three == "Verbal Warning")
+                            {
+                                <span>Yes</span>
+                            }
+                            else
+                            {
+                                <span>No</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="details-section footer-detail">
+        <div>
+            <span><strong>Supervisor Name:</strong> <span class="underline">@Model.SupervisorName</span></span>
+        </div>
+        <div>
+            <span>
+                <strong>Signature:</strong> <span class="">
+                    @if (Model.Signature != null)
+                    {
+                        <img style="width: 150px; height: 50px;" src="~/Uploads/GuardPhoto/@Model.Signature" alt="">
+                    }
+                </span>
+            </span>
+        </div>
+        <div>
+            <span>
+                <strong>Employee Signature:</strong> <span class="">
+                    @if (Model.EmployeeSignature != null)
+                    {
+                        <img style="width: 150px; height: 50px ;" src="~/Uploads/GuardPhoto/@Model.EmployeeSignature" alt="">
+                    }
+                </span>
+            </span>
+
+        </div>
+    </div>
+
+    <div class="office-use-section">
+        <div class="section-title">For Office Use Only:</div>
+        <div class="review-info">
+            <div style="flex: 1;">Report Reviewed by: <span></span></div>
+            <div>Title: <span><input type="text" style="border: none; border-bottom: 1px solid;"></span></div>
+            <div>Date: <span> <input type="text" style="border: none; border-bottom: 1px solid; width: 100px;"></span></div>
+        </div>
+        <div class="action-taken">Action Taken:</div>
+        <div class="action-lines"></div>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>

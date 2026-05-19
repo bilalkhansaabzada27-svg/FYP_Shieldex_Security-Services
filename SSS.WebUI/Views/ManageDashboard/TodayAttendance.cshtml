@@ -1,0 +1,66 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.TodayAttendanceDetail_Result>
+@{
+    ViewBag.Title = "TodayAttendance";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-md-12">
+        <!-- BOX -->
+        <div class="box border purple">
+            <div class="box-title">
+                <h4><i class="fa fa-table"></i>Today Attendance Detail</h4>
+            </div>
+            <div class="box-body">
+                <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Sr #</th>
+                            <th>Attendance Date</th>
+                            <th>ID Number</th>
+                            <th>Guard Name</th>
+                            <th>Status</th>
+                            <th>Client Code</th>
+                            <th>Client Name</th>
+                            <th>Shift</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ 
+                            int count = 1;
+                        }
+                        @foreach (var item in Model)
+                        {
+                            <tr class="gradeX">
+                                <td>@count</td>
+                                <td>@item.AttendanceDate.ToString(BusinessManager.GenralDateForamt())</td>
+                                <td>@item.GuardCode</td>
+                                <td>@item.GuardName</td>
+                                <td>@item.AttendanceStatus</td>
+                                <td>@item.ClientCode</td>
+                                <td>@item.Title</td>
+                                <td>@item.ShiftTitle</td>
+                            </tr>
+                            count++;
+                        }
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- /BOX -->
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

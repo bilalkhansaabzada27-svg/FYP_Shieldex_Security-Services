@@ -1,0 +1,33 @@
+﻿@model IEnumerable<SSS.Common.DTO.GuardEducationDTO>
+@{
+    ViewBag.Title = "BindEducation";
+    Layout = null;
+}
+
+<table cellpadding="0" cellspacing="0" border="0" class=" table table-bordered">
+    <thead>
+        <tr>
+            <th>Degree</th>
+            <th>Year</th>
+            <th>Institute</th>
+            <th>Action</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr class="gradeX">
+                
+                <td>@item.Degree</td>
+                <td>@item.CompletionYear</td>
+                <td>@item.Institute</td>
+                <td>
+                    <button onclick="RemoveEducation(@item.ID)" class="btn btn-success"><i class="fa fa-trash"></i></button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

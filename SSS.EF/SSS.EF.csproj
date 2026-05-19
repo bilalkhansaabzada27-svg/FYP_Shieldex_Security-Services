@@ -1,0 +1,466 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B70E33C-D0B0-4DD5-9863-96AEB7909E5A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SSS.EF</RootNamespace>
+    <AssemblyName>SSS.EF</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AbsentGuardsForReplacement_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AccountGroup.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ActivityLog.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AssignmentType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceDetail.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceMaster.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceMasterAndDetailList1_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceMasterAndDetailList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceMasterDetailEdit_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceReport_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceStatu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingDetail.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingHead.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingMasterDetailHeadID_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingPrint_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChartofAccount.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChartofAccountDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChartofAccountHeadAccount_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChartOfAccountList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Client.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientBillingDetail_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientContactDetail_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientContractClientDropDows_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientContratListForBilling_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsContract.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsContractList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsFeedback.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsFeedbackList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ClientsType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractedGuardsCount_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractStatu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FindAvailableGuards_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FiringRecord.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FiringRecordList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralEntryDetail_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Guard.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardDropDownForGuardLeave_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardLeavesList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsAttachment.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardScheduleDetailGuardLeave_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsEducation.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsLeave.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsListForAttendance_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsListForSalary_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsOnDuty_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsStatu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GuardsType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Item.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemGroup.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ItemGroupItemList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LedgerList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LeftGuardsList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MainMenu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaintenanceRecord.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaintenanceRecordList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ManyMenu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ManyMenuEditUserID_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Note.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OvertimeList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Policy.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Process.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reminder.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReminderStatu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReminderUserProfileTop_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReminderUserProfile_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReplacementAvailableGuards_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ReplacementList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryDetail.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryHead.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryMasterDetailHeadID_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SalaryPrint_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleDetail.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleDetailGuardAndClient_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduledMasterAndDetailList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleGuardReport_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleGuardsCount_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ScheduleMaster.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ShiftType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSSDBModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SSSDBModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSSDBModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SSSDBModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SSSDBModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Stock.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockAssignment.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockAssignmentList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockBalance_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockReportItems_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockReportList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockTransfer.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockTransferList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SubMenu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TodayAttendanceDetail_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TrailBalanceList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UnScheduleGuardReport_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserMenuRights_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileEmailExsit_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileEmployeeDropDownMenu_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileEmployeeDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileEmployeeList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileLocationsDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserProfileValidate_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserRightsList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfile.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileBranchesDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileLocationID_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileOrganizationDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileOrganizationID_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileStatu.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UsersProfileType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Vendor.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VendorDropDown_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VendorList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherDetail.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherHead.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherHeadList_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherOpeningBalance_Result.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="VoucherType.cs">
+      <DependentUpon>SSSDBModel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="SSSDBModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>SSSDBModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config" />
+    <None Include="packages.config" />
+    <None Include="SSSDBModel.edmx.diagram">
+      <DependentUpon>SSSDBModel.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SSSDBModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>SSSDBModel.Context.cs</LastGenOutput>
+      <DependentUpon>SSSDBModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="SSSDBModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>SSSDBModel.edmx</DependentUpon>
+      <LastGenOutput>SSSDBModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

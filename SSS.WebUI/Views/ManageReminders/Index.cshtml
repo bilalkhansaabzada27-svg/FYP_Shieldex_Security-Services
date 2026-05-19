@@ -1,0 +1,54 @@
+﻿@using SSS.Common
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .page-header {
+        margin: 0 -15px 0px !important;
+    }
+</style>
+<!-- PAGE HEADER-->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <!-- STYLER -->
+            <!-- /STYLER -->
+            <!-- BREADCRUMBS -->
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Reminder</li>
+            </ul>
+            <!-- /BREADCRUMBS -->
+            <div class="clearfix">
+                <h3 class="content-title pull-left">My Reminders</h3>
+            </div>
+           
+        </div>
+    </div>
+</div>
+<!-- /PAGE HEADER -->
+<div id="box">
+
+</div>
+<script>
+    if ('@Session[SessionKeyItems.ReminderID]' != null && '@Session[SessionKeyItems.ReminderID]' != "" && '@Session[SessionKeyItems.ReminderID]' != undefined) {
+        var id = '@Session[SessionKeyItems.ReminderID]'
+        $.get("/ManageReminders/Crud", { id: id }, function (data) {
+            $("#box").html(data);
+        });
+    }
+    else{
+    $.get('@Url.Action("Bind", "ManageReminders")', function (data) {
+        $("#box").html(data);
+    });
+            }
+
+</script>
+<ul style="color: #f5f6f6;">
+    
+    <li>ReminderUserProfile</li>
+</ul>

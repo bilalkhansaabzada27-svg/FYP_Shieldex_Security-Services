@@ -1,0 +1,67 @@
+﻿@using SSS.Common
+
+@model IEnumerable<SSS.Repo.Model.GuardForClient>
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+
+<div class="box-body">
+    <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+        <thead>
+            <tr>
+                @*<th>Action</th>*@
+                <th>image</th>
+                @*<th>FirstName</th>
+                <th>LastName</th>*@
+                <th>GuardCode</th>
+                @*<th>Phone</th>*@
+                <th>GuardType</th>
+                @*<th>GuardStatus</th>*@
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="gradeX">
+                    <!--<td>
+
+                @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                <!--</td>-->
+                    <td>
+                        @if (item.Photo != null)
+                        {
+                            string image = item.Photo;
+                            if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                            {
+                                <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                            }
+                            else
+                            {
+                                <img alt="" src="~/Images/noImage.jpg" width="70" />
+                            }
+                        }
+                        else
+                        {
+                            <img alt="" src="~/Images/noImage.jpg" width="70" />
+                        }
+                    </td>
+                    @*<td>@item.FirstName</td>
+                    <td>@item.LastName</td>*@
+                    <td>@item.GuardCode</td>
+                    @*<td>@item.Phone</td>*@
+                    <td>@item.GuardType</td>
+                    @*<td>@item.GuardStatus</td>*@
+
+                </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
+
+
+
+

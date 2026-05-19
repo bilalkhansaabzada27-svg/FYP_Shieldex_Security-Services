@@ -1,0 +1,114 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model SSS.Repo.Model.GetSystemAlerts
+@{
+    ViewBag.Title = "SendClientMessages";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    int GuardsTypeID = CookieHandler.GuardsTypeID;
+    int ClietID = CookieHandler.ClientId;
+    int loginuserTypeid = CookieHandler.LoginUserTypeID;
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Send Client Message</a>
+            </li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left"> Messages</h3>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="box border primary">
+        <div class="box-title title">
+            <h4><i class="fa fa-bars"></i>Send Client Message</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+
+            </div>
+        </div>
+        <div class="box-body big">
+
+            @using (Html.BeginForm("SendClientMessages", "ManageSystemAlerts", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.AlertID)
+
+
+                <div class="form-group">
+                    @if (GuardsTypeID == (int)EnumguardType.SecurityGuards)
+                    {
+                        <div class="col-sm-6">
+                            <label class="control-label">Client</label>
+                            @Html.DropDownListFor(a => a.Clients_ID, (IEnumerable<SelectListItem>)ViewBag.simpleclientsdropdown, "Select", new { @class = "form-control", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Clients_ID, "", new { @class = "text text-danger" })
+                        </div>
+                    }
+
+                </div>
+
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <label class="control-label">Message</label>
+                        @Html.TextAreaFor(a => a.AlertMessage, new { @class = "form-control editor1", @id = "editor1", @name = "editor1", @type = "text", @required = "required" })
+                    </div>
+                </div>
+                <div class="form-group pull-right" style="margin-right: 3px;">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="/ManageSystemAlerts/ClientMessagesIndex" class="btn btn-danger">Cancel</a>
+                </div>
+                <div class="form-group">
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+
+    .box-title {
+        background-color: Black !important;
+        border-bottom: 1px solid black;
+    }
+</style>

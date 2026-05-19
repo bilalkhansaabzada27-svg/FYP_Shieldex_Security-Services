@@ -1,0 +1,396 @@
+﻿@model IEnumerable<SSS.EF.AttendanceReport_Result>
+@*@model IEnumerable<SSS.Repo.Model.SupervisorRouteSheet>*@
+@{
+    ViewBag.Title = "LoadAttendanceReport";
+    Layout = null;
+}
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Attendance List</h4>
+            <div class="tools hidden-xs">
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+
+            @if (Model.Any())
+            {
+                <b style="float:right !important; margin-right:14px !important">
+                    @if (Session["sss"] != null)
+                    {
+                        <a target="_blank" href="/ManageSupervisorRouteSheet/PrintSupervisorRouteSheet" type="submit" class="btn btn-success">Print</a>
+                    }
+
+                </b>
+            }
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Client</th>
+                        <th>Shift</th>
+                        @*<th>Pay</th>*@
+
+                        @{
+                            var date = Model.Select(a => a.AttendanceDate).Distinct().ToList();
+                            int dateCount = date.Count();
+
+                        }
+                        @foreach (var dateDay in date)
+                        {
+                            <th>
+                                @dateDay.ToShortDateString()
+                            </th>
+                        }
+
+
+                        <th>
+                            Presents
+                        </th>
+                        <th>
+                            Absents
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var ids in Model.Select(a => new { a.Guards_ID, a.Clients_ID }).Distinct())
+                    {
+                        var item = Model.Where(a => a.Guards_ID == ids.Guards_ID && a.Clients_ID == ids.Clients_ID).FirstOrDefault();
+                        var count = Model.Where(a => a.Guards_ID == ids.Guards_ID && a.Clients_ID == ids.Clients_ID).Count();
+                        <tr class="gradeX">
+
+                            <td>@item.GuardCode</td>
+                            <td>@item.GuardName</td>
+                            <td>@item.Client</td>
+                            <td>@item.ShiftWithClient</td>
+                            @*<td>@item.Pay</td>*@
+
+                            @if (count == dateCount)
+                            {
+                                foreach (var allAtten in Model.Where(a => a.Guards_ID == ids.Guards_ID && a.Clients_ID == ids.Clients_ID))
+                                {
+                                    <td>@allAtten.AttendanceStatus[0]</td>
+                                }
+                            }
+                            else
+                            {
+                                var guardAllAtt = Model.Where(a => a.Guards_ID == ids.Guards_ID && a.Clients_ID == ids.Clients_ID).ToList();
+                                foreach (var dateDay in date)
+                                {
+                                    var estgd = guardAllAtt.FirstOrDefault();
+                                    if (estgd != null && estgd.AttendanceDate == dateDay.Date)
+                                    {
+                                        <td>@estgd.AttendanceStatus[0]</td>
+                                        guardAllAtt.Remove(estgd);
+                                    }
+                                    else
+                                    {
+                                        <td></td>
+                                    }
+                                }
+
+                            }
+                            <td>@item.Presents</td>
+                            <td>@item.Absents</td>
+                        </tr>
+
+                    }
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+@*<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>*@
+
+
+
+
+@*<div class="box-body">
+        <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Client</th>
+                    <th>Shift</th>
+                    <th>Pay</th>
+
+                    @{
+                        var date = Model.Select(a => a.AttendanceDate).Distinct().ToList();
+                        int dateCount = date.Count();
+
+                    }
+                    @foreach (var dateDay in date)
+                    {
+                        <th>
+                            @dateDay.ToShortDateString()
+                        </th>
+                    }
+
+
+                    <th>
+                        Presents
+                    </th>
+                    <th>
+                        Absents
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ids in Model.Select(a => a.Guards_ID).Distinct())
+                {
+                    var item = Model.Where(a => a.Guards_ID == ids).FirstOrDefault();
+                    var count = Model.Where(a => a.Guards_ID == ids).Count();
+                    <tr class="gradeX">
+
+                        <td>@item.GuardCode</td>
+                        <td>@item.GuardName</td>
+                        <td>@item.Client</td>
+                        <td>@item.ShiftType</td>
+                        <td>@item.Pay</td>
+                        @if (count == dateCount)
+                        {
+                            foreach (var allAtten in Model.Where(a => a.Guards_ID == ids))
+                            {
+                                <td>@allAtten.AttendanceStatus[0]</td>
+                            }
+
+                        }
+                        else
+                        {
+                            var guardAllAtt = Model.Where(a => a.Guards_ID == ids).ToList();
+                            foreach (var dateDay in date)
+                            {
+                                var estgd = guardAllAtt.FirstOrDefault();
+
+                                if (estgd != null && estgd.AttendanceDate == dateDay.Date)
+                                {
+                                    <td>@estgd.AttendanceStatus[0]</td>
+                                    guardAllAtt.Remove(estgd);
+
+                                }
+                                else
+                                {
+                                    <td></td>
+                                }
+                            }
+
+                        }
+                        <td>@item.Presents</td>
+                        <td>@item.Absents</td>
+                    </tr>
+
+                }
+
+
+            </tbody>
+        </table>
+    </div>*@
+
+
+@*<div class="box-body">
+        <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Client</th>
+                    <th>Pay</th>
+
+                    @{
+                        var date = Model.Select(a => a.AttendanceDate).Distinct().ToList();
+                        int dateCount = date.Count();
+
+                    }
+                    @foreach (var dateDay in date)
+                    {
+                        <th>
+                            @dateDay.ToShortDateString()
+                        </th>
+                    }
+
+
+                    <th>
+                        Presents
+                    </th>
+                    <th>
+                        Absents
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ids in Model.Select(a => a.Guards_ID).Distinct())
+                {
+                    var item = Model.Where(a => a.Guards_ID == ids).FirstOrDefault();
+                    var count = Model.Where(a => a.Guards_ID == ids).Count();
+                    <tr class="gradeX">
+
+                        <td>@item.GuardCode</td>
+                        <td>@item.GuardName</td>
+                        <td>
+                            <table>
+                                @foreach (var clientLoop in Model.Where(a => a.Guards_ID == ids).Select(a => new { a.Client, a.ShiftType }).Distinct())
+                                {
+                                    <tr>
+                                        <td>@clientLoop.Client</td>
+                                        <td>@clientLoop.ShiftType</td>
+                                    </tr>
+                                }
+
+                            </table>
+                        </td>
+                        <td>@item.Pay</td>
+
+                        @foreach (var clientLoop in Model.Where(a => a.Guards_ID == ids).Select(a => new { a.Guards_ID, a.Client, a.ShiftType }).Distinct())
+                        {
+                            var guardAllAtt = Model.Where(a => a.Guards_ID == clientLoop.Guards_ID).ToList();
+                            foreach (var dateDay in date)
+                            {
+                                var estgd = guardAllAtt.FirstOrDefault();
+                                if (estgd != null && estgd.AttendanceDate == dateDay.Date)
+                                {
+                                    <td>@estgd.AttendanceStatus[0]</td>
+                                    guardAllAtt.Remove(estgd);
+                                }
+                                else
+                                {
+                                    <td></td>
+                                }
+                            }
+
+                        }
+                        <td>@item.Presents</td>
+                        <td>@item.Absents</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>*@
+
+
+
+@*<div class="box-body">
+        <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Client</th>
+                    <th>Shift</th>
+                    <th>Pay</th>
+
+                    @{
+                        var date = Model.Select(a => a.AttendanceDate).Distinct().ToList();
+                        int dateCount = date.Count();
+
+                    }
+                    @foreach (var dateDay in date)
+                    {
+                        <th>
+                            @dateDay.ToShortDateString()
+                        </th>
+                    }
+
+
+                    <th>
+                        Presents
+                    </th>
+                    <th>
+                        Absents
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ids in Model.Select(a => a.Guards_ID).Distinct())
+                {
+                    var item = Model.Where(a => a.Guards_ID == ids).FirstOrDefault();
+                    var count = Model.Where(a => a.Guards_ID == ids).Count();
+                    var clients = Model.Where(a => a.Guards_ID == ids).ToList();
+                    <tr class="gradeX">
+
+                        <td>@item.GuardCode</td>
+                        <td>@item.GuardName</td>
+                        <td>
+                            @foreach (var k in clients.Select(a => a.Client).Distinct())
+                            {
+                                <p>@k</p>
+                            }
+                        </td>
+                        <td>
+                            @foreach (var k in clients.Select(a => a.Client).Distinct())
+                            {
+                                var shift = Model.Where(a => a.Client == k).FirstOrDefault();
+                                <p>@shift.ShiftWithClient</p>
+                            }
+
+                        </td>
+                        <td>@item.Pay</td>
+
+                        @if (count == dateCount)
+                        {
+                            foreach (var k in clients.Select(a => a.Client).Distinct())
+                            {
+                                var att = Model.Where(a => a.Client == k).FirstOrDefault();
+                                <td>@att.AttendanceStatus[0]</td>
+                            }
+                        }
+                        else
+                        {
+                            var guardAllAtt = Model.Where(a => a.Guards_ID == ids).ToList();
+                            foreach (var dateDay in date)
+                            {
+                                foreach (var k in clients.Select(a => a.Client).Distinct())
+                                {
+                                    var estgd = guardAllAtt.FirstOrDefault();
+                                    if (estgd != null && estgd.AttendanceDate == dateDay.Date)
+                                    {
+                                        <td>@estgd.AttendanceStatus[0]</td>
+                                        guardAllAtt.Remove(estgd);
+                                    }
+                                    else
+                                    {
+                                        <td></td>
+                                    }
+                                }
+                            }
+
+                        }
+                        <td>@item.Presents</td>
+                        <td>@item.Absents</td>
+                    </tr>
+
+                }
+
+
+            </tbody>
+        </table>
+    </div>*@

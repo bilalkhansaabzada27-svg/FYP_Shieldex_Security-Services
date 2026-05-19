@@ -1,0 +1,103 @@
+﻿@model  SSS.Repo.Model.DashboardContractedViewModelNEW
+@{
+    ViewBag.Title = "GuardsOnDuty";
+    Layout = null;
+   // int sumMale = Model.schCount.ExForcesMale.Value + Model.schCount.CivilMale.Value+ Model.schCount.SupervisorMale.Value;
+  //  int sumFeMale = Model.schCount.ExForcesFeMale.Value + Model.schCount.CivilFeMale.Value + Model.schCount.SupervisorFeMale.Value;
+
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+
+
+<script>
+        function TodayAttendanceDetail() {
+            debugger
+            var dateTo = $('#dateToG').val();
+            $.get("/ManageDashboard/TodayAttendance", { dateTo: dateTo }, function (data) {
+                $("#box").html(data);
+            });
+
+        }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+    function GetGuardsOnDuty() {
+        debugger
+        var dateTo = $('#dateToG').val();
+        $.post("/ManageDashboard/GetGuardsOnDuty", { dateTo: dateTo }, function (data) {
+            $("#guardsonDutyGuards").html(data);
+        });
+
+    }
+</script>
+<style>
+    .add-on .input-group-btn > .btn {
+        border-left-width: 0;
+        left: -2px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
+    }
+    /* stop the glowing blue shadow */
+    .add-on .form-control:focus {
+        box-shadow: none;
+        -webkit-box-shadow: none;
+        border-color: #cccccc;
+    }
+</style>
+<div class="col-md-6">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Persons Onboard</h4>
+            @*<div class="input-group add-on pull-right" style="width:44%;margin-top:-7px !important">
+                @Html.TextBoxFor(a => a.SelectedDateString, new { @class = "form-control datepicker", @type = "text", @name = "dateToG", @id = "dateToG" })
+                <div class="input-group-btn">
+                    <button class="btn btn-default" type="button" onclick="GetGuardsOnDuty()"><i class="fa fa-search"></i></button>
+                </div>
+                <button class="btn btn-default" onclick="GetGuardsOnDuty()">View</button>
+            </div>*@
+            
+        </div>
+        <div class="box-body" id="guardsonDutyGuards">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Person Type</th>
+                      
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.GuardsOnDutyDtoList)
+                    {
+                        <tr class="gradeX">
+                            <td>@item.GuardTypeName</td>
+                            <td>@item.GuardCount</td>
+
+                        </tr>
+                    }
+
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+
+

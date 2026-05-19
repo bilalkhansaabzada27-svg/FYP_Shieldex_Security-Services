@@ -1,0 +1,28 @@
+﻿@model IEnumerable<SSS.Repo.Model.FieldSuperVisorReportFilter>
+@{
+    ViewBag.Title = "GetFilteredReports";
+    Layout = null;
+}
+@foreach (var item in Model)
+{
+    <tr class="gradeX">
+        <td style="display:flex; background:white; border-bottom:none;">
+            <a href="/ManageSupervisor/FieldSupervisorReport/@item.FieldSupervisorReportID" target="_blank" class="btn btn-success"><i class="fa fa-print"></i></a>
+        </td>
+        <td>@item.SupervisorName</td>
+        <td>@item.CreatedDate.ToShortDateString()</td>
+        <td>@DateTime.Today.Add(item.ShiftFrom).ToString("hh:mm tt")</td>
+        <td>@DateTime.Today.Add(item.ShiftTo).ToString("hh:mm tt")</td>
+        <td>@item.GuardName</td>
+        <td>@item.UniformAppearance</td>
+        <td>@item.PostAppearance</td>
+        <td>@item.EquipmentCondition</td>
+        <td>@item.PaperKnowledge</td>
+        <td>@item.PerformsDuty</td>
+        <td>@DateTime.Today.Add(item.TimeIn).ToString("hh:mm tt")</td>
+        <td>@DateTime.Today.Add(item.TimeOut).ToString("hh:mm tt")</td>
+        <td>@item.RadioNumber</td>
+        <td>@item.Comments</td>
+        <td>@item.ReviewedBy</td>
+    </tr>
+}

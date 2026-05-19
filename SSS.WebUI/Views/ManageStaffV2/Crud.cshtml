@@ -1,0 +1,471 @@
+﻿@using SSS.Common
+@using System.Configuration
+
+@model SSS.Common.DTO.GuardDTO
+@{
+    /**/
+
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4>
+                <i class="fa fa-bars"></i>Staff @if (Model.Guards_ID > 0)
+                {<i>( @Model.GuardCode ) @Model.GuardName</i>}
+            </h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big form-horizontal">
+            @using (Html.BeginForm("Crud", "ManageStaffV2", FormMethod.Post, new { @name = "Crud", @id = "Crud", enctype = "multipart/form-data" }))
+            {
+                @Html.HiddenFor(a => a.Guards_ID)
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.IsDeleted)
+                @Html.HiddenFor(a => a.Account_ID)
+                @Html.HiddenFor(a => a.Branch_ID)
+                @Html.HiddenFor(a => a.GuardCode)
+                @Html.HiddenFor(a => a.Organization_ID)
+                @Html.HiddenFor(a => a.ExitDate)
+                @Html.HiddenFor(a => a.IsExit)
+                @Html.HiddenFor(a => a.GuardName)
+                @*@Html.HiddenFor(a => a.Department)
+                @Html.HiddenFor(a => a.Designation)*@
+            <div class="form-group">
+                <label class="col-sm-1 control-label">Departments</label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.Department,
+                        (IEnumerable<SelectListItem>)ViewBag.DepartmentsList,
+                        "Select",
+                        new
+                             {
+                            @class = "form-control selectpicker",
+                            @id = "DepartmentDropdown",
+                            data_live_search = "true"
+                        })
+                    @Html.ValidationMessageFor(a => a.Department, "", new { @class = "text text-danger" })
+                </div>
+                <label class="col-sm-1 control-label">Designations</label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.Designation,
+                        (IEnumerable<SelectListItem>)ViewBag.DesignationList,
+                        "Select",
+                        new
+                             {
+                            @class = "form-control selectpicker",
+                            @id = "DesignationDropdown",
+                            data_live_search = "true"
+                        })
+                    @Html.ValidationMessageFor(a => a.Designation, "", new { @class = "text text-danger" })
+                </div>
+                <label class="col-sm-1 control-label">Status <i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-3">
+                    @Html.DropDownListFor(a => a.GuardsStatus_ID, (IEnumerable<SelectListItem>)ViewBag.GuardStatus, "Select", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(a => a.GuardsStatus_ID, "", new { @class = "text text-danger" })
+                </div>
+                <div style="display:none">
+                    <label class="col-sm-1 control-label">Account <span title="this is account head for Salaray calculations">!</span> </label>
+                    <div class="col-sm-2">
+                        @Html.DropDownListFor(a => a.HeadAccountID, (IEnumerable<SelectListItem>)ViewBag.HeadAccounts, new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+                if (Model.Guards_ID <= 0)
+                {
+                    <div class="form-group">
+                        <label class="col-sm-1 control-label">Email <i class="fa fa-asterisk"></i></label>
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "text", @placeholder = "Email", @required = "required", @id = "emailField" })
+                            <div style="text-wrap:nowrap" ; id="emailValidationMessage"></div>
+                        </div>
+
+                        <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Password <i class="fa fa-asterisk"></i></label>
+
+                        <div class="col-sm-3">
+                            @Html.TextBoxFor(a => a.Password, new { @class = "form-control", @type = "Password", @placeholder = "Password" })
+                            @Html.ValidationMessageFor(a => a.Password, "", new { @class = "text text-danger" })
+                        </div>
+
+                        <label class="col-sm-1 control-label"> </label>
+
+                        <div class="col-sm-2" style="padding-top:5px">
+                            @Html.CheckBoxFor(m => m.NotifyViaEmail) <span>Email login Details</span>
+
+                        </div>
+                    </div>
+                }
+                <div class="form-group">
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">First Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.FirstName, new { @class = "form-control", @type = "text", @placeholder = "First Name" })
+                        @Html.ValidationMessageFor(a => a.FirstName, "", new { @class = "text text-danger" })
+                    </div>
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Last Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.LastName, new { @class = "form-control", @type = "text", @placeholder = "Last Name" })
+                        @Html.ValidationMessageFor(a => a.LastName, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label">Phone <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.Phone, new { @class = "form-control", @type = "text", @placeholder = "Phone", @required = "required", @id = "phoneField" })
+                        <div style="text-wrap:nowrap" ; id="phoneValidationMessage"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-1 control-label">City <i class="fa fa-asterisk"></i> </label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.Tehsil, new { @required = "required", @class = "form-control", @type = "text", @placeholder = "City" })
+                        @Html.ValidationMessageFor(a => a.Tehsil, "", new { @class = "text text-danger" })
+                    </div>
+                    <label class="col-sm-1 control-label">@ConfigurationManager.AppSettings["StateProvnice"] <i class="fa fa-asterisk"></i> </label>
+                    <div class="col-sm-3">
+                        @Html.TextBoxFor(a => a.SupervisorName, new { @required = "required", @class = "form-control", @type = "text", @placeholder = @ConfigurationManager.AppSettings["StateProvnice"] })
+                        @Html.ValidationMessageFor(a => a.SupervisorName, "", new { @class = "text text-danger" })
+
+                    </div>
+                    <label class="col-sm-1 control-label">Gender</label>
+                    <div class="col-sm-3">
+                        @Html.DropDownListFor(a => a.Gender, (IEnumerable<SelectListItem>)ViewBag.Genders, new { @class = "form-control" })
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Salary Type <i class="fa fa-asterisk"></i></label>
+
+
+                    <div class="col-sm-5">
+                        @Html.DropDownListFor(m => m.SalaryType, Model.SalaryTypes, new { @id = "SalaryType", @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.SalaryType, "", new { @class = "text text-danger" })
+
+                    </div>
+                    <div name="fixedPayDiv" id="fixedPayDiv">
+                        <label id="fixedPayDiv" class="col-sm-2 control-label">Pay/Month <i class="fa fa-asterisk"></i></label>
+                        <div id="fixedPayDiv" class="col-sm-4">
+                            @Html.TextBoxFor(a => a.Pay, new { @class = "form-control", @type = "text", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.Pay, "", new { @class = "text text-danger" })
+                        </div>
+                    </div>
+                    <div id="hourlyDiv">
+                        <label style="text-wrap:nowrap" ; id="hourlyDiv" class="col-sm-2 control-label">Pay Rate/Hour (@ConfigurationManager.AppSettings["Currency"]) <i class="fa fa-asterisk"></i></label>
+                        <div id="hourlyDiv" class="col-sm-4">
+                            @Html.TextBoxFor(a => a.EubiRate, new { @class = "form-control", @type = "text", @value = "0", @required = "required" })
+                            @Html.ValidationMessageFor(a => a.EubiRate, "", new { @class = "text text-danger" })
+                        </div>
+
+                    </div>
+                    @*<label class="col-sm-1 control-label" style=" text-wrap: nowrap;">Leave Policy</label>
+                    <div class="col-sm-3">
+                        @Html.DropDownListFor(a => a.LeavePolicyId, (IEnumerable<SelectListItem>)ViewBag.LeavePolicy, new { @class = "form-control" })
+
+                    </div>*@
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-1 control-label">Photo </label>
+                    <div class="col-sm-5">
+                        @Html.TextBoxFor(a => a.PhotoPosted, new { @class = "form-control", @type = "file" })
+
+                        @if (Model.Guards_ID > 0)
+                        {
+                            <img src="~/Uploads/GuardPhoto/@Model.Photo" id="blah" style="width: 100px; height: 100px; margin-top: 5px !important;" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/noImage.jpg" id="blah" style="width: 100px; height: 100px; margin-top: 5px !important;" />
+                        }
+                        <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+
+
+                    </div>
+                    <label class="col-sm-2 control-label">Date of Birth </label>
+                    <div class="col-sm-4">
+
+                        @Html.TextBoxFor(model => model.DateOfBirth, "{0:yyyy-MM-dd}", new { @required = "required", @class = "form-control", type = "date" })
+
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="text-wrap:nowrap" ; class="col-sm-1 control-label">Address <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-11">
+                        @Html.TextAreaFor(a => a.PermanentAddress, new { @required = "required", @class = "form-control", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.PermanentAddress, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+             
+                <br /> 
+                <div class="form-group pull-right" style="margin-right:4px;">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                </div>
+                <div class="form-group">
+                </div>
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+
+<!-- /ADVANCED -->
+<!-- CKEDITOR -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Staffv2.js"></script>
+<!--Form Validation Focus-->
+<script src="@Url.Content("~/Scripts/CommonScripts/FormsValidationFocus.js")"></script>
+<script>
+    $(document).ready(function () {
+    $('.selectpicker').selectpicker();
+    });
+    //$(document).ready(function () {
+    //    $.get("/ManageGuards/BindEducation", function (data) {
+    //        $("#degreeGuard").html(data);
+    //    });
+    //    $.get("/ManageGuards/BindAttachment", function (data) {
+    //        $("#attachedGuard").html(data);
+    //    });
+    //});
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#PhotoPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>
+<script>
+    $(document).ready(function () {
+        $('#SalaryType').change(function () {
+
+            showhideSalaryBox();
+        });
+    });
+
+    function showhideSalaryBox() {
+
+        var selectedValue = $('#SalaryType').val();
+        // alert(selectedValue);
+
+        if (selectedValue === 'Hourly') {
+            $('#hourlyDiv').show();
+            $('#fixedPayDiv').hide();
+        } else if (selectedValue === 'Fixed Pay') {
+            $('#hourlyDiv').hide();
+            $('#fixedPayDiv').show();
+        } else {
+            $('#hourlyDiv').hide();
+            $('#fixedPayDiv').hide();
+        }
+
+    }
+
+    showhideSalaryBox();
+</script>
+
+<script>
+$(document).ready(function() {
+    $('#emailField').on('blur', function() {
+        var email = $(this).val();
+        var field = 'Email';
+        if (!email) {
+            $('#emailValidationMessage').html('Email cannot be empty').css('color', '#b94a48');
+            return;
+        }
+        var emailPattern = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        if (!emailPattern.test(email)) {
+            $('#emailValidationMessage').html('Please enter a valid email address.').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldEmail", "ManageStaffV2")', // Replace with your actual controller and action
+            type: 'POST',
+            data: {
+                field: field,
+                value: email
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#emailValidationMessage').html(response.message).css('color', 'red');
+                } else {
+                    $('#emailValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#emailValidationMessage').html('An error occurred while checking the email.').css('color', 'red');
+            }
+        });
+    });
+});
+</script>
+
+
+
+<script>
+$(document).ready(function() {
+    $('#phoneField').on('blur', function() {
+        var phone = $(this).val();
+        if (!phone) {
+            $('#phoneValidationMessage').html('phone  cannot be empty').css('color', '#b94a48');
+            return;
+        }
+        $.ajax({
+            url: '@Url.Action("CheckFieldPhone", "ManageStaffV2")', // Replace with your actual controller and action
+            type: 'POST',
+            data: {
+                phone: phone
+            },
+            success: function(response) {
+                if (response.isFieldUsed) {
+                    $('#phoneValidationMessage').html(response.message).css('color', 'red');
+                } else {
+                    $('#phoneValidationMessage').html(response.message).css('color', 'green');
+                }
+            },
+            error: function() {
+                $('#phoneValidationMessage').html('An error occurred while checking the phone.').css('color', 'red');
+            }
+        });
+    });
+});
+</script>
+
+<script type="text/javascript">
+        $(document).ready(function() {
+            // Initialize selectpicker
+
+            function updateDesignations(departmentId, selectedDesignation = '') {
+                var designationDropdown = $('#DesignationDropdown');
+
+                if (departmentId) {
+                    $.ajax({
+                        url: '@Url.Action("GetDesignationsByDepartment", "ManageStaffV2")',
+                        type: 'GET',
+                        data: { departmentId: departmentId },
+                        success: function(data) {
+                            designationDropdown.empty();
+                            designationDropdown.append($('<option>', { value: '', text: 'Select' }));
+
+                            $.each(data, function(index, item) {
+                                designationDropdown.append($('<option>', {
+                                    value: item.Value,
+                                    text: item.Text
+                                }));
+                            });
+
+                            // If we have a selected designation (edit mode)
+                            if (selectedDesignation) {
+                                designationDropdown.val(selectedDesignation);
+                            }
+
+                            designationDropdown.selectpicker('refresh');
+                        },
+                        error: function() {
+                            console.log('Error loading designations');
+                        }
+                    });
+                } else {
+                    designationDropdown.empty();
+                    designationDropdown.append($('<option>', { value: '', text: 'Select' }));
+                    designationDropdown.selectpicker('refresh');
+                }
+            }
+
+            // Handle department change
+            $('#DepartmentDropdown').change(function() {
+                var departmentId = $(this).val();
+                updateDesignations(departmentId);
+            });
+
+            // If in edit mode, initialize designations
+            if (@Model.Guards_ID > 0) {
+                var initialDepartment = $('#DepartmentDropdown').val();
+                if (initialDepartment) {
+                    updateDesignations(initialDepartment, '@Model.Designation');
+                }
+            }
+        });
+</script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>*@
+@*<script type="text/javascript">
+    $(document).ready(function() {
+        $('#DepartmentDropdown').change(function() {
+            var departmentId = $(this).val();
+            var designationDropdown = $('#DesignationDropdown');
+            designationDropdown.empty();
+            designationDropdown.append($('<option>', { value: '', text: 'Select' }));
+
+            if (departmentId) {
+                $.ajax({
+                    url: '@Url.Action("GetDesignationsByDepartment", "ManageStaffV2")',
+                    type: 'GET',
+                    data: { departmentId: departmentId },
+                    success: function(data) {
+                        $.each(data, function(index, item) {
+                            designationDropdown.append($('<option>', {
+                                value: item.Value,
+                                text: item.Text
+                            }));
+                        });
+                    },
+                    error: function() {
+                        alert('Error loading designations');
+                    }
+                });
+            }
+        });
+        $('#DesignationDropdown').empty().append($('<option>', { value: '', text: 'Select' }));
+    });
+ 
+
+</script>*@
+
+
+<style>
+    .marg {
+        margin-left: 20px;
+    }
+</style>

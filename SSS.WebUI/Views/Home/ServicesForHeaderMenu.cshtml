@@ -1,0 +1,49 @@
+﻿@model IEnumerable<SSS.Repo.Model.ServicesCategory>
+@using SSS.Common
+@using System.Configuration
+@{
+    ViewBag.Title = "ServicesForHeaderMenu";
+    Layout = null;
+}
+@if (Model != null)
+{
+    var distinct = Model.Select(a => a.Id).Distinct().ToList();
+    foreach (var id in distinct)
+    {
+        var parentMenue = Model.Where(a => a.Id == id &&  a.ParentId==null).FirstOrDefault();
+        if (parentMenue != null)
+        {
+            <li class="">
+                @*<a href="@Url.RouteUrl("categoryDetail", new { controller = "Products", action = "Index", id = "category-" + parentMenue.Title.ToSeoUrl() + "-" + parentMenue.Id })">@parentMenue.Title</a>*@
+
+                <a href="#">@parentMenue.Title <i class="fa fa-angle-down"></i></a>
+                <ul>
+                    @foreach (var subMenue in Model.Where(a => a.ParentId == id).ToList())
+                    {
+                        if (!string.IsNullOrEmpty(subMenue.Website_URL))
+                        {
+                            <li>
+                                <a href="@subMenue.Website_URL">@subMenue.Title</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                @*<a href="@Url.RouteUrl("categoryDetail", new { controller = "Products", action = "Index", id = "category-" + subMenue.Title.ToSeoUrl() + "-" + subMenue.CategoryId })">@subMenue.CategoryTitle</a>*@
+                                <a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = subMenue.Title.ToSeoUrl() + "-" + subMenue.Id })">@subMenue.Title</a>
+                            </li>
+
+                        }
+                        <!--<li>-->
+                            @*<a href="@Url.RouteUrl("categoryDetail", new { controller = "Products", action = "Index", id = "category-" + subMenue.Title.ToSeoUrl() + "-" + subMenue.CategoryId })">@subMenue.CategoryTitle</a>*@
+                            <!--<a href="@Url.RouteUrl("services-detail", new { controller = "BrowseServices", action = "Detail", id = subMenue.Title.ToSeoUrl() + "-" + subMenue.Id })">@subMenue.Title</a>
+                        </li>-->
+                    }
+                </ul>
+
+
+            </li>
+        }
+    }
+}
+

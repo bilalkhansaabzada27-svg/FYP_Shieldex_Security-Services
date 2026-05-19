@@ -1,0 +1,169 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.Model.GuardForClient>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">Guards</a>
+            </li>
+            <li>Guards List</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Guards</h3>
+        </div>
+
+    </div>
+</div>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Guards</h4>
+            <div class="tools hidden-xs dropdown-container" style=" display: flex !important; margin-top: -6px;">
+
+                @using (Html.BeginForm("Index", "ManageGuardsByShifts", FormMethod.Get, new { id = "clientLocationwithShift", @class = "form-inline d_flex" }))
+                {
+                    @Html.DropDownList(
+                         "DisplayId",
+                         (IEnumerable<SelectListItem>)ViewBag.clientLocationwithShift,
+                         "Select",
+                         new
+                         {
+                             @class = "form-control",
+                             data_live_search = "true",
+                             onchange = "filterGuards(this)"
+                         }
+                     )
+                }
+
+
+
+
+
+                @*<a href="#" onclick="Crud(0)" class="option">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <a href="#" class="reload option">
+                    <i class="fa fa-refresh"></i>
+                </a>*@
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body hideitOnnewList">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap " style="width:100%">
+                <thead>
+                    <tr>
+
+                        <th>image</th>
+                        @*<th>FirstName</th>
+                        <th>LastName</th>*@
+                        <th>GuardCode</th>
+                        @*<th>Phone</th>*@
+                        <th>GuardType</th>
+                        @*<th>GuardStatus</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <!--<td>
+
+                        @*<button onclick="ExitGuard(@item.Id)" class="btn btn-warning"><i class="fa fa-calendar-check-o"></i></button>*@
+                        <!--</td>-->
+                            <td>
+                                @if (item.Photo != null)
+                                {
+                                    string image = item.Photo;
+                                    if (File.Exists(Server.MapPath("~/Uploads/GuardPhoto/" + image)))
+                                    {
+                                        <img alt="" src="~/Uploads/GuardPhoto/@image" width="70" />
+                                    }
+                                    else
+                                    {
+                                        <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                    }
+                                }
+                                else
+                                {
+                                    <img alt="" src="~/Images/noImage.jpg" width="70" />
+                                }
+                            </td>
+                            @*<td>@item.FirstName</td>
+                            <td>@item.LastName</td>*@
+                            <td>@item.GuardCode</td>
+                            @*<td>@item.Phone</td>*@
+                            <td>@item.GuardType</td>
+                            @*<td>@item.GuardStatus</td>*@
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+        <div id="listOfContent">
+
+        </div>
+    </div>
+
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    function filterGuards(selectElement) {
+        var selectedValue = selectElement.value;
+        // Make an AJAX call to the server
+        $.ajax({
+            url: '@Url.Action("FilterGuards", "ManageGuardsByShifts")', // URL to the action method
+            type: 'GET',
+            data: { ClientID: selectedValue }, // Data to send to the server
+            success: function (response) {
+                debugger;
+                if (response != 0) {
+
+                    //$("#maintable").hide();
+                    $(".hideitOnnewList").hide();
+                    $("#listOfContent").html(response);
+                    //BindCotent();
+                }
+
+
+                // Handle the response from the server
+                console.log('Server response:', response);
+            },
+            error: function (xhr, status, error) {
+                // Handle any errors that occur during the request
+                console.error('AJAX request failed:', status, error);
+            }
+        });
+    }
+
+</script>

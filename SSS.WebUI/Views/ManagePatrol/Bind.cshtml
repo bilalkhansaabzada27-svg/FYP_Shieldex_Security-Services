@@ -1,0 +1,129 @@
+﻿@using SSS.WebUI.Security
+@model IEnumerable<SSS.Repo.Model.PatrolWithGuardInfo>
+@using SSS.Common
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+    int GuardId = CookieHandler.Guards_ID;
+}
+
+<script src="~/Scripts/CommonScripts/Patrol.js"></script>
+<style>
+    .dropdown-container {
+        display: flex;
+    }
+
+    .d_flex {
+        display: flex;
+        align-items: center;
+        /*width: 345px;*/
+        margin-bottom: 10px;
+    }
+
+    /*.tools {
+        display: flex !important;
+        align-items: center;
+    }*/
+
+    /*.box-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }*/
+
+    .margin-left-10 {
+        margin-left: 10px;
+    }
+</style>
+
+
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Manage Patrols</h4>
+            <div class="tools hidden-xs">
+
+                <a class="margin-left-10" href="#" onclick="CrudPatrol(0)">
+                    <i class="fa fa-user-plus"> Add Patrol </i>
+                </a>
+                <a href="javascript:;" class="reload margin-left-10">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <div class="d_flex">
+                <select class="form-control  selectpicker" data-live-search="true" id="filterpatrol">
+                    <option>Select Client</option>
+                    @foreach (var item in ViewBag.ScheduledClients)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+
+                    }
+                </select>
+            </div>
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Guard Name</th>
+                        <th>Start Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Remarks</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr class="gradeX">
+                                <td>
+                                    <a href="/ManagePatrol/PatrolMovementView?PatrolID=@item.PatrolID" class="btn btn-primary"><i class="fa fa-eye"></i></a>
+                                </td>
+                                <td>@item.GuardName</td>
+                                <td>@item.CreatedAt.ToString("d")</td>
+                                <td>@(new DateTime().Add(item.PatrolStartTime).ToString("hh:mm tt"))</td>
+                                <td>@(new DateTime().Add(item.PatrolEndTime).ToString("hh:mm tt"))</td>
+                                <td>@item.Remarks</td>
+                                @*<td>@item.Location</td>*@
+                                <td>@item.UpdatedAt</td>
+                                <td>@item.PatrolStatus</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        if (GuardId > 0)
+                        {
+                            <tr style="text-align:center;">
+                                <td colspan="8">No active patrols assigned at the moment. Please check back later or contact your supervisor for more details.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr style="text-align:center">
+                                <td colspan="8">
+                                    No patrols have been assigned yet. Please assign patrols to the respective persons or check back later for updates.
+                                </td>
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>

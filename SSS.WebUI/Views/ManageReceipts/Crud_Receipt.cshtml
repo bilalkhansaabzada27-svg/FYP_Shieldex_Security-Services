@@ -1,0 +1,212 @@
+﻿@model SSS.Repo.AdminDTO.ReceiptDTO
+@{
+    ViewBag.Title = "FeeReceipt";
+    Layout = null;
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/jquerycustom.css" rel="stylesheet" />
+
+
+
+@*************************@
+@*<div id="popupAccountDetail" class="row">
+
+    </div>*@
+@*<div class="row">*@
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <div class="col-sm-6">
+            <div class="clearfix">
+                <h3 class="content-title"><span>Manage Payment Receipt</span></h3>
+            </div>
+          
+        </div>
+        <div class="col-sm-6 ">
+            <ul class="breadcrumb pull-right">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Dashboard">Dashboard</a>
+                </li>
+                <li>
+                    <a href="#"> Payment Receipt</a>
+                </li>
+                <li>
+                    Add  Receipt
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="box border primary panel panel-primary" data-collapsed="0">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i> Payment Receipt </h4>
+        <div class="tools hidden-xs">
+
+            <a href="javascript:;" onclick="window.location.reload()" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+
+        </div>
+        <div class="tools hidden-xs">
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="col-md-12">
+            @using (Html.BeginForm("Crud_Receipt", "ManageReceipts", FormMethod.Post, new { enctype = "multipart/form-data", id = "Crud_Receipt", name = "Crud_Receipt" }))
+            {
+                <fieldset class="fieldSet">
+                    <div class="tab-content">
+
+                        @Html.HiddenFor(a => a.ReceiptID)
+                        @Html.HiddenFor(a => a.BranchID)
+              
+                        @Html.HiddenFor(a => a.BranchID)
+                        @Html.HiddenFor(a => a.EntryDate)
+                        @Html.HiddenFor(a => a.EntryUserID)
+                        @Html.HiddenFor(a => a.OrganizationID)
+
+                        <fieldset class="fieldSet">
+                          
+
+                            <div class="form-group">
+
+                                <div class="row">
+                                    <div class="col-md-12 " style="margin-top:20px">
+                                        <div class="col-md-2">
+                                            @*<label class="control-label" for="full_name"> Auto Search </label>*@
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="control-label" for="full_name">Select  Client <i class="fa fa-asterisk"></i> </label>
+                                            @Html.DropDownListFor(a => a.ClientId, (IEnumerable<SelectListItem>)ViewBag.Client, new { @class = "form-control" })
+                                            @Html.ValidationMessageFor(a => a.ClientId, "", new { @class = "text text-danger" })
+                                            @*<input class="form-control " id="searchtitle" name="searchtitle" type="text" placeholder="Type Student Name and Father Name..." style="margin-left:-70px;" />*@
+                                            @Html.ValidationMessageFor(a => a.ClientId, "", new { @class = "text text-danger" })
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div>
+
+                                    <label id="lblMessage" style="color: red;"></label>
+
+
+                                    <label class="text-success" id="lblSelectedVal"></label>
+
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                               
+                                <div class="col-md-6">
+                                    <div class="form-group">
+
+                                        <label class="control-label" for="full_name">Receipt No <i class="fa fa-asterisk"></i> </label>
+                                        @Html.TextBoxFor(a => a.FeeReceiptNo, new { @class = "form-control", placeholder = "", required = "required", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(a => a.FeeReceiptNo, "", new { @class = "text text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label" for="birthdate">Remarks</label>
+                                        @Html.TextBoxFor(a => a.Remarks, new { @class = "form-control", placeholder = "" })
+
+                                    </div>
+                                </div>
+                               
+
+                            </div>
+
+
+                          
+
+
+                        </fieldset>
+                        <fieldset class="fieldSet">
+                           
+                            <div class="row">
+
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label" for="birthdate">Current Balance <i class="fa fa-asterisk"></i></label>
+                                        @Html.TextBox("currentBalane", "", new { @class = "form-control currentBalane", placeholder = "", @readonly = "readonly" })
+                                        @Html.ValidationMessage("currentBalane", "", new { @class = "text text-danger" })
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label" for="birthdate">Receipt Amount   <i class="fa fa-asterisk"></i></label>
+                                        @Html.TextBoxFor(a => a.ReceiptAmount, new { @class = "form-control FeeReceiptAmount feeAmountForBalance", placeholder = "", })
+                                        @Html.ValidationMessageFor(a => a.ReceiptAmount, "", new { @class = "text text-danger" })
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group pull-right">
+
+                                <div class="col-sm-12">
+                                    <button type="submit" class="btn btn-success">Save</button>
+                                    <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                                </div>
+                            </div>
+
+
+                        </fieldset>
+                      
+                    </div>
+
+                </fieldset>
+
+            }
+        </div>
+     
+    </div>
+
+</div>
+
+
+<script>
+    $('#ReceiptAmount').on('change', function () {
+        var currentBalance = parseFloat($('#currentBalane').val());
+        var receiptAmount = parseFloat($(this).val());
+
+        if (receiptAmount > currentBalance) {
+            alert('Receipt Amount cannot be greater than Current Balance.');
+            $(this).val('');
+        } 
+    });
+    
+    $("#ClientId").unbind("change").bind("change", function () {
+        var ClientId = $(this).val();
+
+        ShowCurrentBalace(ClientId, 0, 0);
+      
+    });
+
+
+    function ShowCurrentBalace(ClientId) {
+            App.blockUI($("#box"));
+
+        if (ClientId >0) {
+            $.get('../../ManageReceipts/ShowCurrentBalace', { ClientId: ClientId}, function (data) {
+              
+                    $("#currentBalane").val(data)
+                });
+            } else {
+            $("#currentBalane").val('0')
+            }
+            App.unblockUI($("#box"));
+    }
+
+</script>
+
+<script src="@Url.Content("~/Scripts/jquery.validate.min.js")"></script>
+<script src="@Url.Content("~/Scripts/jquery.validate.unobtrusive.min.js")"></script>
+<script src="~/Scripts/CommonScripts/PaymentReceipt.js"></script>

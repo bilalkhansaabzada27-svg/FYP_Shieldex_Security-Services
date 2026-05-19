@@ -1,0 +1,199 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.OvertimeList_Result>
+@{
+    ViewBag.Title = "LoadOvertimeReport";
+    Layout = null;
+    int ghrsTotal = 0;
+    decimal gpaidTotal = 0;
+    decimal gagreeTotal = 0;
+}
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Overtime Report</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th rowspan="2" width="100">Guard_Code</th>
+                        <th rowspan="2" width="200">Guard_Name</th>
+                        @foreach (var loop in Model.OrderBy(a => a.AttendanceDate).Select(a => a.AttendanceDate).Distinct())
+                        {
+                            <th colspan="5" style="text-align:center">
+                                @loop.ToString(BusinessManager.GenralDateForamt())
+                            </th>
+                            
+                        }
+                        <th colspan="3" style="text-align:center">
+                            Total
+                        </th>
+                    </tr>
+                    <tr>
+                        @foreach (var loop in Model.OrderBy(a => a.AttendanceDate).Select(a => a.AttendanceDate).Distinct())
+                        {
+                            <th style="text-align:center">
+                                Shift
+                            </th>
+
+                            <th style="text-align:center">
+                                Hrs
+                            </th>
+                            <th style="text-align:center">
+                                Cash_Paid
+                            </th>
+                            <th style="text-align:center">
+                                Agree_to_Pay
+                            </th>
+                            <th style="text-align:center">
+                                Remarks
+                            </th>
+                        }
+                        <th style="text-align:center">
+                            Hrs
+                        </th>
+                        <th style="text-align:center">
+                            Cash_Paid
+                        </th>
+                        <th style="text-align:center">
+                            Agree_to_Pay
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+
+
+
+                    @foreach (var c in Model.Select(a=>a.GuardCode).Distinct())
+                    {
+                        var item = Model.Where(a => a.GuardCode == c).FirstOrDefault();
+                        int hrsTotal = 0;
+                        decimal paidTotal = 0;
+                        decimal agreeTotal = 0;
+                        <tr>
+                                <td>@item.GuardCode</td>
+                                <td>@item.GuardName</td>
+@foreach (var d in Model.OrderBy(a => a.AttendanceDate).Select(a => a.AttendanceDate).Distinct())
+{
+    var loop = Model.Where(a => a.AttendanceDate == d && a.Guards_ID == item.Guards_ID).FirstOrDefault();
+    //if (loop.Guards_ID == item.Guards_ID)
+    //{
+    if (loop != null)
+    {
+        <td style="text-align:center">
+            @loop.ShiftTypeTitle
+        </td>
+        <td style="text-align:center">
+            @loop.OTHours
+        </td>
+                                <td style="text-align:center">
+                                    @loop.CashOT
+                                </td>
+                                <td style="text-align:center">
+                                    @loop.RateOT
+                                </td>
+                                <td style="text-align:center">
+                                    @loop.Remarks
+                                </td>
+        hrsTotal = hrsTotal + loop.OTHours.Value;
+        paidTotal = paidTotal + loop.CashOT.Value;
+        agreeTotal = agreeTotal + loop.RateOT.Value;
+    }
+    else
+    {
+        <td style="text-align:center"></td>
+
+                                    <td style="text-align:center"></td>
+                                    <td style="text-align:center"></td>
+                                    <td style="text-align:center"></td>
+                                    <td style="text-align:center"></td>
+
+    }
+}
+                            <th style="text-align:center">
+                                @hrsTotal
+                            </th>
+                            <th style="text-align:center">
+                                @paidTotal
+                            </th>
+                            <th style="text-align:center">
+                                @agreeTotal
+                            </th>
+                        </tr>
+                        ghrsTotal = ghrsTotal + hrsTotal;
+                        gpaidTotal = gpaidTotal + paidTotal;
+                        gagreeTotal = gagreeTotal + agreeTotal;
+
+                    }
+
+                </tbody>
+                <tfoot>
+                    <tr class="gradeX">
+
+                        <th rowspan="2" width="100"></th>
+                        <th rowspan="2" width="200"></th>
+                        @foreach (var loop in Model.OrderBy(a => a.AttendanceDate).Select(a => a.AttendanceDate).Distinct())
+                        {
+                            <th colspan="5" style="text-align:center">
+                            </th>
+
+                        }
+                        <th colspan="3" style="text-align:center">
+                        </th>
+                    </tr>
+                    <tr>
+                        @foreach (var loop in Model.OrderBy(a => a.AttendanceDate).Select(a => a.AttendanceDate).Distinct())
+                        {
+                            <th style="text-align:center">
+                            </th>
+
+                            <th style="text-align:center">
+                            </th>
+                            <th style="text-align:center">
+                            </th>
+                            <th style="text-align:center">
+                            </th>
+                            <th style="text-align:center">
+                            </th>
+                        }
+                        <th style="text-align:center">
+                            @ghrsTotal
+                        </th>
+                        <th style="text-align:center">
+                            @gpaidTotal
+                        </th>
+                        <th style="text-align:center">
+                            @gagreeTotal
+                        </th>
+                    </tr>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "pageLength": 100,
+
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

@@ -1,0 +1,271 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.JobApplication
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+
+
+<div class="cleaning-mini-banner" style="background-image: url(../../Content/sss_img/Universal-banner.jpg);">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Job Application Form</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="#">home</a> /Job Application
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- End Banner Area -->
+<section class="cleaning-content-block checkout-form-area quotation-sec" id="quotation">
+    <div class="container job-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-12 quote-r-side">
+                
+                @using (Html.BeginForm("Create", "JobApplication", FormMethod.Post, new { @name = "Create", enctype = "multipart/form-data" }))
+                {
+                    @Html.HiddenFor(a => a.ApplicationID)
+                    <div class="row">
+                        <div class="col-lg-6">
+
+                            <label>First Name</label><sup class='text-danger'>*</sup>
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control inp", placeholder = "First Name", @required = "required", @maxlength = "495" })
+                            <div class="row-space"></div>
+
+
+                            <label>Last Name</label><sup class='text-danger'>*</sup>
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control inp", placeholder = "Last Name", @required = "required", @maxlength = "495" })
+                         
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.EligibleToWorkInUS, "Are you eligible to work in the United States? ") <sup class='text-danger'>*</sup>
+                            @Html.DropDownListFor(m => m.EligibleToWorkInUS, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Yes", Value = "Yes" },
+                                new SelectListItem { Text = "No", Value = "No" }
+                            }, "--Select--", new { @class = "form-control inp", @required = "required" })
+                            @Html.ValidationMessageFor(m => m.EligibleToWorkInUS)
+                            <div class="row-space"></div>
+
+                            @Html.Label("Upload Image")
+                            <input type="file" name="Image" id="Image" accept="image/*,.pdf,.doc,.docx" class="form-control"  />
+                            <div class="row-space"></div>
+
+                            @Html.Label("Select Your Preferred Shift")<sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="PreferredShift" value="Morning Shift"><span style="margin-left:4px !important">Morning Shift</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="PreferredShift" value="Afternoon Shift" ><span style="margin-left:4px !important">Afternoon Shift</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="PreferredShift" value="Overnight Shift" ><span style="margin-left:4px !important">Overnight Shift</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+                            @Html.Label("Have you been fired from a job?") <sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio-btns">@Html.RadioButtonFor(m => m.FiredFromJob, "Yes") Yes</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio_btn_a radio-btns">@Html.RadioButtonFor(m => m.FiredFromJob, "No", new { @checked = "checked" }) No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.FiredDetails, "If you answered Yes to being fired, please give details")<sup class='text-danger'>*</sup>
+                            @Html.TextAreaFor(m => m.FiredDetails, new { @class = "form-control inp", rows = "3", @maxlength = "500" })
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.WorkExperience, "List your work experience starting from the last job")
+                            @Html.TextAreaFor(m => m.WorkExperience, new { @class = "form-control inp", rows = "3", @maxlength = "495" })
+                            <div class="row-space"></div>
+
+                            @Html.Label("Do you have any felony record?")<sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio-btns">@Html.RadioButtonFor(m => m.FelonyRecord, "Yes") Yes</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio_btn_a radio-btns">@Html.RadioButtonFor(m => m.FelonyRecord, "No", new { @checked = "checked" }) No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+
+                        </div>
+
+                        <div class="col-lg-6">
+                            @Html.LabelFor(m => m.PhoneNumber, "Phone Number") <sup class='text-danger'>*</sup>
+                            @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control inp", placeholder = "Phone Number" ,@required="required", @maxlength = "25" })
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.EmailAddress, "Email Address") <sup class='text-danger'>*</sup>
+                            @Html.TextBoxFor(m => m.EmailAddress, new { @class = "form-control inp", placeholder = "Email Address", @required = "required", @maxlength = "495" })
+                            <div class="row-space"></div>
+
+                            @Html.Label("Do you have a valid Security guard License?") <sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio-btns">@Html.RadioButtonFor(m => m.SecurityGuardLicense, "Yes") Yes</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio_btn_a radio-btns">@Html.RadioButtonFor(m => m.SecurityGuardLicense, "No", new { @checked = "checked" }) No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+                            @Html.Label("Are you willing to work night shift?") <sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio-btns">@Html.RadioButtonFor(m => m.WillingToWorkNightShift, "Yes") Yes</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 radio-btn-div">
+                                        <div class="radio">
+                                            <label class="radio_btn_a radio-btns">@Html.RadioButtonFor(m => m.WillingToWorkNightShift, "No", new { @checked = "checked" }) No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.ReasonForSecurityGuardJob, "Why do you want to work as a security guard?") <sup class='text-danger'>*</sup>
+                            @Html.TextAreaFor(m => m.ReasonForSecurityGuardJob, new { @class = "form-control inp", rows = "3" ,  @required = "required", @maxlength = "495" })
+                            <div class="row-space"></div>
+
+                            @Html.Label("What Skills do you have as a Security guard?") <sup class='text-danger'>*</sup>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Observation and Surveillance"><span style="margin-left:4px !important">Observation</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Physical Fitness"><span style="margin-left:4px !important">Physical Fitness</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Communication Skills"><span style="margin-left:2px !important">Communication Skills</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Emergency Response"><span style="margin-left:4px !important">Emergency Response</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Crowd Control"><span style="margin-left:4px !important">Crowd Control</span></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label><input type="checkbox" name="SecuritySkills" value="Weapons Training"><span style="margin-left:4px !important">Weapons Training</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.LicensesOwned, "List all licenses you have including fire guard") <sup class='text-danger'>*</sup>
+                            @Html.TextAreaFor(m => m.LicensesOwned, new { @class = "form-control inp", rows = "3" , @required= "required" })
+                            <div class="row-space"></div>
+
+                            @Html.LabelFor(m => m.CurrentAddress, "What is your Current Address? ") <sup class='text-danger'>*</sup>
+                            @Html.TextAreaFor(m => m.CurrentAddress, new { @class = "form-control inp", rows = "3", required = "required", @maxlength = "95" })
+                            <div class="row-space"></div>
+                        </div>
+                    </div>
+
+                    <!-- Add your submit button or any other form elements here -->
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <button type="submit" class="btn submit-btn">Submit Application</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+@{
+    Html.RenderAction("Subscribers_detail", "Home");
+}
+
+<style>
+    .job-container {
+        background: #f4f4f5;
+        padding: 14px;
+    }
+    /* Center the form */
+    .quote-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    /* Adjust fields in a single row */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    /* Add space between adjacent rows */
+    .row-space {
+        margin-bottom: 20px;
+    }
+
+    .radio-btns{
+        margin-left:13px;
+    }
+
+    .radio-btn-div{
+        display:contents;
+    }
+
+    
+</style>

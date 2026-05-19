@@ -1,0 +1,655 @@
+﻿
+@{
+    ViewBag.Title = "CreateFieldSupervisorReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+   
+
+    .form-container {
+        margin-top:10px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        padding:20px;
+    }
+    legend {
+        display: block;
+        padding: 0px;
+        margin-bottom: 20px;
+        font-size: 21px;
+        line-height: inherit;
+        color: #333333;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    #createdDate {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #c4beb6;
+        border-radius: 4px;
+        padding: 10px;
+    }
+
+    input[type="text"],
+    
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .input-container input {
+        border: none;
+        border-bottom: 1px solid black; /* Set the bottom border */
+        outline: none; /* Remove the default input outline */
+        width: 100%;
+        padding: 5px;
+        font-size: 16px;
+        margin-top:5px;
+    }
+
+    
+
+    input[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top:10px;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+</style>
+<fieldset class="form-container">
+    @*<legend>Supervisor Rport</legend>*@
+    
+    <form>
+        <div class="row">
+            <div class="form-group col-md-3">
+                <label for="country">Supervisor Name:</label>
+                <select id="country" name="country" required>
+                    <option value="">Select...</option>
+                    <option value="usa">USA</option>
+                    <option value="uk">UK</option>
+                    <option value="canada">Canada</option>
+                </select>
+            </div>
+            <div class="form-group col-md-3">
+                <label for="country">Shift From:</label>
+                <select id="country" name="country" required>
+                    <option value="">Select...</option>
+                    <option value="usa">Morning</option>
+                    <option value="uk">Evening</option>
+                    <option value="canada">Night</option>
+                </select>
+            </div>
+            <div class="form-group col-md-3">
+                <label for="country">Shift To:</label>
+                <select id="country" name="country" required>
+                    <option value="">Select...</option>
+                    <option value="usa">Morning</option>
+                    <option value="Evening">Evening</option>
+                    <option value="Night">Night</option>
+                </select>
+            </div>
+            <div class="form-group col-md-3">
+                <label for="createdDate">Created Date:</label>
+                <input type="date" id="createdDate" name="createdDate" required>
+            </div>
+        </div>
+
+
+        <table style=" width:100%; border-collapse: collapse;  border: 1px solid;">
+
+
+            <tr>
+                <td class="text-center">
+                    <b>
+                        Print name <br>
+                        Security Guard
+                    </b>
+                </td>
+                <td class="text-center"><b> Location</b></td>
+                <td class="text-center">
+                    <b>
+                        Uniform & <br>
+                        Appearance
+                    </b><br>G &nbsp&nbsp&nbsp&nbsp  F &nbsp &nbsp &nbsp   P
+                </td>
+                <td class="text-center">
+                    <b>
+                        Post <br>
+                        Appearance
+                    </b> <br> G &nbsp&nbsp&nbsp&nbsp  F &nbsp &nbsp &nbsp   P
+                </td>
+                <td class="text-center">
+                    <b class="text-center">
+                        Equipment <br>
+                        Condition
+                    </b> <br> G &nbsp&nbsp&nbsp&nbsp  F &nbsp &nbsp &nbsp   P
+                </td>
+                <td class="text-center">
+                    <b>Paper <br /> Knowledge</b>
+                    <br> G &nbsp&nbsp&nbsp&nbsp  F &nbsp &nbsp &nbsp   P
+                </td>
+                <td class="text-center">
+                    <b>Performs <br /> Duty   </b>
+                    <br> G &nbsp &nbsp &nbsp &nbsp  F &nbsp &nbsp &nbsp   P
+                </td>
+                <td class="text-center"> <b>Time In</b></td>
+                <td class="text-center"> <b>Time Out</b></td>
+                <td class="text-center"> <b>Radio #</b></td>
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="uniform" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="uniform" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="uniform" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="uniform" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="uniform" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="uniform" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+
+            <tr>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;">
+
+                    &nbsp; <input class="box"
+                                  type="radio" name="subscribe" value="1">&nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box"
+                           type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black;">
+                    &nbsp; <input class="box" type="radio" name="subscribe" value="1">
+                    &nbsp&nbsp&nbsp&nbsp<input class="box" type="radio" name="subscribe" value="1"> &nbsp&nbsp&nbsp&nbsp
+                    <input class="box" type="radio" name="subscribe" value="1">
+                </td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black; width:10%; "></td>
+                <td style="border:1px solid black;  width:10%; "></td>
+
+
+            </tr>
+        </table>
+        <div class="row">
+            <div class="input-container col-md-6">
+                <input type="text" placeholder="Comment...">
+            </div>
+            <div class="input-container col-md-6">
+                <input type="text" placeholder="Reviewed by...">
+            </div>
+        </div>
+
+        <input type="submit" value="Submit">
+    </form>
+</fieldset>
+

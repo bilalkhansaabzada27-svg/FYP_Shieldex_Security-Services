@@ -1,0 +1,436 @@
+﻿@model SSS.Repo.Model.SP_vehicleInspectionList
+@using System.Configuration;
+@{
+    ViewBag.Title = "PrintVehicleInspectionItemList";
+}
+
+@{
+    ViewBag.Title = "InspectionSheet";
+    Layout = null;
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+@*<div class="form-group" id="hidediv">
+        <button onclick="printDiv()" class="btn btn-success" id="printButton" style="float: right;">Print</button>
+    </div>*@
+
+@*<script>
+        $(document).ready(function () {
+            $("#printButton").click(function () {
+                var divContent = $("#divToPrint").html();
+                var printWindow = window.open('', '_blank');
+                printWindow.document.open();
+                printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+                printWindow.document.write(divContent);
+                printWindow.document.write('</body></html>');
+                printWindow.document.close();
+                printWindow.print();
+            });
+        });
+    </script>*@
+
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 10px 20px;
+    }
+
+    h2,
+    h3, h4 {
+        margin-top: 1px;
+        margin-bottom: 3px;
+    }
+
+
+    .subtitle {
+        font-style: italic;
+        margin: 0;
+        border-bottom: 1px solid;
+        margin-bottom: 3px;
+    }
+
+    .form-section {
+        /* border: 1px solid #ccc; */
+        /* padding: 15px; */
+        margin-bottom: 0px;
+    }
+
+    .form-container {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 0;
+    }
+
+    .checklist {
+        flex: 2;
+    }
+
+    .condition-section {
+        flex: 1;
+    }
+
+    .checklist-item,
+    .status-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        align-items: center;
+    }
+
+        .checklist-item label,
+        .status-item label {
+            flex-basis: 150px;
+        }
+
+    .radio-group {
+        display: flex;
+        gap: 20px;
+    }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+    .fuel-level {
+        margin-top: 0px;
+    }
+
+    .condition-item {
+        /* border: 1px solid #ccc; */
+        padding: 0;
+        margin: 0 0 10px;
+    }
+
+    .car-diagram {
+        width: 100%;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .certification {
+        /* border: 1px solid #000; */
+        /* padding: 10px; */
+        margin-top: 5px;
+    }
+
+        .certification p {
+            margin: 3px 0;
+        }
+
+    .signature-line {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+        .signature-line div {
+            flex-basis: 45%;
+        }
+
+    .signature-box {
+        border-bottom: 1px solid #000;
+        height: 20px;
+        margin-bottom: 5px;
+    }
+
+    .red-text {
+        color: red;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        margin-bottom: 0px;
+    }
+
+        .header img {
+            width: 130px;
+        }
+
+        .header .company-info {
+            text-align: center;
+            font-size: 18px;
+        }
+
+            .header .company-info h1 {
+                font-size: 22px;
+                margin: 0;
+            }
+
+            .header .company-info h2 {
+                font-size: 16px;
+                margin: 0;
+                margin-top: 5px;
+            }
+
+    .employee-info {
+        font-size: 16px;
+        text-align: right;
+    }
+
+    .details-section {
+        margin-top: 0px;
+        margin-bottom: 2px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        font-size: 14px;
+    }
+
+        .details-section div {
+            display: flex;
+            flex-direction: column;
+        }
+
+            .details-section div span {
+                margin-bottom: 5px;
+            }
+
+    .underline {
+        border-bottom: 1px solid black;
+        display: inline-block;
+        padding: 0 5px;
+        min-width: 100px;
+    }
+</style>
+
+
+
+
+
+
+@if (Model != null)
+{
+
+    <div class="header">
+        <div class="logo">
+            <img src="@ConfigurationManager.AppSettings["LogoBlack"]" alt="Company Logo">
+        </div>
+        <div class="company-info">
+            <h1>@ConfigurationManager.AppSettings["CompnayName"]</h1>
+            <h2>Vehicle Inspection REPORT</h2>
+        </div>
+        <div class="employee-info" style="visibility:hidden;">
+            Employee ID: <strong>85</strong>
+        </div>
+    </div>
+
+    <!-- Additional Details Section -->
+    <div class="details-section">
+        <div>
+            <span><strong>Date:</strong> <span class="underline">@Model.CreatedDate.ToString("yyyy-MM-dd")</span></span>
+            <span><strong>Plate#:</strong> <span class="underline">@Model.PlateNo</span></span>
+        </div>
+        <div>
+            <span><strong>Tour:</strong> <span class="underline">@Model.Tour</span></span>
+            <span><strong>Begining Milage:</strong> <span class="underline">@Model.BeginningMileage KM</span></span>
+        </div>
+        <div>
+            <span><strong>Employee Name:</strong> <span class="underline">@Model.EmployeeName</span></span>
+            <span><strong>Ending Milage:</strong> <span class="underline">@Model.EndingMileage KM</span></span>
+        </div>
+
+    </div>
+    <h3>Vehicle Status At Start Of Tour</h3>
+    <p class="subtitle">(Please indicate items that are defective or need replacement)</p>
+    <div class="form-container form-section">
+        <div class="checklist">
+            <div class="checklist-item">
+                <label>Headlights:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="headlights" value="yes" @(Model.Headlights ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="headlights" value="no" @(!Model.Headlights ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Directional/Signals:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="signals" value="yes" @(Model.DirectionalSignals ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="signals" value="no" @(!Model.DirectionalSignals ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Taillights:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="taillights" value="yes" @(Model.TailLights ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="taillights" value="no" @(!Model.TailLights ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Tires:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="tires" value="yes" @(Model.Tires ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="tires" value="no" @(!Model.Tires ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Battery:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="battery" value="yes" @(Model.Battery ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="battery" value="no" @(!Model.Battery ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Wipers:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="wipers" value="yes" @(Model.Wipers ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="wipers" value="no" @(!Model.Wipers ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Air Conditioner:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="ac" value="yes" @(Model.AirConditioner ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="ac" value="no" @(!Model.AirConditioner ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Horn:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="horn" value="yes" @(Model.Horn ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="horn" value="no" @(!Model.Horn ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Overheating:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="overheating" value="yes" @(Model.Overheating ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="overheating" value="no" @(!Model.Overheating ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Oil:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="oil" value="yes" @(Model.Oil ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="oil" value="no" @(!Model.Oil ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item">
+                <label>Vehicle Leakage:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="leakage" value="yes" @(Model.VehicleLeakage ? "checked" : "") disabled> Yes</label>
+                    <label><input type="radio" name="leakage" value="no" @(!Model.VehicleLeakage ? "checked" : "") disabled> No</label>
+                </div>
+            </div>
+            <div class="checklist-item fuel-level">
+                <label>Fuel Level:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="fuel" value="empty" @(Model.FuelLevel == "Empty" ? "checked" : "") disabled> Empty</label>
+                    <label><input type="radio" name="fuel" value="1/4" @(Model.FuelLevel == "1/4" ? "checked" : "") disabled> 1/4</label>
+                    <label><input type="radio" name="fuel" value="1/2" @(Model.FuelLevel == "1/2" ? "checked" : "") disabled> 1/2</label>
+                    <label><input type="radio" name="fuel" value="3/4" @(Model.FuelLevel == "3/4" ? "checked" : "") disabled> 3/4</label>
+                    <label><input type="radio" name="fuel" value="full" @(Model.FuelLevel == "Full" ? "checked" : "") disabled> Full</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="condition-section">
+            <div class="condition-item">
+                <h4>Exterior Condition Good?</h4>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="exterior" value="yes" @(Model.ExteriorCondition ? "checked" : "") disabled> Yes
+                    </label>
+                    <label>
+                        <input type="radio" name="exterior" value="no" @(!Model.ExteriorCondition ? "checked" : "") disabled> No
+                    </label>
+                </div>
+            </div>
+            <div class="condition-item">
+                <h4>Interior Condition Good?</h4>
+                <div class="radio-group">
+                    <label><input type="radio" name="interior" value="yes" @(Model.InteriorCondition ? "checked" : "") disabled> Yes</label>
+                    <label>
+                        <input type="radio" name="interior" value="no" @(!Model.InteriorCondition ? "checked" : "") disabled> No
+                    </label>
+                </div>
+            </div>
+            <h4>Comment:</h4>
+            @Html.TextAreaFor(a => a.Comments, new { @class = "form-control current-fuel-text ", id = "comment", @disabled = "disabled", name = "comment", @type = "text", })
+
+            <img src="~/Images/car.png" alt="Car diagram" class="car-diagram">
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h4>Vehicle Body Condition:</h4>
+        @Html.TextAreaFor(a => a.VehicleBodyCondition, new { @class = "form-control  ", id = "vehiclebodycondition", @disabled = "disabled", name = "current", @type = "text", @width = "100" })
+
+
+        <h4 style="display: inline;">Status at the end of tour/Location of vehicle</h4>
+        @Html.TextAreaFor(a => a.LocationVehicle, new { @class = "form-control  ", id = "vehiclebodycondition", @disabled = "disabled", name = "current", @type = "text", @width = "100" })
+
+
+        <h4>Curent Fuel Level:</h4>
+        @Html.TextAreaFor(a => a.CurrentFuelLevel, new { @class = "form-control current-fuel-text ", id = "current", @disabled = "disabled", name = "current", @type = "text", @width = "100" })
+
+
+
+
+
+        <p class="red-text">*NOTE: VEHICLE MUST HAVE NO LESS THAN 1/2 TANK OF FUEL AT THE BEGINING OF EACH TOUR.*</p>
+        <p class="red-text">**Vehicle Body Conditon: If any please indicate any changes at the begining of tour.</p>
+    </div>
+
+    <div class="certification">
+        <h3>*CERTIFICATION*</h3>
+        <p>I certify that the information is correct and i understand that any intentional misrepresentation of fact may result in diciplinary action.</p>
+
+        <div class="details-section">
+            <div>
+                <span>
+                    <strong>Driver Signature:</strong> <span class="">
+                        @if (Model.DriverSignature != null)
+                        {
+                            <img style="width: 150px; height: 50px;" src="~/Uploads/GuardPhoto/@Model.DriverSignature" alt="">
+
+                        }
+                    </span>
+                </span>
+                <span>
+                    <strong>Supervisor Signature</strong> <span class="">
+                        @if (Model.SupervisorSignature != null)
+                        {
+                            <img style="width: 150px; height: 50px;" src="~/Uploads/GuardPhoto/@Model.SupervisorSignature" alt="">
+                        }
+                    </span>
+                </span>
+            </div>
+            <div style="    margin-top: 42px;
+            gap: 33px;">
+                <span><strong>Driver Name:</strong> <span class="underline">@Model.DriverName</span></span>
+                <span><strong>Supervisor Name:</strong> <span class="underline">@Model.SupervisorName</span></span>
+            </div>
+
+        </div>
+    </div>
+
+
+}
+
+<script>
+    function printDiv() {
+        window.print();
+    }
+
+    $(document).ready(function () {
+        printDiv();
+    });
+</script>
+
+

@@ -1,0 +1,126 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.ScheduledMasterAndDetailList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Schedule.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Schedule </h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="Crud(0)">
+                    <i class="fa fa-user-plus"> Create New Guard Schedule </i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Client Code</th>
+                        <th>Client Title</th>
+                        <th>Date From</th>
+                        <th>Date To</th>
+                        @*<th>Contracted Day</th>
+                        <th>Contracted Night</th>
+                        <th>Total Contracted</th>
+                        <th>Schedule Day</th>
+                        <th>Schedule Night</th>
+                        <th>Total Schedule</th>*@
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        int DayContractGuards = 0;
+                        int NightContractGuards = 0;
+                        int DayScheduleGuards = 0;
+                        int NightScheduleGuards = 0;
+
+                        if (item.NightScheduleGuards != null)
+                        {
+                            int.TryParse(item.NightScheduleGuards.Value.ToString(), out NightScheduleGuards);
+
+                        }
+
+
+                        if (item.DayScheduleGuards != null)
+                        {
+                            int.TryParse(item.DayScheduleGuards.Value.ToString(), out DayScheduleGuards);
+
+                        }
+
+
+                        if (item.DayContractGuards != null)
+                        {
+                            int.TryParse(item.DayContractGuards.Value.ToString(), out DayContractGuards);
+
+                        }
+
+
+                        if (item.NightContractGuards != null)
+                        {
+                            int.TryParse(item.NightContractGuards.Value.ToString(), out NightContractGuards);
+
+                        }
+
+
+
+
+
+
+
+                        <tr class="gradeX">
+                            <td>
+                                @*<button onclick="Crud(@item.ScheduleMasterId)" class="btn btn-success"><i class="fa fa-edit"></i></button>*@
+                                <button onclick="Delete(@item.ScheduleMasterId)" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+
+                            </td>
+                            <td>@item.ClientCode</td>
+                            <td>@item.ClientTitle</td>
+                            <td>@item.DateFrom.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.DateTo.ToString(BusinessManager.GenralDateForamt())</td>
+                            @{
+                                item.DayScheduleGuards = item.DayScheduleGuards + (item.BothScheduleGuards / 2);
+                                item.NightScheduleGuards = item.NightScheduleGuards + (item.BothScheduleGuards / 2);
+                                int totalContract = DayContractGuards + NightContractGuards;
+                                int totalSchedule = DayScheduleGuards + NightScheduleGuards;
+                            }
+                            @*<td>@item.DayContractGuards</td>
+                            <td>@item.NightContractGuards</td>
+                            <td>@totalContract</td>
+                            <td>@item.DayScheduleGuards</td>
+                            <td>@item.NightScheduleGuards</td>
+                            <td>@totalSchedule</td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

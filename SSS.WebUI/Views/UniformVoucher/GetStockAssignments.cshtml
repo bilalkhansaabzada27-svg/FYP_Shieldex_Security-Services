@@ -1,0 +1,25 @@
+﻿@model IEnumerable<SSS.EF.StockAssignmentList_Result>
+@using SSS.Common
+@{
+    ViewBag.Title = "GetStockAssignments";
+    Layout = null;
+}
+
+<h2>GetStockAssignments</h2>
+
+@foreach (var item in Model)
+{
+    <tr class="gradeX">
+        <td>
+            <button onclick="Crud(@item.StockAssign_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>
+            <button onclick="Delete(@item.StockAssign_ID)" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+        </td>
+        <td>@item.AssignDate.ToString(BusinessManager.GenralDateForamt())</td>
+        <td>@item.GuardCode</td>
+        <td>@item.GuardName</td>
+        <td>@item.ItemName</td>
+        <td>@item.ItemNo</td>
+        <td>@item.Quantity</td>
+        <td>@item.StockTypeTitle</td>
+        <td>@item.Remarks</td>
+    </tr>}

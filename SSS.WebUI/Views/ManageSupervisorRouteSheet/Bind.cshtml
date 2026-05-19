@@ -1,0 +1,97 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.EF.AttendanceMasterAndDetailList_Result>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/Attendance.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Attendance List</h4>
+            <div class="tools hidden-xs">
+                <a href="#" onclick="MarkAttendance()">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Action</th>
+                        <th rowspan="2">Date</th>
+                        <th rowspan="2">Shift</th>
+                        <th rowspan="2">Scheduled_Guard</th>
+                        <th colspan="3" style="text-align:center">
+                            Present
+                        </th>
+                        <th rowspan="2">Absent</th>
+                        <th rowspan="2">Leave</th>
+                        <th rowspan="2">No of Cash_Person</th>
+                        <th rowspan="2">NO of OT_Person</th>
+                    </tr>
+                    <tr>
+                        <th>
+                            Present
+                        </th>
+                        <th>
+                            Replacement
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                                <button onclick="BindReplacement(@item.AttendanceMaster_ID,@item.ShiftType_ID,'@item.AttendanceDate')" class="btn btn-success"><i class="fa fa-info"></i></button>
+                                @*<button onclick="BindGuardsEdit(@item.AttendanceMaster_ID)" class="btn btn-success"><i class="fa fa-edit"></i></button>*@
+                                <button onclick="Delete(@item.AttendanceMaster_ID)" class="btn btn-danger"><i class="fa fa-trash"></i></button>
+
+                            </td>
+                            <td>@item.AttendanceDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td>@item.Title</td>
+                            <td>@item.ScheduledGuard</td>
+                            <td>@item.Present</td>
+                            <td>@item.Replacement</td>
+                            @{
+                                int total = item.Present.Value + item.Replacement.Value;
+                            }
+                            <td>@total</td>
+                            <td>@item.Absents</td>
+                            <td>@item.Leave</td>
+                            <td>@item.NoOfCashPerson</td>
+                            <td>@item.NoOfOTPerson</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>

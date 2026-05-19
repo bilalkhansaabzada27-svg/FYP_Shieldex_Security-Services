@@ -1,0 +1,1011 @@
+﻿@using SSS.Common
+@using System.Configuration
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.EF.UserMenuRights_Result>
+@{
+    ViewBag.Title = "Menu";
+    Layout = null;
+    Boolean showWebsiteSettigns = false;
+    Boolean showOnboard = false;
+    Boolean showManageAttednace = false;
+    Boolean showReportForms = false;
+    Boolean showReprotForms = false;
+    Boolean showSystemMessage = true; // it will be visbile for all
+    Boolean showManagePatrol = false;
+    Boolean showGaurds = false;
+    Boolean showClient = false;
+    Boolean showSchedule = false;
+
+    Boolean showBillingSalary = false;
+    Boolean showItems = false;
+    Boolean showStock = false;
+    Boolean showUsers = false;
+    Boolean showConfigration = false;
+    Boolean showOfficeLocation = false;
+    Boolean showManageOrganization = false;
+
+    Boolean showMenuForGuards = false;
+    Boolean showMenuForClients = false;
+    Boolean showViewPatrol = false;
+    Boolean showViewGuards = false;
+
+    Boolean showGuardsScheduledToClient = false;
+    Boolean showLoggedInClientLocation = false;
+
+    //int userType = 0;
+    //if (Session[SessionKeyItems.LoginUserTypeID] != null)
+    //{
+    //    userType = Convert.ToInt32(Session[SessionKeyItems.LoginUserTypeID]);
+    //}
+    int userType = CookieHandler.LoginUserTypeID;
+
+    //int GuardsTypeID = 0;
+    //if (Session[SessionKeyItems.GuardsTypeID] != null)
+    //{
+    //    GuardsTypeID = Convert.ToInt32(Session[SessionKeyItems.GuardsTypeID]);
+    //}
+    int GuardsTypeID = CookieHandler.GuardsTypeID;
+    if (GuardsTypeID == (int)EnumguardType.SecurityGuards || GuardsTypeID == (int)EnumguardType.UnarmedSecurityGuard || GuardsTypeID == (int)EnumguardType.ArmedSecurityGaurd || GuardsTypeID == (int)EnumguardType.BodyGuard || GuardsTypeID == (int)EnumguardType.Staff)
+    {
+        showMenuForGuards = true;
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.DispatchersOrDispatchManger)
+    {
+
+        showWebsiteSettigns = true;
+
+
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+        showConfigration = true;
+
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.ShiftSupervisors)
+    {
+
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showViewPatrol = true;
+        showGaurds = true;
+        showClient = true;
+
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.FieldSupervisors)
+    {
+
+
+        showManageAttednace = true;
+        //showReportForms = true;
+
+        showSystemMessage = true;
+        showGaurds = true;
+        showMenuForGuards = true;
+
+        showViewPatrol = true;
+        //   showClient = true;
+        showSchedule = true;
+        //  showBillingSalary = true;
+        //  showItems = true;
+        //  showStock = true;
+        // showMenuForGuards = true;
+
+        showMenuForClients = true;
+
+
+    }
+
+
+    if (userType == (int)EnumUserTypes.Branch)
+    {
+        showOnboard = true;
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showSchedule = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+        showMenuForClients = true;
+        showConfigration = true;
+
+    }
+
+
+    if (userType == (int)EnumUserTypes.Organization)
+    {
+        showWebsiteSettigns = true;
+        showOfficeLocation = true;
+        showManageAttednace = true;
+        showOnboard = true;
+        showReportForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showSchedule = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+        showConfigration = true;
+    }
+
+    if (userType == (int)EnumUserTypes.SuperAdmin)
+    {
+        showManageOrganization = true;
+        //showWebsiteSettigns = true;
+        showOfficeLocation = true;
+        showManageAttednace = true;
+        showOnboard = true;
+        showReportForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showSchedule = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+        showConfigration = true;
+    }
+
+    if (userType == (int)EnumUserTypes.Client)
+    {
+        showGuardsScheduledToClient = true;
+        showLoggedInClientLocation = true;
+    }
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+@*<link href="~/Content/all.min.css" rel="stylesheet" />*@
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .sidebar-unique {
+        width: 250px;
+        height: 100%;
+        background-color: #f9f9f9;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        /*position: fixed;*/
+        left: 0;
+        overflow-y: auto;
+        transition: width 0.3s;
+        border-right: 1px solid #e5e5e5;
+    }
+
+    .sidebar-unique-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 60px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .sidebar-unique-header img {
+            height: 30px;
+        }
+
+    .sidebar-unique-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .sidebar-unique-menu li {
+            display: flex;
+            align-items: center;
+            height: 50px;
+            padding: 0;
+            color: #5A5A5A;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            border-bottom: 1px solid #e9e4e4;
+        }
+
+            .sidebar-unique-menu li:hover {
+                background-color: #f4f4f4;
+            }
+
+            .sidebar-unique-menu li.active {
+                background-color: #f0f0f0;
+                color: orange;
+            }
+
+            .sidebar-unique-menu li i {
+                margin-right: 15px;
+                color: #5A5A5A;
+            }
+
+            .sidebar-unique-menu li.active i {
+                color: orange;
+            }
+
+            .sidebar-unique-menu li a {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                height: 100%;
+                padding: 0 20px;
+                text-decoration: none;
+                color: inherit;
+            }
+
+    .submenu-unique {
+        display: none;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .submenu-unique li {
+            padding-left: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #767575;
+            font-size: 12px;
+        }
+
+        /* .submenu-unique li:hover {
+                background-color: #fff;
+            }*/
+
+        .submenu-unique:has(.active) {
+            background-color: white;
+        }
+
+    .submenu-unique {
+        background: white !important;
+    }
+
+        .submenu-unique li.active {
+            color: orange;
+            background: white;
+            border-bottom: 1px solid !important;
+        }
+
+            .submenu-unique li.active::before {
+                color: orange;
+            }
+
+    .sidebar-unique-menu .menu-item-unique .fa-chevron-down {
+        margin-left: auto;
+        margin-right: 0;
+    }
+
+    .fa-chevron-down, .fa-chevron-up {
+        font-size: smaller;
+    }
+
+    .submenu-unique li::before {
+        content: "-";
+        margin-right: 0;
+        color: #A5A5A5;
+        font-size: 22px;
+    }
+
+    /* Custom scrollbar styling */
+    .sidebar-unique::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-unique::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    .sidebar-unique:hover::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .sidebar-unique::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .sidebar-unique::-webkit-scrollbar-track {
+        background: transparent;
+    }
+</style>
+
+<div class="sidebar-unique">
+    <ul class="sidebar-unique-menu">
+
+        <li>
+            <a href="/ManageSystemNotification/Index">
+                <i class="fa fa-bell fa-fw"></i> Your Notifications
+            </a>
+        </li>
+        @if (showSystemMessage)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-bell"></i> System Messages
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageSystemAlerts/Index">Send Messages</a></li>
+                @if (showMenuForGuards)
+                {
+                    <li><a href="~/ManageSystemAlerts/ClientMessagesIndex">Send Client Messages</a></li>
+                }
+                <li><a href="~/ManageSystemAlerts/MySystemAlerts">Inbox</a></li>
+            </ul>
+        }
+        @if (showMenuForClients)
+        {
+            @*<li>
+                <a href="~/ManageClientsLocation/Index">
+                    <i class="fa fa-tachometer fa-fw"></i> Dashboard
+                </a>
+            </li>*@
+
+            @* Uncomment and update the following as needed
+            <li><a href="~/ManageClients/UpdateInformation/">
+                <i class="fa fa-car fa-fw"></i> Update My Location
+            </a></li>
+
+            <li><a href="/ManageSystemAlerts/MySystemAlerts">
+                <i class="fa fa-bell fa-fw"></i> My Alerts
+            </a></li>
+
+            <li><a href="/ManageSystemAlerts/Index">
+                <i class="fa fa-bell fa-fw"></i> Manage Alerts
+            </a></li>
+
+            <li><a href="">
+                <i class="fa fa-bell fa-fw"></i> View Shifts
+            </a></li>
+
+            <li><a href="">
+                <i class="fa fa-bell fa-fw"></i> View Attendance
+            </a></li>
+            *@
+        }
+
+
+        @if (showMenuForGuards)
+        {
+
+            if (GuardsTypeID == (int)EnumguardType.FieldSupervisors || GuardsTypeID == (int)EnumguardType.ShiftSupervisors)
+            {
+
+                <li>
+                    <a href="/Manageviewpatrols/Index">
+                        <i class="fa fa-car fa-fw"></i>View Patrol
+                    </a>
+                </li>
+            }
+            else
+            {
+                <li>
+                    <a href="/ManagePatrol/PatrolListforGuards">
+                        <i class="fa fa-car fa-fw"></i> My Patrols
+                    </a>
+                </li>
+            }
+
+
+            <li>
+                <a href="/ManageAttendance/MarkAttendanceCheckInOut">
+                    <i class="fa fa-calendar-check-o fa-fw"></i> Check-In/Out
+                </a>
+            </li>
+            <li>
+                <a href="~/ManageAttendance/CheckInOutHistoryReport">
+                    <i class="fa fa-calendar fa-fw"></i> My Attendance History
+                </a>
+            </li>
+            <li>
+                <a href="/ManageGuardsLeave/LoadScheduleDetailGuardAndClient">
+                    <i class="fa fa-calendar-o fa-fw"></i> My Schedule
+                </a>
+            </li>
+            <li>
+                <a href="/ManageGuardsLeave/Index">
+                    <i class="fa fa-calendar-o fa-fw"></i> Apply Leave
+                </a>
+            </li>
+            <li>
+                <a href="/ManageGuardsLeave/GuardsLeaveBalancesById">
+                    <i class="fa fa-balance-scale fa-fw"></i> My Leave Balance
+                </a>
+            </li>
+            @*<li>
+                <a href="/GuardShiftProof/Index">
+                    <i class="fa fa-clipboard-check fa-fw"></i> Shift Proof
+                </a>
+            </li>*@
+            <li>
+                <a href="/ManageShiftProof/Index">
+                    <i class="fas fa-clipboard"></i> Shift Proof
+                </a>
+            </li>
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-file"></i> Report Forms
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageFieldSupervisorReport/Index">Field Supervisor Report</a></li>
+                <li><a href="~/ManageIncidentReport/Index">Incident Sheet Report</a></li>
+                <li><a href="~/ManageVehicleInspection/Index">Vehicle Inspection Report</a></li>
+                <li><a href="~/UniformVoucher/Index">Uniform Voucher Report</a></li>
+                <li><a href="~/ManageEmployeeViolations/Index">Employee Violation Report</a></li>
+                <li><a href="~/ManageFieldRouteSheet/Index">Field Supervisor Route Sheet</a></li>
+                <li><a href="~/ManageGuardsLeave/Index">Employee Leave Form</a></li>
+                @*<li><a href="~/ManageReports/ProfitLossReport">Profit Loss Report</a></li>*@
+            </ul>
+        }
+
+
+        @if (showManageOrganization)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-gear"></i> Web Site Setting
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageQuotation/Index">Customer Quotations</a></li>
+                <li><a href="~/JobApplication/Index">Job Applications</a></li>
+                <li><a href="~/ManageSubscribers/Index">Subscribers</a></li>
+                <li><a href="~/ManageWeb_Inquiry/Index">Inquiries</a></li>
+                <li><a href="~/ManageServicesCategory/Index">Manage Services</a></li>
+                <li><a href="~/ManageBlog/Index">Blog</a></li>
+                <li><a href="~/ManageBlogCateg/Index">Blog Category</a></li>
+                <li><a href="~/ManageBlogComments/Index">Blog Comments</a></li>
+                <li><a href="~/ManageTestimonial/Index">Testimonials</a></li>
+                <li><a href="~/ManageMainSlider/Index">Manage Sliders</a></li>
+                <li><a href="~/ManageWeb_StaticPage/Index">Manage Static pages</a></li>
+                <li><a href="~/ManageProduct/Index">Products</a></li>
+                <li><a href="~/ManageProductCategory/Index">Products Category</a></li>
+                <li><a href="~/ManageProductReviews/Index">Product Reviews</a></li>
+            </ul>
+
+
+
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fa fa-map-marker fa-fw"></i> Security Companies
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li>
+                    <a href="~/ManageOrganization/Index">
+                        Manage Security Companies
+                    </a>
+                </li>
+                <li>
+                    <a href="~/ManageLocations/Index">
+                        Managing Company Offices
+                    </a>
+                </li>
+            </ul>
+
+            @*<li class="menu-item-unique">
+                <a href="#">
+                    <i class="fa fa-user-plus fa-fw"></i> Configuration
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageDepartments/Index">Departments</a></li>
+                <li><a href="/ManageDepartmentDesignation/Index">Departments Designation</a></li>
+                @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                {
+                    <li><a href="ManagePoliceStation/Index">Manage Police Stations</a></li>
+                }
+                <li><a href="/ManageAttendance/AutoCheckout">Force Auto Check out</a></li>
+                <li><a href="~/UserLoginhistory/Index">User Logged in history</a></li>
+            </ul>*@
+        }
+
+
+        @if (showOnboard)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-user-plus"></i> Onboarding
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                @*<li><a href="/ManageUsers/Index?create">Create Web Admin</a></li>*@
+                <li><a href="/ManageClients/Index?create">Create Client</a></li>
+                <li><a href="/ManageGuards/Index?create">Create Security Guards</a></li>
+                <li><a href="/ManageStaffV2/Index?create">Create Staff</a></li>
+            </ul>
+
+        }
+
+        @if (showWebsiteSettigns)
+        {
+            @*<li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-globe"></i> Manage Organization
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageOrganization/Index">Manage Organization</a></li>
+            </ul>*@
+
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-cogs"></i> Web Site Setting
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageQuotation/Index">Customer Quotations</a></li>
+                <li><a href="~/JobApplication/Index">Job Applications</a></li>
+                <li><a href="~/ManageSubscribers/Index">Subscribers</a></li>
+                <li><a href="~/ManageWeb_Inquiry/Index">Inquiries</a></li>
+                <li><a href="~/ManageServicesCategory/Index">Manage Services</a></li>
+                <li><a href="~/ManageBlog/Index">Blog</a></li>
+                <li><a href="~/ManageBlogCateg/Index">Blog Category</a></li>
+                <li><a href="~/ManageBlogComments/Index">Blog Comments</a></li>
+                <li><a href="~/ManageTestimonial/Index">Testimonials</a></li>
+                <li><a href="~/ManageMainSlider/Index">Manage Sliders</a></li>
+                <li><a href="~/ManageWeb_StaticPage/Index">Manage Static pages</a></li>
+                <li><a href="~/ManageProduct/Index">Products</a></li>
+                <li><a href="~/ManageProductCategory/Index">Products Category</a></li>
+                <li><a href="~/ManageProductReviews/Index">Product Reviews</a></li>
+            </ul>
+        }
+
+
+
+        @if (showManageAttednace)
+        {
+            <li class="menu-item-unique">
+                <a href="/ManageAttendance/Index">
+                    <i class="fas fa-calendar"></i> Manage Attendance
+                </a>
+            </li>
+
+        }
+
+        @if (showReprotForms)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-file"></i> Report Forms
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageFieldSupervisorReport/Index">Field Supervisor Report</a></li>
+                <li><a href="~/ManageIncidentReport/Index">Incident Sheet Report</a></li>
+                <li><a href="~/ManageVehicleInspection/Index">Vehicle Inspection Report</a></li>
+                <li><a href="~/UniformVoucher/Index">Uniform Voucher Report</a></li>
+                <li><a href="~/ManageEmployeeViolations/Index">Employee Violation Report</a></li>
+                <li><a href="~/ManageFieldRouteSheet/Index">Field Supervisor Route Sheet</a></li>
+                <li><a href="~/ManageGuardsLeave/Index">Employee Leave Form</a></li>
+                @*<li><a href="~/ManageReports/ProfitLossReport">Profit Loss Report</a></li>*@
+            </ul>
+        }
+
+
+
+        @if (showManagePatrol)
+        {
+            <li class="menu-item-unique">
+                <a href="/ManagePatrol/Index">
+                    <i class="fas fa-car"></i> Manage Patrol
+                </a>
+            </li>
+        }
+
+        @if (showManagePatrol)
+        {
+            <li class="menu-item-unique">
+                <a href="/ManageShiftProof/Index">
+                    <i class="fas fa-clipboard"></i> Shift Proof
+                </a>
+            </li>
+        }
+        @if (showGaurds)
+        {
+
+
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-user-shield"></i> Check Rolecall
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                @if (GuardsTypeID == (int)EnumguardType.FieldSupervisors || GuardsTypeID == (int)EnumguardType.ShiftSupervisors)
+                {
+                    <li><a href="/ManageGuardsByShifts/Index">Guards List</a></li>
+                }
+                else
+                {
+                    <li><a href="/ManageGuards/Index">Guards List</a></li>
+                }
+
+                <li><a href="/ManageGuardsLeave/Index">Guards Leave</a></li>
+                @if (GuardsTypeID == (int)EnumguardType.ShiftSupervisors || userType == (int)EnumUserTypes.SuperAdmin || userType == (int)EnumUserTypes.Branch || userType == (int)EnumUserTypes.Organization)
+                {
+                    <li><a href="/LeaveBalance">Guards Leave Balance</a></li>
+                    <li><a href="/ManageLeave/GuardsLeave">Leaves Approval</a></li>
+                }
+                <li><a href="/ManageAttendance/Index">Attendance</a></li>
+                <li><a href="/ManageAttendance/AttendanceReport">Attendance Report</a></li>
+                <li><a href="/ManageFiringRecords/Index">Firing Record</a></li>
+                <li><a href="/ManageGuards/LeftGuard">Left Guards</a></li>
+            </ul>
+        }
+
+        @if (showClient)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-user-circle"></i> Clients
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageClients/Index">Client List</a></li>
+                <li><a href="~/ManageClientsLocation/Index">Client Locations</a></li>
+                <li><a href="/ManageClientLocationShifts/Index">Client Location Shift</a></li>
+                <li><a href="/ManageClientContract/Index">Client Contract</a></li>
+                <li><a href="/ManageClientFeedback/Index">Client Feedback</a></li>
+            </ul>
+        }
+
+        @if (showSchedule)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-calendar-alt"></i> Schedule
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageScheduling/Index">Scheduling</a></li>
+                <li><a href="/ManageReports/ScheduleGuardReport">Schedule Guards</a></li>
+                <li><a href="/ManageReports/UnScheduleGuardReport">Un Schedule Guard</a></li>
+                <li><a href="/ManageReports/GuardClientScheduleDetail">Guard Client Schedule</a></li>
+            </ul>
+        }
+
+
+
+
+
+        @if (showBillingSalary)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-credit-card"></i> Billing/Salary
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageBilling/Index">Billing</a></li>
+                <li><a href="/ManageSalary/Index">Salary</a></li>
+                @*<li><a href="/ManageReceipts/Index">Payments</a></li>*@
+            </ul>
+        }
+
+        @*@if (showViewPatrol)
+        {
+            <li class="menu-item-unique">
+                <a href="/Manageviewpatrols/Index">
+                    <i class="fas fa-car"></i> View Patrol
+
+                </a>
+            </li>
+
+        }*@
+
+        @if (showViewGuards)
+        {
+            <li class="menu-item-unique">
+                <a href="/ManageViewGuards/Index">
+                    <i class="fas fa-car"></i> View Guards
+
+                </a>
+            </li>
+
+        }
+        @if (showItems)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-share-alt"></i> Items
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageVendor/Index">Vendor</a></li>
+                <li><a href="/ManageItemGroups/Index">Item Groups</a></li>
+                <li><a href="/ManageItems/Index">Items List</a></li>
+                <li><a href="/ManageMaintenanceRecord/Index">Maintenance</a></li>
+            </ul>
+        }
+
+        @if (showStock)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i> Stock
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManagePurchases/Index">Purchases</a></li>
+                <li><a href="/ManageStockTransfer/Index">Stock Transfer</a></li>
+                <li><a href="/ManageStockAssignmentV2/Index">Stock Assign</a></li>
+                <li><a href="/ManageReports/StockReport">Stock Report</a></li>
+            </ul>
+        }
+
+
+        @if (showReportForms)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-file-alt"></i> Report Forms
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="~/ManageFieldSupervisorReport/Index">Field Supervisor Report</a></li>
+                <li><a href="~/ManageIncidentReport/Index">Incident Sheet Report</a></li>
+                <li><a href="~/ManageVehicleInspection/Index">Vehicle Inspection Report</a></li>
+                <li><a href="~/UniformVoucher/Index">Uniform Voucher Report</a></li>
+                <li><a href="~/ManageEmployeeViolations/Index">Employee Violation Report</a></li>
+                @*@if (GuardsTypeID == (int)EnumguardType.FieldSupervisors)
+                {*@
+                <li><a href="/ManageFieldRouteSheet/Index">Field Supervisor Route Sheet</a></li>
+                @*}
+                else
+                {
+                    <li><a href="~/ManageSupervisorRouteSheet/AttendanceReport">Field Supervisor Route Sheet</a></li>
+                }*@
+
+                <li><a href="~/ManageGuardsLeave/Index">Employee Leave Form</a></li>
+            </ul>
+        }
+
+
+
+
+        @if (showUsers)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-user-plus"></i> Users
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageStaffV2/Index">Manage Staff</a></li>
+                @*<li><a href="/ManageUsers/Index">User List</a></li>*@
+            </ul>
+        }
+
+
+        @if (showOfficeLocation)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-map-marker-alt"></i>    Company Offices
+
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li>
+                    <a href="~/ManageLocations/Index">
+                        Security Company Offices
+                    </a>
+                </li>
+            </ul>
+        }
+
+        @if (showConfigration)
+        {
+            <li class="menu-item-unique">
+                <a href="#">
+                    <i class="fas fa-user-plus"></i> Configuration
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </li>
+            <ul class="submenu-unique">
+                <li><a href="/ManageDepartments/Index">Departments</a></li>
+                <li><a href="/ManageDepartmentDesignation/Index">Departments Designation</a></li>
+                @*<li><a href="/ManagePoliceStation/Index">Police Stations</a></li>*@
+                <li><a href="/ManageLeavePolicy/Index">Leave Policy</a></li>
+
+
+
+                <li><a href="/ManageAttendance/AutoCheckout">Force Auto Check out</a></li>
+                <li><a href="~/UserLoginhistory/Index">User Logged in history</a></li>
+                <li><a href="~/ManageUserCredentials/Index">Manage Credentials</a></li>
+            </ul>
+        }
+
+        @if (showLoggedInClientLocation)
+        {
+            <li class="menu-item-unique">
+                <a href="~/scheduledGuards">
+                    <i class="fa fa-calendar fa-fw"></i>Schedued Guards
+                </a>
+            </li>
+            <li class="menu-item-unique">
+                <a href="/ClientDashboard/GuardsAttendance">
+                    <i class="fa fa-calendar fa-fw"></i>Guards Attendance
+                </a>
+            </li>
+            <li class="menu-item-unique">
+                <a href="/ClientDashboard/ClientLocationsForClient">
+                    <i class="fa fa-map-marker"></i>My Locations
+                </a>
+            </li>
+
+        }
+
+
+
+        <li class="menu-item-unique">
+            <a href="/" target="_blank">
+                <i class="fa fa-globe fa-fw"></i> Visit Website
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+
+@*<script>
+        $(document).ready(function () {
+            var currentUrl = window.location.pathname.toLowerCase();
+
+            $('.submenu-unique a, .menu-item-unique a').each(function () {
+                var link = $(this).attr('href').toLowerCase();
+
+                if (currentUrl === link || currentUrl.startsWith(link + "/") || currentUrl.split('?')[0] === link.split('?')[0] || currentUrl === link.split('/').slice(0, -1).join('/')) {
+                    $(this).parent().addClass('active');
+
+                    $(this).closest('.submenu-unique').show();
+                    $(this).closest('.submenu-unique').prev('.menu-item-unique').addClass('active');
+                    $(this).closest('.submenu-unique').prev('.menu-item-unique').find('.fa-chevron-down').addClass('fa-chevron-up');
+
+                    $(this).closest('.submenu-unique').slideDown();
+                }
+            });
+
+            $('.menu-item-unique').click(function (event) {
+                var submenu = $(this).next('.submenu-unique');
+
+                if (submenu.length) {
+                    event.preventDefault();
+
+                    submenu.slideToggle(function () {
+                        if (submenu.is(':visible')) {
+                            submenu[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    });
+                    $(this).find('.fa-chevron-down').toggleClass('fa-chevron-up');
+
+                    $('.submenu-unique').not(submenu).slideUp();
+                    $('.menu-item-unique').not($(this)).find('.fa-chevron-down').removeClass('fa-chevron-up');
+
+                    $('.menu-item-unique').not($(this)).removeClass('active');
+                    $(this).toggleClass('active');
+                }
+            });
+            $('.menu-item-unique a').each(function () {
+                var link = $(this).attr('href').toLowerCase();
+                if (currentUrl === link || currentUrl.startsWith(link + "/") || currentUrl.split('?')[0] === link.split('?')[0] || currentUrl === link.split('/').slice(0, -1).join('/')) {
+                    $(this).parent().addClass('active');
+                }
+            });
+
+            // Add active class to submenu items
+            $('.submenu-unique a').each(function () {
+                var link = $(this).attr('href').toLowerCase();
+                if (currentUrl === link || currentUrl.startsWith(link + "/") || currentUrl.split('?')[0] === link.split('?')[0] || currentUrl === link.split('/').slice(0, -1).join('/')) {
+                    $(this).parent().addClass('active');
+                    $(this).closest('.submenu-unique').show();
+                    $(this).closest('.submenu-unique').prev('.menu-item-unique').addClass('active');
+                    $(this).closest('.submenu-unique').prev('.menu-item-unique').find('.fa-chevron-down').addClass('fa-chevron-up');
+                }
+            });
+        });
+    </script>*@
+
+<script>
+
+    $(document).ready(function () {
+        var currentUrl = window.location.pathname.toLowerCase();
+
+        function isUrlMatch(menuUrl, currentUrl) {
+            menuUrl = menuUrl.toLowerCase();
+            // Remove leading '~' if present
+            menuUrl = menuUrl.startsWith('~') ? menuUrl.slice(1) : menuUrl;
+
+            // Special handling for 'Index' pages
+            if (menuUrl.endsWith('/index')) {
+                menuUrl = menuUrl.slice(0, -6);
+            }
+
+            return currentUrl === menuUrl ||
+                currentUrl.startsWith(menuUrl + "/") ||
+                currentUrl.split('?')[0] === menuUrl.split('?')[0] ||
+                currentUrl === menuUrl.split('/').slice(0, -1).join('/') ||
+                (currentUrl.includes('/create') && currentUrl.startsWith(menuUrl));
+        }
+
+        function activateMenuItem(item) {
+            item.addClass('active');
+            var submenu = item.closest('.submenu-unique');
+            if (submenu.length) {
+                submenu.show();
+                submenu.prev('.menu-item-unique').addClass('active')
+                    .find('.fa-chevron-down').addClass('fa-chevron-up');
+            }
+        }
+
+        $('.submenu-unique a, .menu-item-unique a').each(function () {
+            var link = $(this).attr('href');
+            if (isUrlMatch(link, currentUrl)) {
+                activateMenuItem($(this).parent());
+            }
+        });
+
+        $('.menu-item-unique').click(function (event) {
+            var submenu = $(this).next('.submenu-unique');
+            if (submenu.length) {
+                event.preventDefault();
+                submenu.slideToggle(function () {
+                    if (submenu.is(':visible')) {
+                        submenu[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+                $(this).find('.fa-chevron-down').toggleClass('fa-chevron-up');
+                $('.submenu-unique').not(submenu).slideUp();
+                $('.menu-item-unique').not($(this)).find('.fa-chevron-down').removeClass('fa-chevron-up');
+                $('.menu-item-unique').not($(this)).removeClass('active');
+                $(this).toggleClass('active');
+            }
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,120 @@
+﻿@using SSS.Common
+@model IEnumerable<SSS.Repo.AdminDTO.GuardsLeaveBalanceDTO>
+@{
+    ViewBag.Title = "Bind Guard Leave Balance";
+    Layout = null;
+}
+
+<script src="~/Scripts/CommonScripts/GuardsLeave.js"></script>
+<style>
+ /* Simple Card Container */
+    .simple-card {
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 0 20px 4px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+/* Guard Name Styling */
+.guard-name {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+}
+
+/* Leave Information */
+.leave-info {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.leave-info strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Divider */
+hr {
+    border: none;
+    height: 1px;
+    background-color: #ddd;
+    margin: 10px 0;
+}
+
+    .box.border .box-body, .box.solid .box-body{
+        padding:20px;
+    }
+    .box-body .row{
+        display:flex;
+        justify-content:center;
+    }
+
+</style>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Guard Leave Balance Report</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+
+            </div>
+        </div>
+        <div class="box-body">
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-8 mb-4">
+
+                        <div class="simple-card">
+                            <h4 class="guard-name">@item.GuardName</h4>
+
+                            <div class="leave-info">
+                                <span>Annual Leave Balance:</span> <strong>@item.AnnualLeaveBalance</strong>
+                            </div>
+                            <hr>
+                            <div class="leave-info">
+                                <span>Sick Leave (Hours) Balance:</span> <strong>@item.SickLeaveBalance</strong>
+                            </div>
+                            <hr>
+                            <div class="leave-info">
+                                <span>Funeral Leave Balance:</span> <strong>@item.FuneralLeaveBalance</strong>
+                            </div>
+                            <hr>
+                            <div class="leave-info">
+                                <span>Availed Annual Leaves:</span> <strong>@item.AvailedAnnualLeaves</strong>
+                            </div>
+                            <hr>
+                            <div class="leave-info">
+                                <span>Availed Sick Leaves (Hours):</span> <strong>@item.AvailedSickLeaves</strong>
+                            </div>
+                            <hr>
+                            <div class="leave-info">
+                                <span>Availed Funeral Leaves:</span> <strong>@item.AvailedFuneralLeaves</strong>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+
+        </div>
+        <!-- /BOX -->
+    </div>
+</div>
+<!-- /EXPORT TABLES -->
+<!--If you want enable the scroll,search,and total entries in table... So please uncomment this script-->
+@*<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true
+        });
+    });
+</script>*@

@@ -1,0 +1,89 @@
+﻿@model SSS.Common.DTO.GenerateDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+<style>
+    .display_s {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+    }
+</style>
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Salary</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageSalary", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                <div class="form-group row display_s">
+                    <div class="col-sm-5">
+                        <label class="control-label">From Date<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.SalaryFromDate, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+                        @Html.ValidationMessageFor(a => a.SalaryFromDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-5">
+                        <label class="control-label">To Date<i class="fa fa-asterisk"></i></label>
+                        @Html.TextBoxFor(a => a.SalaryToDate, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+                        @Html.ValidationMessageFor(a => a.SalaryToDate, "", new { @class = "text text-danger" })
+                    </div>
+                    <div class="col-sm-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-success ml-auto">Generate</button>
+                    </div>
+                </div>
+
+                @*<div class="form-group">
+                <label class="col-sm-2 control-label">From Date<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.SalaryFromDate, "{0:yyyy-MM-dd}", new { @class = "form-control datepicker", @type = "date" })
+                    @Html.ValidationMessageFor(a => a.SalaryFromDate, "", new { @class = "text text-danger" })
+                </div>
+
+                <label class="col-sm-2 control-label">To Date<i class="fa fa-asterisk"></i></label>
+                <div class="col-sm-4">
+                    @Html.TextBoxFor(a => a.SalaryToDate, "{0:yyyy-MM-dd}", new { @class = "form-control datepicker", @type = "date" })
+                    @Html.ValidationMessageFor(a => a.SalaryToDate, "", new { @class = "text text-danger" })
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <div class="col-sm-12">
+                    <button type="submit" style="float: right;" class="btn btn-success">Generate</button>
+                </div>
+            </div>*@
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/Salary.js"></script>

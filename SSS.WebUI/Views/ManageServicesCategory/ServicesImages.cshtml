@@ -1,0 +1,33 @@
+﻿@model SSS.Repo.Model.ServiceImage
+
+@{
+    ViewBag.Title = "Manage Image";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Manage Image</h2>
+
+@using (Html.BeginForm("ServicesImages", "ManageServicesCategory", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(model => model.ServiceImageId)
+
+    <div class="form-group">
+        <label class="control-label">Service Images</label>
+        @Html.DropDownListFor(a => a.ServiceId, (IEnumerable<SelectListItem>)ViewBag.ServiceImageCategory, "--Select Service--", new { @class = "form-control" })
+        @Html.ValidationMessageFor(a => a.ServiceId, "", new { @class = "text text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Title, "Title")
+        @Html.TextBoxFor(model => model.Title, new { @class = "form-control", placeholder = "Enter Title" })
+        @Html.ValidationMessageFor(model => model.Title)
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Image")
+        <input type="file" name="Image" id="Image" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/ManageServicesCategory/Index" class="btn btn-danger">Cancel</a>
+}

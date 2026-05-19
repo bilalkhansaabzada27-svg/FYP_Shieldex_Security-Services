@@ -1,0 +1,668 @@
+﻿<!--<!--@using SSS.Common
+@using System.Configuration
+@model IEnumerable<SSS.EF.UserMenuRights_Result>
+@{
+    ViewBag.Title = "Menu";
+    Layout = null;
+    Boolean showWebsiteSettigns = false;
+    Boolean showOnboard = false;
+    Boolean showManageAttednace = false;
+    Boolean showReportForms = false;
+    Boolean showReprotForms = false;
+    Boolean showSystemMessage = false;
+    Boolean showManagePatrol = false;
+    Boolean showGaurds = false;
+    Boolean showClient = false;
+    Boolean showSchedule = false;
+
+    Boolean showBillingSalary = false;
+    Boolean showItems = false;
+    Boolean showStock = false;
+    Boolean showUsers = false;
+    Boolean showConfigration = false;
+    Boolean showOfficeLocation = false;
+    Boolean showManageOrganization = false;
+
+    Boolean showMenuForGuards = false;
+    Boolean showMenuForClients = false;
+
+
+
+
+    int userType = 0;
+    if (Session[SessionKeyItems.LoginUserTypeID] != null)
+    {
+        userType = Convert.ToInt32(Session[SessionKeyItems.LoginUserTypeID]);
+    }
+
+    int GuardsTypeID = 0;
+    if (Session[SessionKeyItems.GuardsTypeID] != null)
+    {
+        GuardsTypeID = Convert.ToInt32(Session[SessionKeyItems.GuardsTypeID]);
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.SecurityGuards || GuardsTypeID == (int)EnumguardType.UnarmedSecurityGuard || GuardsTypeID == (int)EnumguardType.ArmedSecurityGaurd || GuardsTypeID == (int)EnumguardType.BodyGuard || GuardsTypeID == (int)EnumguardType.Staff)
+    {
+        showMenuForGuards = true;
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.DispatchersOrDispatchManger)
+    {
+
+        showWebsiteSettigns = true;
+
+    
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+        showConfigration = true;
+
+    }
+
+    if (GuardsTypeID == (int)EnumguardType.ShiftSupervisors)
+    {
+        showOnboard = true;
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showClient = true;
+
+    }
+
+    if (userType == (int)EnumUserTypes.Branch)
+    {
+        showOnboard = true;
+        showManageAttednace = true;
+        showReprotForms = true;
+        showSystemMessage = true;
+        showManagePatrol = true;
+        showGaurds = true;
+        showClient = true;
+        showBillingSalary = true;
+        showItems = true;
+        showStock = true;
+        showUsers = true;
+    }
+
+
+    if (userType == (int)EnumUserTypes.Organization)
+    {
+        showWebsiteSettigns = true;
+        showOfficeLocation = true;
+    }
+
+    if (userType == (int)EnumUserTypes.SuperAdmin)
+    {
+        showWebsiteSettigns = true;
+        showManageOrganization = true;
+    }
+
+}
+
+<style>
+    .btn-side {
+        padding-left: 32px !important;
+    }
+
+    hr {
+        margin: 10px 0;
+        background: #858282;
+        height: 1px;
+    }
+
+    .btn-visit {
+        display: flex;
+        justify-content: center;
+        padding: 5px 10px;
+        margin: 5px auto;
+    }
+
+    .subMenuActive {
+        display: block;
+    }
+
+    .sub {
+        display: none;
+    }
+
+    .has-sub.open .sub {
+        display: block;
+    }
+</style>
+
+<ul>-->-->
+    <!--@*<li class="">
+            <a href="/ManageClients/UpdateInformation">
+                <i class="fa fa-tachometer fa-fw"></i> <span class="menu-text">Update Information</span>
+                <span class="selected"></span>
+            </a>
+        </li>*@-->
+    <!--<!--<!--showMenuForClients This menu is designed-->
+    <!--@if (showMenuForClients)
+    {
+        <li class="">
+            <a href="~/ManageClientsLocation/Index">
+                <i class="fa fa-tachometer fa-fw"></i> <span class="menu-text">Dashboard</span>
+                <span class="selected"></span>
+            </a>
+        </li>-->-->
+
+        <!--@*<li class="">
+                <a href="~/ManageClients/UpdateInformation/">
+                    <i class="fa fa-car fa-fw"></i> <span class="menu-text">Update My Location</span>
+                    <span class="selected"></span>
+                </a>
+            </li>
+            <li class="">
+                <a href="/ManageSystemAlerts/MySystemAlerts">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">My Alerts</span>
+                    <span class="selected"></span>
+                </a>
+            </li>
+            <li class="">
+                <a href="/ManageSystemAlerts/Index">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Manage Alerts</span>
+                    <span class="selected"></span>
+                </a>
+            </li>
+            <li class="">
+                <a href="">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">View Shifts</span>
+                    <span class="selected"></span>
+                </a>
+            </li>
+
+            <li class="">
+                <a href="">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">View Attendance</span>
+                    <span class="selected"></span>
+                </a>
+            </li>*@-->
+
+    <!--<!--}-->
+
+    <!--showMenuForGuards This menu is designed-->
+    <!--@if (showMenuForGuards)
+    {
+        <li class="">
+            <a href="/ManageDashboard/SecurityGuards">
+                <i class="fa fa-tachometer fa-fw"></i> <span class="menu-text">Dashboard</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="/ManagePatrol/PatrolListforGuards">
+                <i class="fa fa-car fa-fw"></i> <span class="menu-text">My Patrols</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="">
+            <a href="/ManageAttendance/MarkAttendanceCheckInOut">
+                <i class="fa fa-calendar-check-o fa-fw"></i> <span class="menu-text"> Check-In/Out</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="~/ManageAttendance/CheckInOutHistoryReport">
+                <i class="fa fa-calendar fa-fw"></i> <span class="menu-text">My Attendance History</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="/ManageGuardsLeave/LoadScheduleDetailGuardAndClient">
+                <i class="fa fa-calendar-o fa-fw"></i> <span class="menu-text">My Schedule</span>
+                <span class="selected"></span>
+            </a>
+        </li>-->-->
+        <!--@*<li class="has-sub">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Onboarding</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="sub">
+                    <li><a class="" href="/ManageUsers/Index?create"><span class="sub-menu-text">Create Web Admin</span></a></li>
+                    <li><a class="" href="/ManageClients/Index?create"><span class="sub-menu-text">Create Client</span></a></li>
+                    <li><a class="" href="/ManageGuards/Index?create"><span class="sub-menu-text">Create Security Guards</span></a></li>
+                    <li><a class="" href="/ManageStaffV2/Index?create"><span class="sub-menu-text">Create Staff</span></a></li>
+                </ul>
+            </li>*@-->
+
+        <!--<!--<li class="">
+            <a href="/ManageSystemNotification/Index">
+                <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Your Notifications</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+        <li class="">
+            <a href="/ManageSystemAlerts/MySystemAlerts">
+                <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Send Messages</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="~/ManageSystemAlerts/MySystemAlerts">
+                <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Inbox</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="/ManageGuardsLeave/Index">
+                <i class="fa fa-calendar-o fa-fw"></i> <span class="menu-text">Apply Leave</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+        <li class="">
+            <a href="/ManageGuardsLeave/GuardsLeaveBalancesById">
+                <i class="fa fa-balance-scale fa-fw"></i> <span class="menu-text">My Leave Balance</span>
+                <span class="selected"></span>
+            </a>
+        </li>-->-->
+        <!--@*<li class="@BusinessManager.ExpanReminders(Request.Url.ToString())">
+                <a href="~/ManageReminders/Index">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Reminders</span>
+                    <span class="selected"></span>
+                </a>
+            </li>*@-->
+        <!--<!--<li class="">
+            <a href="/ManageHRPayroll/Index">
+                <i class="fa fa-calendar-o fa-fw"></i> <span class="menu-text">My Documents</span>
+                <span class="selected"></span>
+            </a>
+        </li>
+
+    }-->
+
+
+
+    <!--showGaurds This menu is designed-->
+    <!--@if (showGaurds)
+    {
+
+
+
+
+
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-user-secret fa-fw"></i> <span class="menu-text">Guards</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub" style="display: none;">
+                <li><a class="" href="/ManageGuards/Index"><span class="sub-menu-text">Guards List</span></a></li>
+                <li><a class="" href="/ManageGuardsLeave/Index"><span class="sub-menu-text">Guards Leave</span></a></li>
+                <li><a class="" href="/ManageAttendance/Index"><span class="sub-menu-text">Attendance</span></a></li>
+                <li><a class="" href="/ManageAttendance/AttendanceReport"><span class="sub-menu-text">Attendance Report</span></a></li>
+                <li><a class="" href="/ManageFiringRecords/Index"><span class="sub-menu-text">Firing Record</span></a></li>-->-->
+                <!--@*<li><a class="" href="/ManageReports/ReplacementReport"><span class="sub-menu-text">Replacement Report</span></a></li>*@
+                @*<li><a class="" href="/ManageReports/OvertimeReport"><span class="sub-menu-text">Overtime Report</span></a></li>*@-->
+                <!--<!--<li><a class="" href="/ManageGuards/LeftGuard"><span class="sub-menu-text">Left Guards</span></a></li>
+            </ul>
+        </li>
+    }-->
+
+
+    <!--showSchedule This menu is designed-->
+    <!--@if (showSchedule)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-calendar-o fa-fw"></i> <span class="menu-text">Schedule</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="/ManageScheduling/Index"><span class="sub-menu-text">Scheduling</span></a></li>
+                <li><a class="" href="/ManageReports/ScheduleGuardReport"><span class="sub-menu-text">Schedule Guards</span></a></li>
+                <li><a class="" href="/ManageReports/UnScheduleGuardReport"><span class="sub-menu-text">Un Schedule Guard</span></a></li>
+                <li><a class="" href="/ManageReports/GuardClientScheduleDetail"><span class="sub-menu-text">Guard Client Schedule</span></a></li>
+            </ul>
+        </li>
+    }-->
+
+
+    <!--showClient This menu is designed-->
+    <!--@if (showClient)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-user-circle fa-fw"></i> <span class="menu-text">Clients</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="/ManageClients/Index"><span class="sub-menu-text">Client List</span></a></li>
+                <li><a class="" href="/ManageClientsLocation/Index"><span class="sub-menu-text">Client Location</span></a></li>
+                <li><a class="" href="/ManageClientLocationShifts/Index"><span class="sub-menu-text">Client Location Shift</span></a></li>
+                <li><a class="" href="/ManageClientContract/Index"><span class="sub-menu-text">Client Contract</span></a></li>
+                <li><a class="" href="/ManageClientFeedback/Index"><span class="sub-menu-text">Client Feedback</span></a></li>
+            </ul>
+        </li>
+    }-->
+
+    <!--showBillingSalary This menu is designed-->
+    <!--@if (showBillingSalary)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-credit-card-alt fa-fw"></i> <span class="menu-text">Billing/Salary</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="/ManageBilling/Index"><span class="sub-menu-text">Billing</span></a></li>
+
+                <li><a class="" href="/ManageSalary/Index"><span class="sub-menu-text">Salary</span></a></li>
+
+            </ul>
+        </li>
+    }-->
+
+    <!--showItems This menu is designed-->
+    <!--@if (showItems)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-share-square fa-fw"></i> <span class="menu-text">Items</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub" style="display: none;">
+                <li><a class="" href="/ManageVendor/Index"><span class="sub-menu-text">Vendor</span></a></li>
+                <li><a class="" href="/ManageItemGroups/Index"><span class="sub-menu-text">Item Groups</span></a></li>
+                <li><a class="" href="/ManageItems/Index"><span class="sub-menu-text">Items List</span></a></li>
+                <li><a class="" href="/ManageMaintenanceRecord/Index"><span class="sub-menu-text">Maintenance</span></a></li>
+            </ul>
+        </li>
+    }-->
+
+
+
+    <!--showStock This menu is designed-->
+    <!--@if (showStock)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-shopping-cart fa-fw"></i> <span class="menu-text">Stock</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="/ManagePurchases/Index"><span class="sub-menu-text">Purchases</span></a></li>
+                <li><a class="" href="/ManageStockTransfer/Index"><span class="sub-menu-text">Stock Transfer</span></a></li>
+                <li><a class="" href="/ManageStockAssignment/Index"><span class="sub-menu-text">Stock Assign</span></a></li>
+                <li><a class="" href="/ManageReports/StockReport"><span class="sub-menu-text">Stock Report</span></a></li>
+            </ul>
+        </li>
+    }-->
+
+
+    <!--showReportForms This menu is designed-->
+    <!--@if (showReportForms)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-file fa-fw"></i> <span class="menu-text">Report Forms</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="~/ManageFieldSupervisorReport/Index"><span class="sub-menu-text">Field Supervisor Report</span></a></li>
+                <li><a class="" href="~/ManageIncidentReport/Index"><span class="sub-menu-text">Incident Sheet Report</span></a></li>
+                <li><a class="" href="~/ManageVehicleInspection/Index"><span class="sub-menu-text">Vehicle Inspection Report</span></a></li>
+                <li><a class="" href="~/UniformVoucher/Index"><span class="sub-menu-text"> Uniform Voucher Report</span></a></li>
+                <li><a class="" href="~/ManageEmployeeViolations/Index"><span class="sub-menu-text">Employee Violation Report</span></a></li>
+                <li><a class="" href="~/ManageSupervisorRouteSheet/AttendanceReport"><span class="sub-menu-text">Field Supervisor Route Sheet</span></a></li>
+                <li><a class="" href="~/ManageGuardsLeave/Index"><span class="sub-menu-text">Employee Leave Form</span></a></li>
+
+
+            </ul>
+        </li>
+    }-->
+
+
+
+
+
+    <!--showWebsiteSettigns This menu is designed-->
+    <!--@if (showWebsiteSettigns)
+    {
+
+        <li class="has-sub ">
+            <a href="/ManageOrganization/Index" class="btn-side-b">
+                <i class="fa fa-globe fa-fw"></i> <span class="menu-text">Manage Organization</span>
+            </a>
+        </li>
+        <li class="has-sub ">
+
+
+            <a href="javascript:;" class=" btn-side-b">
+                <i class="fa fa-gear fa-fw"></i> <span class="menu-text">Web Site Setting</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="~/ManageQuotation/Index"><span class="sub-menu-text">Customer Quotations</span></a></li>
+
+                <li><a class="" href="~/JobApplication/Index"><span class="sub-menu-text">Job Applications</span></a></li>
+                <li><a class="" href="~/ManageSubscribers/Index"><span class="sub-menu-text">Subscribers</span></a></li>
+                <li><a class="" href="~/ManageWeb_Inquiry/Index"><span class="sub-menu-text">Inquiries</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageServicesCategory/Index"><span class="sub-menu-text">Manage Services</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageBlog/Index"><span class="sub-menu-text">Blog</span></a></li>
+                <li><a class="" href="~/ManageBlogCateg/Index"><span class="sub-menu-text">Blog Category</span></a></li>
+                <li><a class="" href="~/ManageBlogComments/Index"><span class="sub-menu-text">Blog Comments</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageTestimonial/Index"><span class="sub-menu-text">Testimonials</span></a></li>
+                <li><a class="" href="~/ManageMainSlider/Index"><span class="sub-menu-text">Manage Sliders</span></a></li>
+                <li><a class="" href="~/ManageWeb_StaticPage/Index"><span class="sub-menu-text">Manage Static pages</span></a></li>
+                <hr />
+
+                <li><a class="" href="~/ManageProduct/Index"><span class="sub-menu-text">Products</span></a></li>
+                <li><a class="" href="~/ManageProductCategory/Index"><span class="sub-menu-text">Products Category</span></a></li>
+                <li><a class="" href="~/ManageProductReviews/Index"><span class="sub-menu-text">Product Reviews</span></a></li>
+            </ul>
+        </li>
+
+    }-->
+
+
+
+
+    <!--showUsers This menu is designed-->
+    <!--@if (showUsers)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Users</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="/ManageStaffV2/Index"><span class="sub-menu-text">Manage Staff</span></a></li>
+                <li><a class="" href="/ManageUsers/Index"><span class="sub-menu-text">User List</span></a></li>-->-->
+                <!--@*<li><a class="" href="/ManageUserRights/Index"><span class="sub-menu-text">User Rights</span></a></li>*@-->
+            <!--<!--</ul>
+        </li>
+    }-->
+
+
+
+    <!--showOfficeLocation This menu is designed-->
+    <!--@if (showOfficeLocation)
+    {
+        <li>
+            <a class="@BusinessManager.ExpanLocations(Request.Url.ToString())" href="~/ManageLocations/Index"><i class="fa fa-map-marker fa-fw"></i> <span class="menu-text">Office Locations</span></a>
+        </li>
+
+    }-->
+
+
+    <!--showConfigration This menu is designed-->
+
+    <!--@if (showConfigration)
+    {
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Configuration</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">-->-->
+                <!--@*<li><a class="" href="/ManageShiftType/Index"><span class="sub-menu-text">Manage Shift Type</span></a></li>*@-->
+                <!--<!--<li><a class="" href="/ManageDepartments/Index"><span class="sub-menu-text">Departments</span></a></li>
+                <li><a class="" href="/ManageDepartmentDesignation/Index"><span class="sub-menu-text">Departments Designation</span></a></li>
+                <li><a class="" href="/ManageAttendance/AutoCheckout"><span class="sub-menu-text">Force Auto Check out</span></a></li>
+
+                @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                {
+                    <li><a class="" href="ManagePoliceStation/Index"><span class="sub-menu-text">Manage Police Stations</span></a></li>
+                }
+                <li><a class="" href="/ManageAttendance/AutoCheckout"><span class="sub-menu-text">Force Auto Check out</span></a></li>
+                <li><a class="" href="~/UserLoginhistory/Index"><span class="sub-menu-text">User Logged in history</span></a></li>
+                <li><a class="" href="~/ManageUserCredentials/Index"><span class="sub-menu-text">Manage Credentials</span></a></li>
+
+            </ul>
+        </li>
+    }-->
+
+
+
+
+
+
+    <!--showManageOrganization This menu is designed-->
+
+    <!--@if (showManageOrganization)
+    {
+        <li class="has-sub ">
+
+
+            <a href="javascript:;" class=" btn-side-b">
+                <i class="fa fa-gear fa-fw"></i> <span class="menu-text">Web Site Setting</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">
+                <li><a class="" href="~/ManageQuotation/Index"><span class="sub-menu-text">Customer Quotations</span></a></li>
+
+                <li><a class="" href="~/JobApplication/Index"><span class="sub-menu-text">Job Applications</span></a></li>
+                <li><a class="" href="~/ManageSubscribers/Index"><span class="sub-menu-text">Subscribers</span></a></li>
+                <li><a class="" href="~/ManageWeb_Inquiry/Index"><span class="sub-menu-text">Inquiries</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageServicesCategory/Index"><span class="sub-menu-text">Manage Services</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageBlog/Index"><span class="sub-menu-text">Blog</span></a></li>
+                <li><a class="" href="~/ManageBlogCateg/Index"><span class="sub-menu-text">Blog Category</span></a></li>
+                <li><a class="" href="~/ManageBlogComments/Index"><span class="sub-menu-text">Blog Comments</span></a></li>
+                <hr />
+                <li><a class="" href="~/ManageTestimonial/Index"><span class="sub-menu-text">Testimonials</span></a></li>
+                <li><a class="" href="~/ManageMainSlider/Index"><span class="sub-menu-text">Manage Sliders</span></a></li>
+                <li><a class="" href="~/ManageWeb_StaticPage/Index"><span class="sub-menu-text">Manage Static pages</span></a></li>
+                <hr />
+
+                <li><a class="" href="~/ManageProduct/Index"><span class="sub-menu-text">Products</span></a></li>
+                <li><a class="" href="~/ManageProductCategory/Index"><span class="sub-menu-text">Products Category</span></a></li>
+                <li><a class="" href="~/ManageProductReviews/Index"><span class="sub-menu-text">Product Reviews</span></a></li>
+            </ul>
+        </li>-->-->
+
+
+
+        <!--@*<li class="@BusinessManager.ExpanReminders(Request.Url.ToString())">
+                <a href="~/ManageReminders/Index">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Reminders</span>
+                    <span class="selected"></span>
+                </a>
+            </li>*@-->
+        <!--<!--<li class="">
+            <a href="/ManageSystemNotification/Index">
+                <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Your Notifications</span>
+                <span class="selected"></span>
+            </a>
+        </li>-->-->
+
+
+
+
+
+        <!--@*<li class="has-sub">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Onboarding</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="sub">
+                    <li><a class="" href="/ManageUsers/Index?create"><span class="sub-menu-text">Create Web Admin</span></a></li>
+                    <li><a class="" href="/ManageClients/Index?create"><span class="sub-menu-text">Create Client</span></a></li>
+                    <li><a class="" href="/ManageGuards/Index?create"><span class="sub-menu-text">Create Security Guards</span></a></li>
+                    <li><a class="" href="/ManageStaff/Index?create"><span class="sub-menu-text">Create Staff</span></a></li>
+                </ul>
+            </li>*@-->
+
+
+
+
+
+
+
+
+        <!--<!--<li>
+            <a class="@BusinessManager.ExpanLocations(Request.Url.ToString())" href="~/ManageLocations/Index"><i class="fa fa-map-marker fa-fw"></i> <span class="menu-text">Office Locations</span></a>
+        </li>
+        <li class="has-sub">
+            <a href="javascript:;" class="">
+                <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Configuration</span>
+                <span class="arrow"></span>
+            </a>
+            <ul class="sub">-->-->
+                <!--@*<li><a class="" href="/ManageShiftType/Index"><span class="sub-menu-text">Manage Shift Type</span></a></li>*@
+                <li><a class="" href="/ManageDepartments/Index"><span class="sub-menu-text">Departments</span></a></li>
+                <li><a class="" href="/ManageDepartmentDesignation/Index"><span class="sub-menu-text">Departments Designation</span></a></li>
+                @if (SSS.Repo.GlobalSettings.CountryId() == Convert.ToInt32(EnumCountry.Pakistan))
+                {
+                    <li><a class="" href="ManagePoliceStation/Index"><span class="sub-menu-text">Manage Police Stations</span></a></li>
+                }
+                <li><a class="" href="/ManageAttendance/AutoCheckout"><span class="sub-menu-text">Force Auto Check out</span></a></li>
+                <li><a class="" href="~/UserLoginhistory/Index"><span class="sub-menu-text">User Logged in history</span></a></li>
+                <li><a class="" href="~/ManageUserCredentials/Index"><span class="sub-menu-text">Manage Credentials</span></a></li>
+
+
+            </ul>
+        </li>
+
+
+
+
+    }
+
+
+
+
+
+
+</ul>
+
+
+
+<script>
+    $(document).ready(function () {
+        // Get the current URL
+        var currentUrl = window.location.pathname.toLowerCase();
+        $('.sub a').each(function () {
+            var linkUrl = $(this).attr('href').toLowerCase();
+
+            if (currentUrl.includes(linkUrl)) {
+
+                $(this).closest('.has-sub').addClass('open');
+                $(this).closest('.has-sub').addClass('active');
+
+                $(this).closest('li').addClass('active');
+                $(this).closest('.sub').addClass('active');
+                return false;
+            }
+        });
+
+    });
+
+</script>-->-->

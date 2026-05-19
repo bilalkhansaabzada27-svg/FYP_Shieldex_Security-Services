@@ -1,0 +1,187 @@
+﻿@using SSS.Common
+@model SSS.Common.DTO.UserDTO
+@{
+    ViewBag.Title = "Crud";
+    Layout = null;
+}
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/LiveCDN/datepicker.min.css")">
+<script src="@Url.Content("~/LiveCDN/datepicker.js")"></script>
+<script src="@Url.Content("~/LiveCDN/datepicker.min.js")"></script>
+<script>
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+
+        });
+        $(".datepicker").change(function () {
+            setTimeout(function () {
+                $(".datepicker").datepicker('hide');
+                $(".datepicker").blur();
+            }, 50);
+        });
+    });
+</script>
+
+<!-- ADVANCED -->
+<div class="row">
+    <!-- BASIC -->
+    <div class="box border orange">
+        <div class="box-title">
+            <h4><i class="fa fa-bars"></i>Users</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body big">
+            @using (Html.BeginForm("Crud", "ManageUsers", FormMethod.Post, new { @name = "Crud", @id = "Crud", @class = "form-horizontal" }))
+            {
+                @Html.HiddenFor(a => a.CreatedBy)
+                @Html.HiddenFor(a => a.CreatedDate)
+                @Html.HiddenFor(a => a.IsDeleted)
+                @Html.HiddenFor(a => a.ModifiedBy)
+                @Html.HiddenFor(a => a.ModifiedDate)
+                @Html.HiddenFor(a => a.ProfileCode)
+                @Html.HiddenFor(a => a.UsersProfileType_ID)
+                @Html.HiddenFor(a => a.UsersProfile_ID)
+                @Html.HiddenFor(a => a.Organization_ID)
+                @Html.HiddenFor(a => a.Branch_ID)
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Name <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.UserName, new { @class = "form-control", @type = "text", @placeholder = "Name " })
+                        @Html.ValidationMessageFor(a => a.UserName, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Father Name</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.FatherName, new { @class = "form-control", @type = "text", @placeholder = "Father Name" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Email <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Email, new { @class = "form-control", @type = "text", @placeholder = "Email" })
+                        @Html.ValidationMessageFor(a => a.Email, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Password <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Password, new { @class = "form-control", @type = "password", @placeholder = "Password" })
+                        @Html.ValidationMessageFor(a => a.Password, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Mobile <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.MobileNumber, new { @class = "form-control", @type = "text", @placeholder = "Mobile" })
+                        @Html.ValidationMessageFor(a => a.MobileNumber, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Phone</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.Phone, new { @class = "form-control", @type = "text", @placeholder = "Phone" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Date of Birth</label>
+                    <div class="col-sm-4">
+                        <input class="form-control datepicker" value="@DateTime.Now.Date.ToString(BusinessManager.GenralDateForamt())" type="text" name="DateOfBirth" id="DateOfBirth" size="10">
+                    </div>
+
+                    <label class="col-sm-2 control-label">Gender</label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.Gender, (IEnumerable<SelectListItem>)ViewBag.Genders, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">City <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.City, new { @class = "form-control", @type = "text", @placeholder = "City" })
+                        @Html.ValidationMessageFor(a => a.City, "", new { @class = "text text-danger" })
+                    </div>
+
+                    <label class="col-sm-2 control-label">Status <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(a => a.UsersProfileStatus_ID, (IEnumerable<SelectListItem>)ViewBag.ProfileStatus, "Select", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(a => a.UsersProfileStatus_ID, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Photo <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(a => a.ProfilePhotoPosted, new { @class = "form-control", @type = "file" })
+                    </div>
+                    <div class="col-sm-6">
+                        @if (Model.UsersProfile_ID > 0)
+                        {
+                            <img src="~/Uploads/UserProfile/@Model.ProfilePhoto" id="blah" style="width:100px;height:100px" />
+                        }
+                        else
+                        {
+                            <img src="~/Images/noImage.jpg" id="blah" style="width:100px;height:100px" />
+                        }
+                        <span class="fa fa-times removeImg" style="cursor:pointer"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Address <i class="fa fa-asterisk"></i></label>
+                    <div class="col-sm-10">
+                        @Html.TextAreaFor(a => a.Address, new { @class = "form-control", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.Address, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">About</label>
+                    <div class="col-sm-10">
+                        @Html.TextAreaFor(a => a.Note, new { @class = "form-control", @type = "text" })
+                        @Html.ValidationMessageFor(a => a.Note, "", new { @class = "text text-danger" })
+                    </div>
+                </div>
+                <div class="form-group pull-right">
+                    <div class="col-sm-12">
+                        <button type="submit" class="btn btn-success">Save</button>
+                        <button type="button" onclick="Bind()" class="btn btn-danger">Cancel</button>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                </div>
+
+            }
+        </div>
+    </div>
+    <!-- /BASIC -->
+</div>
+<!-- /ADVANCED -->
+<!-- CKEDITOR -->
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.js"></script>
+<script src="~/Scripts/CommonScripts/User.js"></script>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#blah').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#ProfilePhotoPosted").change(function () {
+        readURL(this);
+    });
+    $(".removeImg").on("click", function () {
+        $('#blah').attr('src', "#");
+        $('#imgInp').val("");
+        $('#blah').attr('src', "../../Images/noImage.jpg");
+
+    })
+</script>

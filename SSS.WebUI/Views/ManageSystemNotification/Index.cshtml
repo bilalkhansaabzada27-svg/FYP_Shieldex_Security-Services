@@ -1,0 +1,150 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.Repo.AdminDTO.SystemNotificationDTO>
+@using System.Text.RegularExpressions;
+@using System.Configuration
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int usertypeID = 0;
+    if (Session[SessionKeyItems.LoginUserTypeID] != null)
+    {
+        usertypeID = Convert.ToInt32(Session[SessionKeyItems.LoginUserTypeID]);
+    }
+    int loginuserTypeid = CookieHandler.LoginUserTypeID;
+}
+
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+<div class="col-sm-12">
+    <div class="page-header">
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">System Notifications</a>
+            </li>
+            <li>Notifications List</li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Notifications</h3>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Your Notifications</h4>
+            <div class="tools hidden-xs">
+                @if (loginuserTypeid == (int)EnumUserTypes.SuperAdmin || loginuserTypeid == (int)EnumUserTypes.Client)
+                {
+                    <a href="/ManageSystemNotification/Create" onclick="Crud(0)">
+                        <i class="fa fa-user-plus"> Create New Notification </i>
+                    </a>
+                }
+
+                <a href="javascript:;" class="reload">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <!--<tr>
+
+                        <th>Created Date</th>
+                        <th>Message</th>-->
+                    @*<th>Assign to user</th>*@
+
+
+                    <!--</tr>-->
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+
+                            <div class="notification-list">
+                                <div class="notification-item">
+                                    <div class="notification-header date_time">
+                                        <div class="user-name">@item.UserName </div>
+                                        <div class="date-time ">@BusinessManager.GetPostedTime(item.CreateDateTime)</div>
+                                    </div>
+                                    <div class="notification-message">
+                                        @item.Message
+                                    </div>
+                                </div>
+
+                            </div>
+                            @*<td>@item.AssignedToUserId</td>*@
+
+
+                            @*<td><a href="/ManageSystemNotification/Create/@item.SystemNotificationID">Edit</a></td>*@
+                        </tr>
+
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<style>
+
+
+    .notification-list {
+        max-width: 100%;
+        margin: 20px auto;
+        padding: 10px;
+        background-color: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+
+    .notification-item {
+        border-bottom: 1px solid #e0e0e0;
+        padding: 15px 0;
+    }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .user-name {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .date-time {
+        color: #888;
+        font-size: 13px;
+    }
+
+    .notification-message {
+        font-size: 15px;
+        color: #555;
+        line-height: 1.4;
+    }
+
+    .date_time {
+        display: flex;
+        justify-content: space-between;
+    }
+</style>

@@ -1,0 +1,424 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<style>
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        background-color: #333;
+        color: white;
+        position: fixed;
+        top: 0;
+        left: 0;
+        overflow-y: auto;
+        transition: width 0.3s;
+    }
+
+    .sidebar-header {
+        font-size: 24px;
+        text-align: center;
+        padding: 15px;
+        background-color: #444;
+        border-bottom: 1px solid #555;
+    }
+
+    .menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .menu-item {
+        border-bottom: 1px solid #555;
+    }
+
+        .menu-item > a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: black;
+            transition: background 0.3s;
+        }
+
+            .menu-item > a:hover {
+                background-color: #555;
+            }
+
+    .submenu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s;
+    }
+
+        .submenu a {
+            display: block;
+            padding: 15px;
+            padding-left: 30px;
+            text-decoration: none;
+            color: #ccc;
+            background-color: #444;
+            transition: background 0.3s;
+        }
+
+            .submenu a:hover {
+                background-color: #555;
+            }
+
+    .menu-item:hover .submenu {
+        max-height: 300px; /* Adjust based on your needs */
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+</style>
+
+
+<div class="row">
+
+    <h2>Sub Menu Links</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sub Menu</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Accounts List</td>
+                <td><a href="/ManageAccounts/Index">Accounts List</a></td>
+            </tr>
+            <tr>
+                <td>Lookup Configurations</td>
+                <td><a href="/ManageShiftType">Lookup Configurations</a></td>
+            </tr>
+            <tr>
+                <td>Opening Balance</td>
+                <td><a href="/ManageOpeningBalance/Index">Opening Balance</a></td>
+            </tr>
+            <tr>
+                <td>General Entry</td>
+                <td><a href="/ManageVouchers/Index">General Entry</a></td>
+            </tr>
+            <tr>
+                <td>Ledger</td>
+                <td><a href="/ManageLedger/Crud">Ledger</a></td>
+            </tr>
+            <tr>
+                <td>Trail Balance</td>
+                <td><a href="/ManageReports/TrailBalance">Trail Balance</a></td>
+            </tr>
+            <tr>
+                <td>Billing</td>
+                <td><a href="/ManageBilling/Index">Billing</a></td>
+            </tr>
+            <tr>
+                <td>Salary</td>
+                <td><a href="/ManageSalary/Index">Salary</a></td>
+            </tr>
+            <tr>
+                <td>Client List</td>
+                <td><a href="/ManageClients/Index">Client List</a></td>
+            </tr>
+            <tr>
+                <td>Client Contract</td>
+                <td><a href="/ManageClientContract/Index">Client Contract</a></td>
+            </tr>
+            <tr>
+                <td>Client Feedback</td>
+                <td><a href="/ManageClientFeedback/Index">Client Feedback</a></td>
+            </tr>
+            <tr>
+                <td>Guards List</td>
+                <td><a href="/ManageGuards/Index">Guards List</a></td>
+            </tr>
+            <tr>
+                <td>Guards Leave</td>
+                <td><a href="/ManageGuardsLeave/Index">Guards Leave</a></td>
+            </tr>
+            <tr>
+                <td>Attendance</td>
+                <td><a href="/ManageAttendance/Index">Attendance</a></td>
+            </tr>
+            <tr>
+                <td>Attendance Report</td>
+                <td><a href="/ManageAttendance/AttendanceReport">Attendance Report</a></td>
+            </tr>
+            <tr>
+                <td>Firing Record</td>
+                <td><a href="/ManageFiringRecords/Index">Firing Record</a></td>
+            </tr>
+            <tr>
+                <td>Replacement Report</td>
+                <td><a href="/ManageReports/ReplacementReport">Replacement Report</a></td>
+            </tr>
+            <tr>
+                <td>Overtime Report</td>
+                <td><a href="/ManageReports/OvertimeReport">Overtime Report</a></td>
+            </tr>
+            <tr>
+                <td>Left Guards</td>
+                <td><a href="/ManageGuards/LeftGuard">Left Guards</a></td>
+            </tr>
+            <tr>
+                <td>Check In/Out</td>
+                <td><a href="/ManageAttendance/MarkAttendanceCheckInOut">Check In/Out</a></td>
+            </tr>
+            <tr>
+                <td>Check In/Out History Report</td>
+                <td><a href="/ManageAttendance/CheckInOutHistoryReport">Check In/Out History Report</a></td>
+            </tr>
+            <tr>
+                <td>Auto Checkout</td>
+                <td><a href="/ManageAttendance/AutoCheckout">Auto Checkout</a></td>
+            </tr>
+            <tr>
+                <td>Change Guards Shift</td>
+                <td><a href="/ManageAttendance/ChangeGuardsShift">Change Guards Shift</a></td>
+            </tr>
+            <tr>
+                <td>Guards Leave Balance</td>
+                <td><a href="/ManageGuardsLeave/GuardsLeaveBalances">Guards Leave Balance</a></td>
+            </tr>
+            <tr>
+                <td>Manage Guards Shifts</td>
+                <td><a href="/ManageGuardsLeave/ManageGuardsShifts">Manage Guards Shifts</a></td>
+            </tr>
+            <tr>
+                <td>Manage Guard Leaves</td>
+                <td><a href="/ManageGuardsLeave/GuardsLeaveBalancesById">Manage Guard Leaves</a></td>
+            </tr>
+            <tr>
+                <td>Vendor</td>
+                <td><a href="/ManageVendor/Index">Vendor</a></td>
+            </tr>
+            <tr>
+                <td>Item Groups</td>
+                <td><a href="/ManageItemGroups/Index">Item Groups</a></td>
+            </tr>
+            <tr>
+                <td>Items List</td>
+                <td><a href="/ManageItems/Index">Items List</a></td>
+            </tr>
+            <tr>
+                <td>Maintenance</td>
+                <td><a href="/ManageMaintenanceRecord/Index">Maintenance</a></td>
+            </tr>
+            <tr>
+                <td>Scheduling</td>
+                <td><a href="/ManageScheduling/Index">Scheduling</a></td>
+            </tr>
+            <tr>
+                <td>Schedule Guards</td>
+                <td><a href="/ManageReports/ScheduleGuardReport">Schedule Guards</a></td>
+            </tr>
+            <tr>
+                <td>Un Schedule Guard</td>
+                <td><a href="/ManageReports/UnScheduleGuardReport">Un Schedule Guard</a></td>
+            </tr>
+            <tr>
+                <td>Guard Client Schedule</td>
+                <td><a href="/ManageReports/GuardClientScheduleDetail">Guard Client Schedule</a></td>
+            </tr>
+            <tr>
+                <td>Purchases</td>
+                <td><a href="/ManagePurchases/Index">Purchases</a></td>
+            </tr>
+            <tr>
+                <td>Stock Transfer</td>
+                <td><a href="/ManageStockTransfer/Index">Stock Transfer</a></td>
+            </tr>
+            <tr>
+                <td>Stock Assign</td>
+                <td><a href="/ManageStockAssignment/Index">Stock Assign</a></td>
+            </tr>
+            <tr>
+                <td>Stock Report</td>
+                <td><a href="/ManageReports/StockReport">Stock Report</a></td>
+            </tr>
+
+            <tr>
+                <td>Departments</td>
+                <td><a href="/ManageDepartments/Index">Departments</a></td>
+            </tr>
+            <tr>
+                <td>New Website</td>
+                <td><a href="/HomeGreen/Index">New Website</a></td>
+            </tr>
+            <tr>
+                <td>Old Website</td>
+                <td><a href="/Home/Index">Old Website</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <ul class="menu">
+            <li class="menu-item">
+                <a class="" href="~/ManageQuotation/Index"><span class="sub-menu-text">Customer Quotations</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/JobApplication/Index"><span class="sub-menu-text">Job Applications</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageSubscribers/Index"><span class="sub-menu-text">Subscribers</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageWeb_Inquiry/Index"><span class="sub-menu-text">Inquires</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageServicesCategory/Index"><span class="sub-menu-text">Manage Services</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageBlog/Index"><span class="sub-menu-text">Blog</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageBlogCateg/Index"><span class="sub-menu-text">Blog Category</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageBlogComments/Index"><span class="sub-menu-text">Blog Comments</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageTestimonial/Index"><span class="sub-menu-text">Testimonials</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageMainSlider/Index"><span class="sub-menu-text">Manage Sliders</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageWeb_StaticPage/Index"><span class="sub-menu-text">Manage Static pages</span></a>
+            </li>
+           
+           
+        </ul>
+    </div>
+
+    <div class="col-md-4">
+        <ul class="menu">
+            <li class="menu-item">
+                <a class="" href="~/ManageProduct/Index"><span class="sub-menu-text">Products</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageProductCategory/Index"><span class="sub-menu-text">Products Category</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageProductReviews/Index"><span class="sub-menu-text">Product Reviews</span></a>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Onboarding</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="" href="/ManageUsers/Index?create"><span class="sub-menu-text">Create Web Admin</span></a></li>
+                    <li><a class="" href="/ManageClients/Index?create"><span class="sub-menu-text">Create Client</span></a></li>
+                    <li><a class="" href="/ManageGuards/Index?create"><span class="sub-menu-text">Create Security Guards</span></a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a href="/ManageShiftType">
+                    <i class="fa fa-adjust"></i> <span class="menu-text">Lookup Configurations</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="~/ManageReminders/Index">
+                    <i class="fa fa-bell fa-fw"></i> <span class="menu-text">Reminders</span>
+                    <span class="selected"></span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Onboarding</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="" href="/ManageUsers/Index?create"><span class="sub-menu-text">Create Web Admin</span></a></li>
+                    <li><a class="" href="/ManageClients/Index?create"><span class="sub-menu-text">Create Client</span></a></li>
+                    <li><a class="" href="/ManageGuards/Index?create"><span class="sub-menu-text">Create Security Guards</span></a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">
+                <a href="/ManageShiftType">
+                    <i class="fa fa-adjust"></i> <span class="menu-text">Lookup Configurations</span>
+                </a>
+            </li>
+            
+
+            <li class="menu-item">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">SystemAlerts</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="" href="~/ManageSystemAlerts/Index"><span class="sub-menu-text">Manage System Alerts</span></a></li>
+
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Users</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="" href="~/ManageSystemAlerts/Index"><span class="sub-menu-text">Manage System Alerts</span></a></li>
+                    <li><a class="" href="~/ManageUsers/Index"><span class="sub-menu-text">User List</span></a></li>
+                    <li><a class="" href="~/ManageUserRights/Index"><span class="sub-menu-text">User Rights</span></a></li>
+                </ul>
+            </li>
+           
+
+
+
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <ul class="menu">
+
+            <li class="menu-item">
+                <a class="" href="~/ManageLocations/Index"><span class="sub-menu-text">Statement Sheet Report</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageOrganization/Index"><span class="sub-menu-text">Statement Sheet Report</span></a>
+            </li>
+            <li class="menu-item">
+                <a class="" href="~/ManageSystemAlerts/MySystemAlerts"><span class="sub-menu-text">My Alerts</span></a>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:;" class="">
+                    <i class="fa fa-user-plus fa-fw"></i> <span class="menu-text">Reports</span>
+                    <span class="arrow"></span>
+                </a>
+                <ul class="submenu">
+                    <li><a class="" href="~/ManageSupervisor/FieldSupervisorReport" target="_blank"><span class="sub-menu-text">Field Supervisor Report</span></a></li>
+                    <li><a class="" href="~/ManageFieldSupervisorRouteSheet/SupervisorRouteSheet" target="_blank"><span class="sub-menu-text">Field Supervisor Route Sheet</span></a></li>
+                    <li><a class="" href="~/ManageEmployeeNotificationLeave/EmployeeLeaveForm"><span class="sub-menu-text">Employee Leave Form</span></a></li>
+                    <li><a class="" href="~/ManageEmployeeNotificationLeave/EmployeeLeaveForm"><span class="sub-menu-text">Employee Violation Report</span></a></li>
+                    <li><a class="" href="~/ManageLeave/EmployeeViolationNotice"><span class="sub-menu-text">Vehicle Inspection Report</span></a></li>
+                    <li><a class="" href="~/ManageIncident/IncidentSheet"><span class="sub-menu-text">Incident Sheet Report</span></a></li>
+                    <li><a class="" href="~/ManageLeave/Index"><span class="sub-menu-text">Approved/Disapproved Report</span></a></li>
+                    <li><a class="" href="~/ManageLeave/EmployeeViolationNotice"><span class="sub-menu-text">Employee Violation Notice</span></a></li>
+                    <li><a class="" href="~/ManageLeave/uniformvocher"><span class="sub-menu-text">Uniform Vocher Report</span></a></li>
+                    <li><a class="" href="~/ManageLeave/statementsheet"><span class="sub-menu-text">Statement Sheet Report</span></a></li>
+                    <li><a class="" href="~/ManageLeave/uniformvocher"><span class="sub-menu-text">Uniform Report</span></a></li>
+
+
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>

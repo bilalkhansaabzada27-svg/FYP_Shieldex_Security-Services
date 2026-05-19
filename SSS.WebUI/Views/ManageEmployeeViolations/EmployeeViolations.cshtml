@@ -1,0 +1,79 @@
+﻿@model IEnumerable<SSS.Repo.Model.EmployeeViolations>
+@{
+    ViewBag.Title = "EmployeeViolations";
+}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script src="~/Scripts/CommonScripts/Guards.js"></script>
+
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">My Violations</a>
+            </li>
+            <li>Violations List</li>
+        </ul>
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Violations</h3>
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>My Violations</h4>
+           
+        </div>
+        <div id="dialog" title="Basic dialog" style="display:none;">
+            <input class="form-control dateUnSch" type="date" name="dateUnSch" id="dateUnSch" size="10">
+            <input type="hidden" id="SelectedGuardId">
+            <input class="btn btn-success" value="Save" type="button" onclick="SaveExitGuard()" />
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Client Name with Shift</th>
+                        <th>Priority 1</th>
+                        <th>Priority 2</th>
+                        <th>Priority 3</th>
+                        <th>Supervisor Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+
+                        <tr class="gradeX">
+                            <td>@item.EmployeeName</td>
+                            <td>@item.clientNameWithShift</td>
+                            <td>@item.Priority_One</td>
+                            <td>@item.Priority_Two</td>
+                            <td>@item.Priority_Three</td>
+                            <td>@item.SupervisorName</td>
+                        </tr>
+                        <tr>
+                            <th colspan="1">Description</th>
+                            <td colspan="7">@item.Description</td>
+                        </tr>
+                    }
+
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+

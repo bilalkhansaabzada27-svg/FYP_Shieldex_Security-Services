@@ -1,0 +1,223 @@
+﻿@using SSS.Common
+@model SSS.Repo.Model.FUNERAL_LEAVE
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<script src="~/Content/ckeditor/ckeditor.js"></script>
+
+<div class="col-sm-12">
+    <div class="page-header">
+        <!-- STYLER -->
+        <!-- /STYLER -->
+        <!-- BREADCRUMBS -->
+        <ul class="breadcrumb">
+            <li>
+                <i class="fa fa-home"></i>
+                <a href="/ManageDashboard">Home</a>
+            </li>
+            <li>
+                <a href="#">FUNERAL_LEAVE Report</a>
+            </li>
+            <li>FUNERAL_LEAVE Report</li>
+        </ul>
+        <!-- /BREADCRUMBS -->
+        <div class="clearfix">
+            <h3 class="content-title pull-left">Create FUNERAL_LEAVE Report</h3>
+        </div>
+
+    </div>
+</div>
+
+<div class="box border primary">
+    <div class="box-title">
+        <h4><i class="fa fa-bars"></i>Add FUNERAL_LEAVE Report</h4>
+        <div class="tools hidden-xs">
+            <a href="#box-config" data-toggle="modal" class="config">
+                <i class="fa fa-cog"></i>
+            </a>
+            <a href="javascript:;" class="reload">
+                <i class="fa fa-refresh"></i>
+            </a>
+            <a href="javascript:;" class="collapse">
+                <i class="fa fa-chevron-up"></i>
+            </a>
+            <a href="javascript:;" class="remove">
+                <i class="fa fa-times"></i>
+            </a>
+        </div>
+    </div>
+    <div class="box-body big">
+
+        @using (Html.BeginForm("Create", "ManageLeave", FormMethod.Post, new { @class = "form-horizontal", @name = "Create", @id = "Create", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(a => a.GuardsLeaveId)
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Office Name<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.OfficeName, new { @class = "form-control", @type = "text", @placeholder = "Office Name", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.OfficeName, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Employee Number<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.EmployeeNumber, new { @class = "form-control", @type = "number", @placeholder = "Employee Number", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.EmployeeNumber, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Home Phone<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.HomePhone, new { @class = "form-control", @type = "number", @placeholder = "Home Phone", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.HomePhone, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Cell Number<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.CellNumber, new { @class = "form-control", @type = "number", @placeholder = "Cell Number", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.CellNumber, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Site Name<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.SiteName, new { @class = "form-control", @type = "text", @placeholder = "Site Name", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.SiteName, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Post<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.Post, new { @class = "form-control", @type = "text", @placeholder = "Post", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.Post, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                <div class="col-sm-10">
+                    <label class="control-label">Location Address <i class="fa fa-asterisk"></i></label>
+                    @Html.TextAreaFor(a => a.LocationAddress, new { @class = "form-control", @type = "text", @placeholder = "Address" })
+                    @Html.ValidationMessageFor(a => a.LocationAddress, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Last Normal Working Day<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.LastNormalWorkingDay, new { @class = "form-control", @type = "text", @placeholder = "Last Normal Working Day", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.LastNormalWorkingDay, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Leave Day<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.LeaveDay, new { @class = "form-control", @type = "text", @placeholder = "Leave Day", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.LeaveDay, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Returned Date<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.ReturnedDate, new { @class = "form-control", @type = "date", @placeholder = "Returned Date", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.ReturnedDate, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">First Date Report On Date<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.FirstDateReportOnDate, new { @class = "form-control", @type = "date", @placeholder = "First Date Report On Date", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.FirstDateReportOnDate, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Security Officer Signature<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.SecurityOfficerSignature, new { @class = "form-control", @type = "text", @placeholder = "Security Officer Signature", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.SecurityOfficerSignature, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Security Date<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.SecurityOfficerDate, new { @class = "form-control", @type = "Date", @placeholder = "Date", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.SecurityOfficerDate, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-sm-6">
+                    <label class="control-label">Operation Contract Manager<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.OperationContractManager, new { @class = "form-control", @type = "text", @placeholder = "Operation Contract Manager", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.OperationContractManager, "", new { @class = "text text-danger" })
+                </div>
+
+                <div class="col-sm-6">
+                    <label class="control-label">Operation Contract Date<i class="fa fa-asterisk"></i></label>
+                    @Html.TextBoxFor(a => a.OperationContractDate, new { @class = "form-control", @type = "date", @placeholder = "Date", @maxlength = "40" })
+                    @Html.ValidationMessageFor(a => a.OperationContractDate, "", new { @class = "text text-danger" })
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div class="form-group pull-right">
+                <button type="submit" class="btn btn-success">Save</button>
+                <a href="/ManageVehicleInspection/Index" class="btn btn-danger">Cancel</a>
+            </div>
+            <div class="form-group">
+
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    // Replace the <textarea id="editor1"> with a CKEditor
+    // instance, using default configuration.
+    CKEDITOR.replace('editor1');
+</script>
+<style>
+    .seo-form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .seo-form .form-group .col-sm-6 {
+            width: 50%;
+        }
+
+        .seo-form textarea {
+            width: calc(100% - 12px); /* Adjust as needed */
+        }
+
+    .page_key {
+        width: 453px;
+    }
+</style>

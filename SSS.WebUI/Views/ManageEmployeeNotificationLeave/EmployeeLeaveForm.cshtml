@@ -1,0 +1,150 @@
+﻿@model SSS.Common.DTO.GuardLeaveDTO
+@{
+    ViewBag.Title = "EmployeeLeaveForm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="//netdna.bootstrapcdn.com/bootstrap/3.1.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.1.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+
+
+<style>
+    table, th, td ,tr {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+
+    td {
+        width: 12%;
+    }
+</style>
+
+<div class="container mt-3">
+
+    <div class="row">
+        <div class=" filterable">
+            <h2><b>Employee Notification of my intension to use earned safe or sick leave </b></h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <td colspan="12" style="background-color:black; color:white;"> For Employee Use</td>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>Data Request Made:</td>
+                        <td></td>
+                        <td>Location:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Employee Name: @Model.GuardName</td>
+                        <td></td>
+                        <td>	Employee ID: @Model.Guards_ID</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Department/Group:</td>
+                        <td></td>
+                        <td>Manager/Supervisor:	</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="12"> I am notifying you of my intension to use earned safe or sick leave on the following date(s) and time(s):</td>
+                    </tr>
+                <tbody>
+
+                    <tr>
+                        <td>Date:</td>
+                        <td></td>
+                        <td><input type="checkbox" name="checkbox2">Full Day Shift:</td>
+                        <td><input type="checkbox" name="checkbox2">From__:__ am/pm.   To__:__am/pm.</td>
+                    </tr>
+                    <tr>
+                        <td>Date:</td>
+                        <td></td>
+                        <td><input type="checkbox" name="checkbox2">Full Day Shift:</td>
+                        <td><input type="checkbox" name="checkbox2">From__:__ am/pm.   To__:__am/pm.</td>
+                    </tr>
+                    <tr>
+                        <td>Date:</td>
+                        <td></td>
+                        <td><input type="checkbox" name="checkbox2">Full Day Shift:</td>
+                        <td><input type="checkbox" name="checkbox2">From__:__ am/pm.   To__:__am/pm.</td>
+                    </tr>
+                    <tr>
+                        <td>Date:</td>
+                        <td></td>
+                        <td><input type="checkbox" name="checkbox2">Full Day Shift:</td>
+                        <td><input type="checkbox" name="checkbox2">From__:__ am/pm.   To__:__am/pm.</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            Signature Of Employee:
+                        </td>
+                        <td colspan="2">
+                            Date:
+                        </td>
+                    <tr>
+                    <tr>
+                        <td colspan="12">
+                            <b>Important Information:</b><p>
+                                <b>AUTHORIZED USES:</b> Under New York City's Eamed Safe and Sick Time Act (Paid Safe and Sick Leave Law), you are permitted to use eamed safe and sick leave for absence from work due to <b>(1)</b> need for preventive medical care; <b>(2)</b> mental or physical illness, injury, or health condition; <b>(3)</b> need for medical diagnosis, care, or treatment of a mental or physical llness, injury, or health condition for yourself or for a family member; <b>(4)</b> need for assistance when you or a family member may be the victim of any act or threat of domestic violence or unwanted sexual contact, stalking, or human trafficking. Your employer may discipline you, including dismissal from employment, if you use eamed safe and sick leave for a purpose other than those authorized by the Paid Safe and Sick Leave Law.<br>
+                                <b>ADVANCE NOTICE:</b> If your need for safe or sick leave is foreseeable, your employer can require up to seven <b>(7)</b> days reasonable advance notice, in writing, of your intention to use safe or sick leave. Your employer's requirement for advance notice must be provided in written safe and sick leave policies.<br>
+                                ⚫<b> MINIMUM INCREMENT:</b> The Paid Safe and Sick Leave Law allows your employer to set a reasonable minimum increment for the use of safe and sick leave, but this minimum cannot be more than four <b>(4)</b> hours per day unless otherwise permitted by state or federal law. Your employer's minimum increment must be provided in written safe and sick leave policies.<br>
+                                <b>.DOCUMENTATION:</b> After you use more than three <b>(3)</b> consecutive workdays of safe or sick leave, your employer may require documentation signed by <b>(1)</b> a licensed health care provider for use of sick leave; or <b> (2)</b> reasonable documentation from social service provider, attorney, court, law enforcement, clergy member, or notarized letter by you indicating the need for safe leave. Your employer cannot ask you for the reason why you are using safe or sick leave, except as required by other state or federal laws. Your employer's requirements and procedures for submitting documentation must be provided in written safe and sick leave policies.<br>
+                                <b>FINDING A REPLACEMENT:</b> The Paid Safe and Sick Leave Law prohibits your employer from requiring you to search for or find a replacement employee for the hours you are scheduled to work and plan to use safe or sick leave.<br>
+                                <b>RETALIATION PROHIBITED:</b> The Paid Safe and Sick Leave Law prohibits your employer from taking negative actions against you for requesting safe or sick leave, using safe or sick leave, or attempting to exercise any other rights protected by the Paid Safe and Sick Leave Law. If you believe your employer has taken unlawful retaliatory action against you, you may file a complaint with the New York City Department of Consumer Affairs online at nyc.gov/dca or by calling 311.
+                            </p>
+                        </td>
+                    </tr>
+
+
+
+                </tbody>
+
+            </table>
+
+            <table class="Table" style="margin: 35px 0px 0px 0px">
+                <thead>
+                    <tr>
+                        <td colspan="12" style="background-color:black; color:white;"> For Employee Use Only</td>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>Minimum Increment:</td>
+
+                        <td><input type="checkbox" name="checkbox2">Required:</td>
+                        <td><input type="checkbox" name="checkbox2">Not Applicable:</td>
+                        <td>Date Returned to Work:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Documentation:</td>
+
+                        <td><input type="checkbox" name="checkbox2">Required:</td>
+                        <td><input type="checkbox" name="checkbox2">Not Applicable:</td>
+                        <td>	Date Documentation provided:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td colspan="1">Pay Authorized by:</td>
+                        <td colspan="2"></td>
+                        <td colspan="1">Date paid:	</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="12">
+                            <b>Provide a copy of this Completed Form to the employee Named above.</b>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

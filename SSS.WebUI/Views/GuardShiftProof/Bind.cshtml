@@ -1,0 +1,120 @@
+﻿@using SSS.Common
+@using SSS.WebUI.Security
+@model IEnumerable<SSS.Repo.Model.GuardShiftProof>
+@{
+    ViewBag.Title = "Bind";
+    Layout = null;
+}
+<style>
+    .bg-warning {
+        background-color: #d2b71a !important;
+    }
+
+    .bg-success {
+        background-color: #a8bc7b !important;
+    }
+
+    .bg-danger {
+        background-color: #d9534f !important;
+    }
+
+    .big {
+        padding: 35px 35px 55px !important;
+    }
+
+    .leave-btn {
+        display: inline-block;
+        padding: 0px 10px;
+        background-color: white;
+        color: black !important;
+        border: 1px solid lightgray;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 500;
+        text-align: center;
+        text-decoration: none;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .leave-btn:hover {
+            background-color: #f0f0f0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+    .text-black {
+        color: black !important;
+    }
+
+    .box.border.purple > .box-title .tools > a :hover {
+        color: black !important;
+        opacity: 1 !important;
+    }
+
+    .box.border.purple > .box-title .tools > a {
+        color: black !important;
+    }
+</style>
+<script src="~/Scripts/CommonScripts/GuardShiftProof.js"></script>
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title d-flex">
+            <h4><i class="fa fa-table"></i> Guards Shift Proof</h4>
+            <div class="tools hidden-xs">
+                <a href="javascript:void(0);" class="leave-btn" onclick="CrudShiftProof(0)">
+                    <i class="fa fa-user-plus text-black"> Create Guard Shift Proof </i>
+                </a>
+            </div>
+        </div>
+        <div class="box-body">
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>GuardID</th>
+                        <th>ShiftID</th>
+                        <th>Picture URL</th>
+                        <th>Upload TImestamp</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
+                        <th>Proof Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>
+                              <a href="javascript:void(0);" onclick="CrudShiftProof(@item.ShiftProofID)" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                            </td>
+                            <td>@item.GuardID</td>
+                            <td>@item.ShiftID</td>
+                            <td>@item.PictureURL</td>
+                            <td>@item.UploadTimestamp</td>
+                            <td>@item.Latitude</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.ProofStatus</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>
+<!-- /EXPORT TABLES -->
+
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+        });
+    });
+</script>

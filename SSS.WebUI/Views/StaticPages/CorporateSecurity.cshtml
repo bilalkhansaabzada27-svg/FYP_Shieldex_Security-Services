@@ -1,0 +1,365 @@
+﻿
+@{
+    ViewBag.Title = "CorporateSecurity";
+}
+<style>
+    .row-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        /*            max-width: 1000px;
+        */ margin: 40px auto;
+/*        padding: 20px;
+*/    }
+
+    .card-seconds {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-align: center;
+    }
+
+        .card-seconds:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+        .card-seconds .Heads p {
+            font-size: 16px;
+            color: #374151;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0;
+        }
+    @@media only screen and (max-width: 768px) {
+        .solutions-retail {
+        margin-left:0px !important;
+        }
+    }
+</style>
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Security Services</title>
+    <style>
+        /*body {
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    line-height: 1.6;
+                }
+        */
+        .hero {
+            padding: 100px 20px;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        .hero {
+            background: linear-gradient(to right, #ea580c, #9a3412);
+            color: white;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+            }
+
+        .intro, .insider, .why-choose {
+            max-width: 1100px;
+            margin: auto;
+            color: #374151;
+        }
+
+        .services {
+            background: #f9fafb;
+        }
+
+            .services .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+            .card i {
+                font-size: 40px;
+                color: #c2410c;
+                margin-bottom: 25px;
+                margin-top: 25px;
+            }
+
+        .why-choose ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .why-choose li {
+            margin-bottom: 10px;
+        }
+
+        .cta {
+            background: #f8b604;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+            padding-bottom: 70px;
+        }
+
+            .cta button {
+                background: white;
+                color: #f8b604;
+                padding: 15px 30px;
+                font-size: 16px;
+                border: none;
+                border-radius: 12px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+
+        .retail-points {
+            text-align: center;
+        }
+
+        .cta button:hover {
+            background: #f3f4f6;
+        }
+
+        .solutions-retail {
+            text-align: center;
+            max-width: 1100px;
+            margin-left: 100px;
+        }
+
+        .quote-box {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #f9fafb;
+            border-left: 6px solid #f8b604;
+            border-radius: 8px;
+            font-style: italic;
+            color: #374151;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+            .quote-box::before {
+                content: "“";
+                font-size: 50px;
+                color: #f8b604;
+                position: absolute;
+                top: 10px;
+                left: 15px;
+                font-weight: bold;
+            }
+
+            .quote-box span {
+                display: block;
+                margin-top: 10px;
+                font-weight: bold;
+                color: #111827;
+            }
+
+        .intro h2 {
+            text-align: center;
+        }
+
+        .insider h2 {
+            text-align: center;
+        }
+
+        .Crisis {
+            text-align: center;
+        }
+
+        .below-crisis {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .above-crisri {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+    <style>
+        .cleaning-mini-banner {
+            height: 262px !important;
+        }
+        @@media only screen and (max-width: 768px) {
+            .Crisis {
+                font-size:13px !important;
+            }
+        }
+    </style>
+</head>
+@*<body>*@
+<!-- Hero Section -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Corporate Security</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">Home</a> / Corporate Security
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<section class="hero">
+        <h1>Retail Security Services</h1>
+        <p>Protecting your business, customers, and bottom line with trained retail security professionals.</p>
+    </section>*@
+
+<!-- Intro -->
+<section class="intro">
+    <h2>The Role of Corporate Security Guards</h2>
+    <p>
+        Corporate security is more than just standing watch—it’s about creating a protective environment where people feel safe and businesses operate without disruption. Our trained professionals deter potential risks, protect physical assets, and serve as the first line of defense against threats such as:
+    </p>
+    <div class="row-cards">
+        <div class="card-seconds">
+            <div class="Heads">
+                <p>Theft and vandalism</p>
+            </div>
+        </div>
+        <div class="card-seconds">
+            <div class="Heads">
+                <p>Unauthorized access to restricted areas</p>
+            </div>
+        </div><div class="card-seconds">
+            <div class="Heads">
+                <p>Corporate espionage</p>
+            </div>
+        </div><div class="card-seconds">
+            <div class="Heads">
+                <p>Workplace violence or disruptions</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Services -->
+<section class="services">
+    <h2 style="text-align:center;">Evolving with Today’s Business Needs</h2>
+
+    <p class="solutions-retail">Security challenges have evolved dramatically over the years. While traditional measures once focused solely on guarding property, today’s corporate environment demands comprehensive protection strategies.</p>
+    <div class="grid">
+        <div class="card">
+            <i class="fa-solid fa-eye" style="color: #f8b604; "></i>
+            @*<h3>Customer Observation</h3>*@
+            <p><strong>Monitor and secure physical access points</strong> to safeguard sensitive areas.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-shield-halved" style="color: #f8b604; "></i>
+            @*<h3>Premises Patrol</h3>*@
+            <p><strong>Conduct risk assessments</strong> to identify vulnerabilities before they become threats.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #f8b604; "></i>
+            @*<h3>Emergency Response</h3>*@
+            <p><strong>Implement security protocols</strong> that integrate seamlessly with your business operations.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-triangle-exclamation" style="color: #f8b604; "></i>
+            @*<h3>Emergency Response</h3>*@
+        <p><strong>Manage crises effectively</strong> , from natural disasters to active shooter scenarios.</p>
+        </div>
+    </div>
+    @*<div class="grid" style=" margin-top:30px;">
+        <div class="card">
+            <i class="fa-solid fa-user-shield"></i>
+            <h3>Access Monitoring</h3>
+            <p>Ensuring only authorized personnel enter restricted areas.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>Customer Assistance</h3>
+            <p>Serving as approachable representatives of your business.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <h3>Incident Reporting</h3>
+            <p>Keeping management informed with detailed, accurate reports.</p>
+        </div>
+    </div>*@
+
+
+</section>
+
+<!-- Insider Threats -->
+<section class="insider">
+    <h2>Crisis Management and Emergency Response</h2>
+    <p class="above-crisri">
+        In times of crisis, a quick and effective response can mean the difference between safety and chaos. Our corporate security guards are trained in:
+       </p>
+
+    <ul class="Crisis">
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Emergency evacuation procedures</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  De-escalation techniques for hostile situations</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Coordinating with law enforcement and first responders</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Protecting staff and minimizing business disruption</li>
+    </ul>
+    <p class="below-crisis">
+    Whether it’s an unforeseen security breach, a workplace incident, or a natural disaster, Swiftex guards stand ready to protect people first—and safeguard operations second.
+
+    </p>
+</section>
+
+<!-- Why Choose Us -->
+<section class="Container" style="background:#f3f4f6;">
+    <h2 style="text-align:center;">Why Businesses Choose Shieldex Security?</h2>
+    <ul class="retail-points">
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Proactive threat detection and prevention</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  A balance of authority and customer service</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Seamless integration with business operations</li>
+        <li><i class="fa fa-check" style="color: #00c553"></i>  Highly trained and professional corporate security guards</li>
+    </ul>
+
+
+    <div class="quote-box">
+        <p>
+            At Swiftex, our mission is simple:
+            <span>
+                <i class="fa-solid fa-lock" style="color: #f8b604; "></i>
+                Protect Your People. Secure Your Business.
+            </span>
+        </p>
+    </div>
+
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+    <h2>Request a Free Corporate Security Assessment</h2>
+    <p>
+        Discover how Shieldex Security can safeguard your corporate office. Contact us today to design a customized corporate security plan tailored to your needs.
+    </p>
+    <a href="~/Home/Index#quotation"><button>Request a Free Security Assessment</button></a>
+</section>
+@*</body>*@
+
+
+

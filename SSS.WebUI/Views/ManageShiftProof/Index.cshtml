@@ -1,0 +1,110 @@
+﻿@using SSS.WebUI.Security
+@model IEnumerable<SSS.Repo.Model.ShiftProof>
+@using SSS.Common
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+<style>
+    .dropdown-container {
+        display: flex;
+    }
+
+    .d_flex {
+        display: flex;
+        align-items: center;
+        /*width: 345px;*/
+        margin-bottom: 10px;
+    }
+
+    /*.tools {
+        display: flex !important;
+        align-items: center;
+    }*/
+
+    /*.box-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }*/
+
+    .margin-left-10 {
+        margin-left: 10px;
+    }
+
+    .searchbar {
+        border: 3px solid #cccccc !important;
+        font-size: 20px !important;
+        margin-bottom: 10px !important;
+        height: 40px !important;
+    }
+
+    @@media (min-width: 992px) {
+        .col-md-3 {
+            width: 25%;
+            margin: 10px;
+        }
+    }
+</style>
+
+
+
+<!-- EXPORT TABLES -->
+<div class="row">
+    <!-- BOX -->
+    <div class="box border purple">
+        <div class="box-title">
+            <h4><i class="fa fa-table"></i>Shift Proof</h4>
+            <div class="tools hidden-xs">
+
+                <a class="margin-left-10" href="/ManageShiftProof/Create">
+                    <i class="fa fa-user-plus"></i> Add Shift Proof
+                </a>
+                <a href="javascript:;" class="reload margin-left-10">
+                    <i class="fa fa-refresh"></i>
+                </a>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="box-body">
+
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+
+
+                        <th>Picture URL</th>
+                        <th>Longitude</th>
+                        <th>Latitude</th>
+
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+
+
+                            <td>@item.PictureURL</td>
+                            <td>@item.Longitude</td>
+                            <td>@item.Latitude</td>
+
+                            <td>
+                                <a href="/ManageShiftProof/Create?id=@item.ShiftProofID" class="btn btn-success"><i class="fa fa-edit"></i></a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <!-- /BOX -->
+</div>

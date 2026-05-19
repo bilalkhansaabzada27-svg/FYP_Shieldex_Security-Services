@@ -1,0 +1,214 @@
+﻿
+@{
+    ViewBag.Title = "Our Process";
+    Layout = "~/Views/Shared/_LayoutFrontend.cshtml";
+}
+
+@section metataqs{
+    @{
+        string pagetitle = "Security Management Process | Shieldex Security Services NYC";
+        string pageURL = Request.Url.ToString();
+        string pageKeyword = "NYC security management, New York City security services, licensed security guards NYC, corporate security Manhattan, event security Queens, retail security Brooklyn, residential security patrol Bronx, tailored security plans NYC, Shieldex Security Services";
+        string pagedescription = "Explore Shieldex Security Services’ step-by-step management process in New York City. From free consultation and fair quotes to tailored security plans, trained guards, and daily reporting—we deliver smarter, faster, and more personal protection across Manhattan, Brooklyn, Queens, and the Bronx.";
+    }
+    <title>@pagetitle</title>
+    <meta name="keywords" content="@pageKeyword" />
+    <meta name="description" content="@pagedescription" />
+    <link rel="canonical" href="@pageURL" />
+    <meta property="og:title" content="@pagetitle | " />
+    <meta property="og:url" content="@pageURL" />
+    <meta property="og:description" content="@pagedescription" />
+    <meta itemprop="description" content="@pagedescription" />
+}
+
+<style>
+    .left {
+    }
+
+    .banner {
+        width: 100%;
+    }
+
+    .Profile-img {
+        /*height: 400px;*/
+        width: 100%;
+        object-fit:cover;
+    }
+
+    .management-text {
+        text-align: justify;
+    }
+
+    .choose-reasons {
+        padding: 0 !important;
+        text-align: justify;
+    }
+
+    @@media only screen and (max-width: 767px) {
+        .choose-reasons {
+            padding: 0 17px !important;
+            text-align: justify;
+        }
+    }
+
+    .cleaning-mini-banner {
+        height: 262px !important;
+    }
+</style><!-- Banner Area -->
+<div class="cleaning-mini-banner" style="background-image: url(../../Uploads/GuardPhoto/newslider_img.jpg)!important;">
+    <div class="d-table">
+        <div class="d-tablecell">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>Our Process</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="cleaning-breadcumb">
+                            <a href="/">home</a> / Our Process
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Banner Area -->
+<div class="home-separator"></div>
+
+<!-- Start Why Choose Us Area -->
+<section class="why-choose-us">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title text-center">
+                    <h2>Our Process</h2>
+                    <p>We conduct thorough client assessments using a standardized step-by-step process, recognizing the uniqueness of each case.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="choose-reasons">
+
+                    <h4>STEP 1: Free Consultation </h4>
+                    <p>
+                        Discuss specifics about your security needs, the property's location and any related historical incidents. This information will enable us to grasp the nature of your required service.
+                    </p>
+                </div>
+                <div class="choose-reasons">
+
+                    <h4>STEP 2: Detailed Proposal with Fair Quote</h4>
+                    <p>Following the preliminary consultation, Swiftex will provide a comprehensive and transparent proposal that includes a detailed breakdown of our services and the quoted fee. Rest assured, our rates are consistently competitive.</p>
+                </div>
+                <div class="choose-reasons">
+
+                    <h4>STEP 3: Face-to-Face Follow-Up Meeting </h4>
+                    <p>Swiftex's security managers will meet with you for an on-site inspection, providing a face-to-face consultation to guide you through the security plan. This approach allows us to evaluate your security requirements thoroughly.</p>
+                </div>
+                <div class="choose-reasons">
+
+                    <h4>STEP 4: Plan Finalization and Contract-Signing</h4>
+                    <p>Based on the mutually agreed expectations, terms, and scope of service, Swiftex will make any necessary final adjustments to the contract. Once completed, we will promptly submit the updated contract for signing.</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+
+                <div class="choose-reasons">
+                    <h4>STEP 5: Final Security Plan and Post-Orders </h4>
+                    <p>The ultimate security plan and post orders are implemented by the contract terms, discussions with the client, and on-site inspections conducted by Swiftex. Post orders serve as comprehensive directives for guards, outlining their specific responsibilities.</p>
+                </div>
+                <div class="choose-reasons">
+
+                    <h4>STEP 6: Carefully Selected and Trained Guards</h4>
+                    <p>At Swiftex, every guard we deploy undergoes a meticulous selection process. We rigorously screen each applicant, evaluating their skill set, experience, and personality traits. Then, our guards for the post will undergo thorough training and receive specialized instructions to ensure they meet our high standards.</p>
+                </div>
+                <div class="choose-reasons">
+                    <h4>STEP 7: Implementation </h4>
+                    <p>
+                        All guards at Swiftex receive detailed instructions on maintaining a professional appearance by dressing decently, arriving punctually, and being fully prepared for their duties. They must report to management as required and attend all scheduled meetings.
+                    </p>
+                </div>
+                <div class="choose-reasons">
+
+                    <h4>STEP 8: Daily Reporting</h4>
+                    <p>Swiftex clients will receive daily activity and incident reports for transparency and accountability. Any communications, feedback, or concerns should be directed to our dedicated management team, who are available round the clock for assistance and support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="expert-team">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="profile-box">
+                    <img src="~/Images/mng-new1.jpg" class="Profile-img" />
+
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="profile-details">
+                    <h2>
+                        COMPREHENSIVE MANAGEMENT TEAM
+                    </h2>
+                    <p class="management-text">
+                        Partnering with Swiftex is about more than just acquiring security guards. We deliver comprehensive solutions, including managing your security personnel during their shifts. Our seasoned team of security professionals boasts decades of collective experience, ensuring their proficiency in deploying, supervising, and allocating Sacramento security guards to various clientele. At Swiftex, you engage with us for security patrols and related services; expect more than a standard pricing structure. We work closely with you to develop a tailored service package that meets your security needs and fits your budget constraints. We aim to provide you with the peace of mind that comes from knowing that your property, assets, and personnel are protected by a dedicated team of security professionals devoted to your security and safety.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="cleaning-content-block">
+    <div class="container">
+        <div class="expert-team">
+            <div class="row">
+                <div class="col-md-7 ">
+                    <div class="profile-details">
+                        <h2 class=" left">SPECIALIZED SECURITY PATROLS AND SERVICES</h2>
+                        <p class="left management-text">
+                            While other firms may solely provide security guards, Swiftex distinguishes itself with a comprehensive approach to security management. Our dedicated management team goes beyond simply assigning guards to your premises. We prioritize understanding the unique security needs of your property or event, considering factors such as location, potential risks and specific requirements. Whether you opt for our security patrols, lock-up services, or mobile security solutions, our guards are equipped with more than just instructions—they are armed with a thorough understanding of your security objectives and the necessary skills to execute them effectively. With Swiftex, you're getting a security guard and an all-inclusive security solution designed to protect your property and assets with precision and efficiency.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="profile-box">
+                        
+                        <img src="~/Images/mng-new2.jpg" class="Profile-img" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="expert-team">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="profile-box">
+                    <img src="~/Images/mng-new3.jpg" class="Profile-img" />
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="profile-details">
+                    <h2>COMPREHENSIVE CONSULTATION SERVICES</h2>
+                    <p class="management-text">If you're uncertain about the ideal security service for your needs, Swiftex offers a customer support team dedicated to serving you. Our team is comprised of experienced professionals who understand the intricacies of security concerns and are committed to finding tailored solutions for every client. Schedule a consultation with our knowledgeable experts, who are eager to guide you in enhancing the security of your home, business, or event. During the consultation, we'll conduct a thorough assessment of your security requirements and provide recommendations on the most effective measures to protect your assets and ensure peace of mind. Whether you're looking for comprehensive security solutions, our team will work closely with you to design a customized security plan that meets your specific needs and budget. With Swiftex, you can rest assured that your security is in expert hands.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<br />
+
+@*@{
+        Html.RenderAction("Subscribers_detail", "Home");
+    }*@

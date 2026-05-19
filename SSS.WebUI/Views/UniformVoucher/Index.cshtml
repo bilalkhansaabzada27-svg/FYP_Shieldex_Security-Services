@@ -1,0 +1,287 @@
+﻿@using SSS.Common
+@*@model IEnumerable<SSS.EF.StockAssignmentList_Result>*@
+@model IEnumerable<SSS.Repo.Model.StockAssignmentListWithGuardID>
+    @using SSS.WebUI.Security
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .d_flex {
+        display: flex;
+        align-items: center;
+        width: 345px;
+    }
+    .prnt_btn {
+        margin-left: 45px;
+        height: 34px;
+        margin-top: 1px;
+    }
+    .page-header{
+        margin:0 -15px 0 !important;
+    }
+    .tools {
+        /*margin-left: 33% !important;*/
+    }
+    .box-title{
+        justify-content:space-between !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="page-header">
+            <ul class="breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="/ManageDashboard/Index">Dashboard</a>
+                </li>
+                <li>Uniform Voucher Report</li>
+               
+            </ul>
+            <div class="clearfix">
+                <h3 class="content-title pull-left">Uniform Voucher Reports</h3>
+
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="box border purple">
+        <div class="box-title">
+            <h4 class="title">
+                <i class="fa fa-table"></i> Uniform Voucher Reports
+            </h4>
+           
+            <div class="tools hidden-xs dropdown-container" style=" display: flex !important;">
+                @if (CookieHandler.GuardsTypeID != (int)EnumguardType.SecurityGuards)
+                {
+                    using (Html.BeginForm("Index", "UniformVoucher", FormMethod.Get, new { id = "UniformVoucher", @class = "form-inline d_flex" }))
+                    {
+                        @Html.DropDownList(
+                             "AssignTo_ID",                               // Dropdown name
+                             (IEnumerable<SelectListItem>)ViewBag.Guards, // Dropdown items from ViewBag.Guards
+                             "Select",                                    // Default option text
+                             new
+                             {
+                                 @class = "form-control",                 // CSS class for styling
+                                 data_live_search = "true",               // Bootstrap live search attribute
+                                 onchange = "filterGuards(this)"          // JavaScript function call on change
+                             }
+                         )
+                    }
+
+
+
+                    <a target="_blank" href="#" class="btn btn-success prnt_btn" id="printButton">Print</a>
+                }
+                else
+                {
+                    int Guards_ID = 0;
+                    if (CookieHandler.Guards_ID > 0 && CookieHandler.GuardsTypeID == (int)EnumguardType.SecurityGuards)
+                    {
+                        Guards_ID = CookieHandler.Guards_ID;
+                        <a target="_blank" href="/UniformVoucher/PrintUniformVoucher?Guards_ID=@Guards_ID" class="btn btn-success prnt_btn" id="printButton">Print</a>
+                    }
+                }
+                @*<a href="#" onclick="Crud(0)" class="option">
+            <i class="fa fa-user-plus"></i>
+        </a>
+        <a href="#" class="reload option">
+            <i class="fa fa-refresh"></i>
+        </a>*@
+            </div> 
+            
+            
+            </div>
+        <div class="box-body" id="maintable">
+            @if (Request.QueryString["msg"] != null)
+            {
+                <h3>
+                    @Request.QueryString["msg"].ToString()
+                </h3>
+            }
+            <table id="datatable2" cellpadding="0" cellspacing="0" border="0" class="datatable table table-striped table-bordered table-hover nowrap" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Code</th>
+                        <th>Guard Name</th>
+                        <th>Item Name</th>
+                        <th>Item #</th>
+                        <th>Qty</th>
+                        <th>Stock Type</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="gradeX">
+                            <td>@item.AssignDate.ToString(BusinessManager.GenralDateForamt())</td>
+                            <td class="guard-code">@item.GuardCode</td>
+                            <td class="guard-name">@item.GuardName</td>
+                            <td>@item.ItemName</td>
+                            <td>@item.ItemNo</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.StockTypeTitle</td>
+                            <td>@item.Remarks</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div id="listOfContent">
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .dropdown_blog {
+        background-color: inherit;
+        position: absolute;
+        top: 14px;
+        right: 180px;
+        width: 174px;
+        height: 33px;
+        margin-top: 55px;
+    }
+
+    .Drop_btn {
+        margin-top: -40px;
+        margin-left: -253px;
+        width: 270px;
+    }
+
+    .box-title {
+        display: flex;
+        align-items: center;
+    }
+
+    .title {
+        margin-right: auto;
+        margin-bottom: 0;
+    }
+
+    .tools {
+        display: flex;
+        align-items: center;
+    }
+
+    .dropdown-container {
+        margin-left: 20px;
+    }
+
+    .option {
+        margin-left: 10px;
+    }
+
+    .Drop_btn {
+        margin-left: 448px;
+        margin-top: 0px;
+        width: 309px;
+    }
+
+    #printButton {
+        padding: 7px 20px;
+        background-color: #aaa8a5;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        #printButton:hover {
+            background-color: #aaa8a5;
+        }
+</style>
+<!----------------------THESE 2 LINKS ARE COMMENTED BECAUSE THEY CREATING PROBLEMS OF STUCK SCREENS------------------>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>*@
+@*<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>*@
+<script>
+    $(document).ready(function () {
+        // Handle dropdown change event
+        $('#AssignTo_ID').change(function () {
+            var selectedGuard = $(this).val(); // Get the selected guard value
+            // If a guard is selected
+            if (selectedGuard) {
+                // Iterate through each row in the table body
+                $('#datatable2 tbody tr').each(function () {
+                    // Get the ID Number in the current row
+                    var guardCode = $(this).find('td:nth-child(2)').text();
+                    // If the ID Number matches the selected guard, show the row; otherwise, hide it
+                    $(this).toggle(guardCode === selectedGuard);
+                });
+            } else {
+                // If no guard is selected, show all rows
+                $('#datatable2 tbody tr').show();
+            }
+        });
+    });
+</script>
+
+<script>
+    function filterGuards(selectElement) {
+        var selectedValue = selectElement.value;
+       
+
+        $('#printButton').attr('href', '/UniformVoucher/PrintUniformVoucher?Guards_ID=' + selectedValue);
+
+        // Make an AJAX call to the server
+        $.ajax({
+            url: '@Url.Action("FilterGuards", "UniformVoucher")', // URL to the action method
+            type: 'GET',
+            data: { guardId: selectedValue }, // Data to send to the server
+            success: function (response) {
+                debugger;
+                if (response != 0) {
+                  
+                    $("#maintable").hide();
+                    $("#listOfContent").html(response);
+                    //BindCotent();
+                }
+                
+                
+                // Handle the response from the server
+                console.log('Server response:', response);
+            },
+            error: function (xhr, status, error) {
+                // Handle any errors that occur during the request
+                console.error('AJAX request failed:', status, error);
+            }
+        });
+    }
+    
+</script>
+
+@*<script>
+    $(document).ready(function () {
+        $("#printButton").click(function () {
+            var divContent = $("#divToPrint").html();
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+            printWindow.document.write('<html><head><title>Printed Div</title></head><body>');
+            printWindow.document.write(divContent);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+        });
+    });
+</script>*@
+<script>
+    $(document).ready(function () {
+        $('#datatable2').DataTable({
+            "scrollX": true,
+            dom: 'Bfrtip',
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf', 'print'
+            ]
+
+        });
+    });
+</script>
